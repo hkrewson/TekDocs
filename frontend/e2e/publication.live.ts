@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import type { DocumentPrimaryFile, DocumentPublicationDetail, RepositoryDocumentRead } from '../src/documentation/api'
+import { openDocumentMoreAction } from './document-more-actions'
 import { attachPublicationDiagnostics } from './publicationDiagnostics.ts'
 import { rehearseRepositoryContent } from './repository-live-journey'
 
@@ -87,6 +88,12 @@ async function expectRepositoryMarkdown(page: Page, markdown: string) {
   await page.getByRole('tab', { name: 'Editor', exact: true }).click()
 }
 
+async function writeRepositoryMarkdown(page: Page, markdown: string) {
+  await page.getByRole('tab', { name: 'Markdown', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Markdown source', exact: true }).fill(markdown)
+  await page.getByRole('tab', { name: 'Editor', exact: true }).click()
+}
+
 async function openRepositoryDisclosure(page: Page, label: 'Document tools' | 'Review and publication') {
   const summary = page.locator('summary').filter({ hasText: label }).first()
   await expect(summary).toBeVisible()
@@ -98,7 +105,7 @@ async function templateJourney(page: Page, state: State) {
   const fixture = state.template
   const path = `/workspaces/organizations/${fixture.organization_id}/documentation`
   await page.goto(`/documentation?repository=${fixture.source_fragment_id}`)
-  await page.getByLabel('Markdown body').fill('Browser template procedure updated.\n')
+  await writeRepositoryMarkdown(page, 'Browser template procedure updated.\n')
   await saveRepositoryDraft(page)
   for (const mode of ['copy', 'live', 'pinned'] as const) {
     await openRepositoryDocument(page, `${path}?document=${fixture.documents[mode]}`, `/api/v1/workspaces/organizations/${fixture.organization_id}/content-graph/documents/${fixture.content_ids[mode]}`)
@@ -166,11 +173,13 @@ test('native documents appear in the library and reopen through the repository e
 async function nativePublicationDocument(page: Page, title: string, organizationId?: string, kind: 'document' | 'fragment' = 'document') {
   const scope = organizationId ? `/workspaces/organizations/${organizationId}` : ''
   await page.goto(`${scope}/documentation`)
-  await page.getByRole('button', { name: 'Repository content', exact: true }).click()
+  const libraryMore = page.locator('.knowledge-page-header .document-more-menu')
+  await libraryMore.getByText('More', { exact: true }).click()
+  await libraryMore.getByRole('button', { name: 'Repository content', exact: true }).click()
   await page.getByRole('button', { name: 'New document' }).click()
   await page.getByLabel('Content type').selectOption(kind)
   await page.getByLabel('Title', { exact: true }).fill(title)
-  await page.getByLabel('Markdown body').fill('Native publication original.\n')
+  await writeRepositoryMarkdown(page, 'Native publication original.\n')
   const saved = page.waitForResponse(response => response.url().endsWith('/content-graph/authoring') && response.request().method() === 'POST')
   await page.getByRole('button', { name: 'Save', exact: true }).click()
   const response = await saved
@@ -323,7 +332,7 @@ test('new keyed documents freeze field values, fragment text and entity referenc
   await nativeDecision(page, 'Publish snapshot')
   const pdf = await nativeRetainedPdf(page)
   await page.goto(fragment.path)
-  await page.getByLabel('Markdown body').fill('Native browser later fragment.\n')
+  await writeRepositoryMarkdown(page, 'Native browser later fragment.\n')
   const saved = page.waitForResponse(response => response.url().endsWith('/content-graph/authoring') && response.request().method() === 'POST')
   await page.getByRole('button', { name: 'Save', exact: true }).click()
   expect((await saved).status()).toBe(200)
@@ -350,7 +359,7 @@ test('new staff documents publish, correct and withdraw while retaining their or
   const first = await retainNativeSnapshot(page)
   await nativeDecision(page, 'Publish snapshot')
   const originalPdf = await nativeRetainedPdf(page)
-  await page.getByLabel('Markdown body').fill('Native publication corrected.\n')
+  await writeRepositoryMarkdown(page, 'Native publication corrected.\n')
   const save = page.waitForResponse(response => response.url().endsWith('/content-graph/authoring') && response.request().method() === 'POST')
   await page.getByRole('button', { name: 'Save', exact: true }).click()
   expect((await save).status()).toBe(200)
@@ -404,7 +413,7 @@ test('new client documents require independent approval and revoke portal access
     let originalPrimaryUrl = ''
     for (let iteration = 0; iteration < 2; iteration++) {
       if (iteration) {
-        await page.getByLabel('Markdown body').fill('Native client publication corrected.\n')
+        await writeRepositoryMarkdown(page, 'Native client publication corrected.\n')
         const saved = page.waitForResponse(response => response.url().endsWith('/content-graph/authoring') && response.request().method() === 'POST')
         await page.getByRole('button', { name: 'Save', exact: true }).click()
         expect((await saved).status()).toBe(200)
@@ -488,7 +497,7 @@ test('new primary-file documents retain every version and require review after c
     await other.goto(native.path)
     await expectRepositoryMarkdown(other, 'Native publication original.\n')
     const files = await nativePrimaryPanel(other)
-    await other.getByLabel('Markdown body').fill('Unsaved primary-file draft.\n')
+    await writeRepositoryMarkdown(other, 'Unsaved primary-file draft.\n')
     await files.getByLabel('Choose primary file').setInputFiles({ name: 'primary-v3.txt', mimeType: 'text/plain', buffer: Buffer.from('Primary browser reviewed retry.\n') })
     await files.getByLabel('Replace version 1; keep all earlier versions').check()
     await appendNativePrimary(page, 'primary-v2.txt', 'Primary browser concurrent replacement.\n', 1)
@@ -551,7 +560,7 @@ test('migrated signed history survives real publishing, correction, withdrawal a
   await expect(page.getByText('Current migrated browser instructions.', { exact: true })).toBeVisible()
   await expect(page.getByText('Shared live browser original.', { exact: true })).toBeVisible()
   await expect(page.getByText('Shared pinned browser original.', { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Publication history', exact: true }).click()
+  await page.getByRole('button', { name: 'History', exact: true }).click()
   await page.getByRole('region', { name: 'Publication history' }).getByRole('button').filter({ hasText: 'Migrated publication acceptance guide' }).click()
   await expect(page.getByText('Original signed browser instructions.', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Downloads', exact: true }).click()
@@ -587,7 +596,7 @@ test('migrated signed history survives real publishing, correction, withdrawal a
     [state.shared_pin_fragment_id, 'Shared pinned source browser updated.\n'],
   ] as const) {
     await page.goto(`/documentation?repository=${fragment}`)
-    await page.getByLabel('Markdown body').fill(body)
+    await writeRepositoryMarkdown(page, body)
     await saveRepositoryDraft(page)
   }
   await page.goto(path)
@@ -603,7 +612,7 @@ test('migrated signed history survives real publishing, correction, withdrawal a
   // original legacy snapshot from the ordinary retained-publication interface.
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto(`/documentation?repository=${state.fragment_id}`)
-  await page.getByLabel('Markdown body').fill('Browser-corrected Git instructions.\n')
+  await writeRepositoryMarkdown(page, 'Browser-corrected Git instructions.\n')
   await saveRepositoryDraft(page)
   const current = await page.request.get(`/api/v1/workspaces/msp/content-graph/documents/${state.content_id}`)
   expect(current.status()).toBe(200)
@@ -717,7 +726,7 @@ async function runKeyPublicationJourney(page: Page, state: State, fixture: Addre
   }
 
   await page.goto(`${fixture.source_msp ? "/documentation" : path}?repository=${fixture.fragment_id}`)
-  await page.getByLabel('Markdown body').fill(fixture.edited_markdown)
+  await writeRepositoryMarkdown(page, fixture.edited_markdown)
   const saved = page.waitForResponse(response => response.url().endsWith('/content-graph/authoring') && response.request().method() === 'POST')
   await page.getByRole('button', { name: 'Save', exact: true }).click()
   expect((await saved).status()).toBe(200)
@@ -754,7 +763,7 @@ async function runKeyPublicationJourney(page: Page, state: State, fixture: Addre
     await expect(page.locator('article')).toContainText('Local recovery note must survive.')
   }
   if (expected.keys.length) {
-    await page.getByRole('button', { name: /^Keys/ }).click()
+    await openDocumentMoreAction(page, 'Keys')
     const report = page.getByRole('group', { name: 'Keys used in this document' })
     for (const key of expected.keys) {
       await expect(report.getByText(key, { exact: true })).toBeVisible()

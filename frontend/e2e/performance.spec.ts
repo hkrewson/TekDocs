@@ -123,13 +123,16 @@ async function measureProfile(
 
     const editorStarted = Date.now()
     if (editor === 'repository') {
-      await page.getByText('More', { exact: true }).click()
-      await page.getByRole('button', { name: 'Repository content', exact: true }).click()
+      const libraryMore = page.locator('.knowledge-page-header .document-more-menu')
+      await libraryMore.getByText('More', { exact: true }).click()
+      await libraryMore.getByRole('button', { name: 'Repository content', exact: true }).click()
       await page.getByRole('button', { name: /Git capacity runbook/ }).click()
       await page.getByRole('tab', { name: 'Markdown', exact: true }).click()
       await expect(page.getByRole('textbox', { name: 'Markdown source', exact: true })).toHaveValue(documentRecord.markdown, { timeout: 12_000 })
       await page.getByRole('tab', { name: 'Editor', exact: true }).click()
-      await page.getByLabel('Markdown body').fill(`${documentRecord.markdown}\nDraft update.`)
+      await page.getByRole('tab', { name: 'Markdown', exact: true }).click()
+      await page.getByRole('textbox', { name: 'Markdown source', exact: true }).fill(`${documentRecord.markdown}\nDraft update.`)
+      await page.getByRole('tab', { name: 'Editor', exact: true }).click()
       await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeEnabled()
     } else {
       await page.getByRole('button', { name: 'Capacity Runbook' }).click()

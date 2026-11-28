@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { vi } from 'vitest'
+import type { CustomFieldsClient } from '../custom-fields/api'
 import type { WorkspaceContext } from '../workspaces/api'
 import { Sites } from './Sites'
 import type { SiteRecord, SitesClient } from './api'
@@ -32,6 +33,14 @@ function sitesClient(overrides: Partial<SitesClient> = {}): SitesClient {
   }
 }
 
+function customFieldsClient(): CustomFieldsClient {
+  return {
+    listDefinitions: vi.fn(), createDefinition: vi.fn(), createVersion: vi.fn(), archiveDefinition: vi.fn(),
+    listEntityFields: vi.fn().mockResolvedValue({ entity_id: site.id, entity_type: 'site', fields: [] }),
+    setEntityValue: vi.fn(), clearEntityValue: vi.fn(),
+  }
+}
+
 async function settleDebounce() {
   await act(async () => { await new Promise((resolve) => window.setTimeout(resolve, 250)) })
 }
@@ -39,7 +48,7 @@ async function settleDebounce() {
 describe('Sites', () => {
   it('shows the scoped site and nested location hierarchy', async () => {
     const user = userEvent.setup()
-    render(<MemoryRouter><Sites workspace={workspace} client={sitesClient()} /></MemoryRouter>)
+    render(<MemoryRouter><Sites workspace={workspace} client={sitesClient()} customFieldsClient={customFieldsClient()} /></MemoryRouter>)
 
     await user.click(await screen.findByRole('button', { name: 'North Campus' }))
     const drawer = screen.getByRole('dialog', { name: 'North Campus' })
@@ -47,6 +56,9 @@ describe('Sites', () => {
     expect(within(drawer).getByText('Building A')).toBeInTheDocument()
     expect(within(drawer).getByText('Office 214')).toBeInTheDocument()
     expect(within(drawer).getByLabelText('More actions for Office 214')).toBeInTheDocument()
+    await user.click(within(drawer).getByText('More', { exact: true }))
+    await user.click(within(drawer).getByRole('button', { name: 'Fields' }))
+    expect(await within(drawer).findByRole('heading', { name: 'Custom fields for North Campus' })).toBeInTheDocument()
   })
 
   it('clears prior-workspace sites while a new scope loads', async () => {

@@ -10,6 +10,7 @@ from drf_spectacular.generators import SchemaGenerator
 
 from apps.accounts.bootstrap import bootstrap_owner
 from apps.core.models import InstallationState
+from tekdocs.version import RELEASE_STATE, SOURCE_REVISION
 
 
 @pytest.fixture
@@ -39,6 +40,8 @@ def test_public_api_root_describes_versioned_conventions(client):
     assert response.json() == {
         "name": "TekDocs API",
         "version": package_metadata["project"]["version"],
+        "source_revision": SOURCE_REVISION,
+        "release_state": RELEASE_STATE,
         "status": "pre-alpha",
         "api_version": "v1",
         "schema_url": "/api/v1/schema/",

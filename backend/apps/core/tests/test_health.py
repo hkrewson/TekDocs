@@ -17,7 +17,7 @@ from apps.core.models import (
     Workspace,
     WorkspaceKind,
 )
-from tekdocs.version import VERSION
+from tekdocs.version import RELEASE_STATE, SOURCE_REVISION, VERSION
 
 
 @pytest.fixture(autouse=True)
@@ -29,7 +29,13 @@ def isolated_broker(settings):
 def test_liveness_contract(client):
     response = client.get(reverse("health-live"))
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "service": "backend", "version": VERSION}
+    assert response.json() == {
+        "status": "ok",
+        "service": "backend",
+        "version": VERSION,
+        "source_revision": SOURCE_REVISION,
+        "release_state": RELEASE_STATE,
+    }
     assert response.headers["X-Request-ID"]
     assert "font-src 'self' data:" in response.headers["Content-Security-Policy"]
     assert response.headers["Content-Security-Policy"].endswith("style-src 'self' 'report-sample'")
@@ -127,6 +133,8 @@ def test_readiness_fails_closed_without_bootstrap_token_before_owner_claim(clien
         "bootstrap": "unavailable",
         "repositories": "ready",
         "version": VERSION,
+        "source_revision": SOURCE_REVISION,
+        "release_state": RELEASE_STATE,
     }
 
 
@@ -184,6 +192,8 @@ def test_system_diagnostics_are_authorized_bounded_and_value_free(client, tmp_pa
     payload = response.json()
     assert payload["status"] == "ready"
     assert payload["application_version"] == VERSION
+    assert payload["source_revision"] == SOURCE_REVISION
+    assert payload["release_state"] == RELEASE_STATE
     assert payload["database"] == "ready"
     assert payload["valkey"] == "not_configured"
     assert payload["diagram_renderer"] == {

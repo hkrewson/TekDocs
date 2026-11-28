@@ -39,7 +39,10 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
-      release: ${{ steps.release.outputs.release }}
+      release: ${{ steps.identity.outputs.release }}
+      release_state: ${{ steps.identity.outputs.release_state }}
+      source_revision: ${{ steps.identity.outputs.source_revision }}
+      build_identity: ${{ steps.identity.outputs.build_identity }}
       lane: ${{ steps.scope.outputs.lane }}
       code: ${{ steps.scope.outputs.code }}
       integration: ${{ steps.scope.outputs.integration }}
@@ -79,30 +82,33 @@ jobs:
         run: |
           ./scripts/check-version.sh
           echo "version=$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
-      - id: release
-        name: Select unpublished version for main-push release
+      - id: identity
+        name: Resolve release selection and immutable build identity
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          release=false
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]]; then
-            [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
-            references=$(git ls-remote --tags origin "refs/tags/v$VERSION" "refs/tags/v$VERSION^{}")
-            existing=$(awk -v ref="refs/tags/v$VERSION" '$2 == ref { print $1 }' <<< "$references")
-            peeled=$(awk -v ref="refs/tags/v$VERSION^{}" '$2 == ref { print $1 }' <<< "$references")
-            application_commit=${peeled:-$existing}
-            if [[ -z "$existing" || "$application_commit" == "$GITHUB_SHA" ]]; then
-              release=true
-            fi
+          references=$(git ls-remote --tags origin "refs/tags/v$VERSION" "refs/tags/v$VERSION^{}")
+          existing=$(awk -v ref="refs/tags/v$VERSION" '$2 == ref { print $1 }' <<< "$references")
+          peeled=$(awk -v ref="refs/tags/v$VERSION^{}" '$2 == ref { print $1 }' <<< "$references")
+          application_commit=${peeled:-$existing}
+          arguments=(
+            --version "$VERSION"
+            --source-revision "$GITHUB_SHA"
+            --event-name "$GITHUB_EVENT_NAME"
+            --ref "$GITHUB_REF"
+            --github-output "$GITHUB_OUTPUT"
+          )
+          if [[ -n "$application_commit" ]]; then
+            arguments+=(--tag-commit "$application_commit")
           fi
-          echo "release=$release" >> "$GITHUB_OUTPUT"
+          python3 scripts/build_identity.py "${arguments[@]}"
       - id: scope
         name: Resolve scheduled and release assurance scope
         env:
           SELECTED_LANE: ${{ steps.lane.outputs.lane }}
           SELECTED_CODE: ${{ steps.lane.outputs.code }}
           SELECTED_INTEGRATION: ${{ steps.lane.outputs.integration }}
-          RELEASE: ${{ steps.release.outputs.release }}
+          RELEASE: ${{ steps.identity.outputs.release }}
         run: |
           lane="$SELECTED_LANE"
           code="$SELECTED_CODE"
@@ -135,6 +141,7 @@ jobs:
             echo "## TekDocs validation path"
             echo
             echo "Selected lane: ${{ steps.scope.outputs.lane }}."
+            echo "Build identity: ${{ steps.identity.outputs.build_identity }}."
             echo
             echo "1. Documentation-only changes stop after repository policy checks."
             echo "2. Pull requests and ordinary code pushes run backend/frontend static and component checks plus dependency/security policy."
@@ -447,6 +454,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TEKDOCS_VERSION: ${{ needs.prepare.outputs.version }}
+      TEKDOCS_RELEASE_STATE: ${{ needs.prepare.outputs.release_state }}
       BACKEND_IMAGE: ghcr.io/hkrewson/tekdocs-backend
       FRONTEND_IMAGE: ghcr.io/hkrewson/tekdocs-frontend
       RENDERER_IMAGE: ghcr.io/hkrewson/tekdocs-diagram-renderer
@@ -460,25 +468,42 @@ jobs:
       - name: Build production images
         run: |
           docker build --target production \
+            --build-arg "TEKDOCS_SOURCE_REVISION=${GITHUB_SHA}" \
+            --build-arg "TEKDOCS_RELEASE_STATE=${TEKDOCS_RELEASE_STATE}" \
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
             --label "org.opencontainers.image.version=${TEKDOCS_VERSION}" \
+            --label "io.tekdocs.release-state=${TEKDOCS_RELEASE_STATE}" \
             --tag "${BACKEND_IMAGE}:${COMMIT_TAG}" ./backend
           docker build --target production \
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
             --label "org.opencontainers.image.version=${TEKDOCS_VERSION}" \
+            --label "io.tekdocs.release-state=${TEKDOCS_RELEASE_STATE}" \
             --tag "${FRONTEND_IMAGE}:${COMMIT_TAG}" ./frontend
           docker build \
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
             --label "org.opencontainers.image.version=${TEKDOCS_VERSION}" \
+            --label "io.tekdocs.release-state=${TEKDOCS_RELEASE_STATE}" \
             --tag "${RENDERER_IMAGE}:${COMMIT_TAG}" ./renderer
           docker build \
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
             --label "org.opencontainers.image.version=${TEKDOCS_VERSION}" \
+            --label "io.tekdocs.release-state=${TEKDOCS_RELEASE_STATE}" \
             --tag "${MAILPIT_IMAGE}:${COMMIT_TAG}" ./mailpit
+      - name: Verify immutable build identity
+        run: |
+          for image in "$BACKEND_IMAGE" "$FRONTEND_IMAGE" "$RENDERER_IMAGE" "$MAILPIT_IMAGE"; do
+            reference="${image}:${COMMIT_TAG}"
+            [[ "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.version"}}' "$reference")" == "$TEKDOCS_VERSION" ]]
+            [[ "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$reference")" == "$GITHUB_SHA" ]]
+            [[ "$(docker image inspect --format '{{index .Config.Labels "io.tekdocs.release-state"}}' "$reference")" == "$TEKDOCS_RELEASE_STATE" ]]
+          done
+          backend_environment=$(docker image inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "${BACKEND_IMAGE}:${COMMIT_TAG}")
+          grep -Fx "TEKDOCS_SOURCE_REVISION=${GITHUB_SHA}" <<< "$backend_environment"
+          grep -Fx "TEKDOCS_RELEASE_STATE=${TEKDOCS_RELEASE_STATE}" <<< "$backend_environment"
       - name: Verify Mailpit capture and persistence
         run: MAILPIT_TEST_IMAGE="${MAILPIT_IMAGE}:${COMMIT_TAG}" python3 tests/rehearsals/test-mailpit-image.py
       - name: Verify existing Mailpit data upgrade

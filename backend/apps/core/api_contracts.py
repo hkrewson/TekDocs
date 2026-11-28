@@ -36,6 +36,8 @@ class ApiErrorEnvelopeSerializer(serializers.Serializer):
 class ApiRootSerializer(serializers.Serializer):
     name = serializers.CharField()
     version = serializers.CharField()
+    source_revision = serializers.CharField()
+    release_state = serializers.ChoiceField(choices=("development", "candidate", "unreleased", "released", "unknown"))
     status = serializers.CharField()
     api_version = serializers.CharField()
     schema_url = serializers.CharField()
@@ -89,6 +91,8 @@ class SystemDiagnosticsSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=("ready", "degraded"))
     checked_at = serializers.DateTimeField()
     application_version = serializers.CharField()
+    source_revision = serializers.CharField()
+    release_state = serializers.ChoiceField(choices=("development", "candidate", "unreleased", "released", "unknown"))
     database = serializers.ChoiceField(choices=("ready",))
     diagram_renderer = DiagramRendererDiagnosticsSerializer()
     repositories = RepositoryDiagnosticsSerializer()

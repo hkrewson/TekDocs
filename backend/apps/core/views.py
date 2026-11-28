@@ -14,7 +14,7 @@ from apps.core.diagram_exports import diagram_renderer_diagnostics, diagram_rend
 from apps.core.models import InstallationState
 from apps.core.repository_service import repository_health_diagnostics
 from apps.core.valkey_health import valkey_health
-from tekdocs.version import VERSION
+from tekdocs.version import RELEASE_STATE, SOURCE_REVISION, VERSION, build_identity
 
 
 class ApiRootView(APIView):
@@ -26,6 +26,8 @@ class ApiRootView(APIView):
             {
                 "name": "TekDocs API",
                 "version": VERSION,
+                "source_revision": SOURCE_REVISION,
+                "release_state": RELEASE_STATE,
                 "status": "pre-alpha",
                 "api_version": "v1",
                 "schema_url": "/api/v1/schema/",
@@ -53,7 +55,7 @@ class LiveHealthView(APIView):
 
     @extend_schema(responses={200: dict})
     def get(self, request):  # type: ignore[no-untyped-def]
-        return Response({"status": "ok", "service": "backend", "version": VERSION})
+        return Response({"status": "ok", "service": "backend", **build_identity()})
 
 
 class ReadyHealthView(APIView):
@@ -89,6 +91,8 @@ class ReadyHealthView(APIView):
                     **repository_status,
                     **valkey_status,
                     "version": VERSION,
+                    "source_revision": SOURCE_REVISION,
+                    "release_state": RELEASE_STATE,
                 },
                 status=503,
             )
@@ -105,6 +109,8 @@ class ReadyHealthView(APIView):
                     **repository_status,
                     **valkey_status,
                     "version": VERSION,
+                    "source_revision": SOURCE_REVISION,
+                    "release_state": RELEASE_STATE,
                 },
                 status=503,
             )
@@ -116,6 +122,8 @@ class ReadyHealthView(APIView):
                 **repository_status,
                 **valkey_status,
                 "version": VERSION,
+                "source_revision": SOURCE_REVISION,
+                "release_state": RELEASE_STATE,
             }
         )
 
@@ -141,6 +149,8 @@ class SystemDiagnosticsView(APIView):
                 ),
                 "checked_at": timezone.now(),
                 "application_version": VERSION,
+                "source_revision": SOURCE_REVISION,
+                "release_state": RELEASE_STATE,
                 "database": "ready",
                 "diagram_renderer": renderer,
                 "repositories": repositories,

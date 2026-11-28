@@ -8,6 +8,8 @@ const diagnostics: SystemDiagnostics = {
   status: 'ready',
   checked_at: '2026-09-05T12:00:00Z',
   application_version: '0.9.0',
+  source_revision: 'a'.repeat(40),
+  release_state: 'released',
   database: 'ready',
   valkey: 'ready',
   diagram_renderer: {
@@ -42,6 +44,7 @@ it('shows bounded renderer diagnostics and refreshes them', async () => {
   expect(screen.getByText('Workspace repositories').closest('li')).toHaveTextContent('2 of 2 healthy')
   expect(screen.getByText('Background jobs (Valkey)').closest('li')).toHaveTextContent('Ready')
   expect(screen.getByText(/does not include documents/)).toBeInTheDocument()
+  expect(screen.getByText(`Source ${'a'.repeat(40)} · released`)).toBeInTheDocument()
   expect(screen.queryByRole('table')).not.toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Check again' }))
   expect(load).toHaveBeenCalledTimes(2)

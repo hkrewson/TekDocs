@@ -9355,6 +9355,16 @@ export interface components {
         readonly ApiRoot: {
             readonly name: string;
             readonly version: string;
+            readonly source_revision: string;
+            /**
+             * @description * `development` - development
+             *     * `candidate` - candidate
+             *     * `unreleased` - unreleased
+             *     * `released` - released
+             *     * `unknown` - unknown
+             * @enum {string}
+             */
+            readonly release_state: "development" | "candidate" | "unreleased" | "released" | "unknown";
             readonly status: string;
             readonly api_version: string;
             readonly schema_url: string;
@@ -17205,6 +17215,16 @@ export interface components {
             /** Format: date-time */
             readonly checked_at: string;
             readonly application_version: string;
+            readonly source_revision: string;
+            /**
+             * @description * `development` - development
+             *     * `candidate` - candidate
+             *     * `unreleased` - unreleased
+             *     * `released` - released
+             *     * `unknown` - unknown
+             * @enum {string}
+             */
+            readonly release_state: "development" | "candidate" | "unreleased" | "released" | "unknown";
             /**
              * @description * `ready` - ready
              * @enum {string}

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: TekDocs API
-  version: 1.0.0
+  version: 1.1.0
   description: Self-hosted MSP knowledge and inventory API
 paths:
   /api/v1/:
@@ -36296,6 +36296,23 @@ components:
           type: string
         version:
           type: string
+        source_revision:
+          type: string
+        release_state:
+          enum:
+          - development
+          - candidate
+          - unreleased
+          - released
+          - unknown
+          type: string
+          description: |-
+            * `development` - development
+            * `candidate` - candidate
+            * `unreleased` - unreleased
+            * `released` - released
+            * `unknown` - unknown
+          x-spec-enum-id: a0ab7f4b3a2b08fa
         status:
           type: string
         api_version:
@@ -36312,7 +36329,9 @@ components:
       - conventions
       - documentation_url
       - name
+      - release_state
       - schema_url
+      - source_revision
       - status
       - version
     AssetCollectionItem:
@@ -54632,6 +54651,23 @@ components:
           format: date-time
         application_version:
           type: string
+        source_revision:
+          type: string
+        release_state:
+          enum:
+          - development
+          - candidate
+          - unreleased
+          - released
+          - unknown
+          type: string
+          description: |-
+            * `development` - development
+            * `candidate` - candidate
+            * `unreleased` - unreleased
+            * `released` - released
+            * `unknown` - unknown
+          x-spec-enum-id: a0ab7f4b3a2b08fa
         database:
           enum:
           - ready
@@ -54660,7 +54696,9 @@ components:
       - checked_at
       - database
       - diagram_renderer
+      - release_state
       - repositories
+      - source_revision
       - status
       - valkey
     Taxonomy:

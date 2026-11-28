@@ -5,7 +5,20 @@ start here. Historical review narratives are supporting evidence, not the live
 work queue. `.github/release-candidate.json` pins the latest exact-source
 publication record; the checkout's HEAD may be a later evidence/tooling commit.
 
-## Published 1.0.0; production deployment pending
+## Prepared 1.1.0 candidate; published 1.0.0 remains the latest release
+
+The [1.1.0 candidate](1.1.0-candidate.md) packages the reviewed post-1.0
+task-focused interface, Knowledge authoring and bounded NetBox/renderer
+corrections. It also replaces the ambiguous version-only runtime claim with
+semantic version, exact source revision and release state derived from the
+immutable application tag relationship. The
+[layered source review](1.1.0-source-review.md) covers the complete range from
+`v1.0.0` through the versioned release commit. The maintainer authorized its
+single-push release pipeline on November 28, 2026; exact-source hosted gates,
+image publication, tags and receipt remain pending until that run succeeds.
+Production deployment remains separate.
+
+## Published 1.0.0
 
 The [1.0.0 candidate](1.0.0-candidate.md) freezes the Git-backed compatibility
 boundary. Application tag `v1.0.0` peels to exact source
@@ -33,9 +46,10 @@ public raw bytes, all 55 rendered content pages returned successfully, and all
 25 contextual targets are included in the verified corpus. See
 [the publication record](1.0.0-wiki-publication-verification.json).
 
-Production remains on its previously selected release until a separately
-authorized deployment. The pinned manifest's only remaining action is that
-operator decision.
+The maintainer reports that production was separately advanced to a 1.0.0
+image. This release-preparation slice did not inspect production, so the host's
+exact source/digest identity is not reverified here. The pinned 1.0.0 manifest
+remains the published release authority until 1.1.0 completes.
 
 ## Post-1.0 renderer browser maintenance
 

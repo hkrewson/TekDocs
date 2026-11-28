@@ -5,6 +5,8 @@ export type SystemDiagnostics = {
   status: 'ready' | 'degraded'
   checked_at: string
   application_version: string
+  source_revision: string
+  release_state: 'development' | 'candidate' | 'unreleased' | 'released' | 'unknown'
   database: 'ready'
   valkey: 'ready' | 'degraded' | 'unavailable' | 'not_configured'
   diagram_renderer: {

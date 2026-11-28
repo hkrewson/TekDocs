@@ -656,6 +656,8 @@ test('authorized operators can inspect value-free renderer diagnostics', async (
     status: 'ready',
     checked_at: '2026-09-05T12:00:00Z',
     application_version: '0.9.0',
+    source_revision: 'a'.repeat(40),
+    release_state: 'released',
     database: 'ready',
     diagram_renderer: {
       status: 'ready',

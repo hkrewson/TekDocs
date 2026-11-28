@@ -4,18 +4,16 @@ TekDocs is a self-hosted MSP documentation and inventory platform built around r
 
 TekDocs is an active homelab project published for people who want to run, inspect, or adapt it. Version numbers mark tested development checkpoints rather than commercial product releases. Do not deploy it without tested backups, controlled access, and an upgrade plan.
 
-## Prepared 1.0.0 candidate
+## Prepared 1.1.0 candidate
 
-The [1.0.0 candidate](planning/releases/1.0.0-candidate.md) freezes the intended
-Git-backed compatibility boundary but is not yet accepted or published. Exact-
-candidate hosted validation, commit-matched security review, human accessibility
-walkthroughs, risk disposition and the maintainer's release decision remain open.
-The preparation-candidate review found one low renderer-capacity issue; the
-follow-up candidate bounds each authenticated principal to two active diagram
-previews and requires a fresh exact-candidate review before acceptance.
-The six deferred automatic legacy-migration shapes are not 1.0 dependencies;
-selected existing documents are recreated manually without claiming automatic
-identity, history, access or publication-authority transfer.
+TekDocs 1.0.0 is published as the Git-backed compatibility boundary. The
+[1.1.0 candidate](planning/releases/1.1.0-candidate.md) packages the post-1.0
+task-focused interface and Knowledge-authoring work, bounded NetBox and renderer
+corrections, and truthful build identity. Running services now distinguish the
+semantic version, immutable source revision and released/unreleased state instead
+of presenting different source commits as the same version-only build. The
+versioned release push is authorized; its exact-source full pipeline must pass
+before 1.1.0 is published. Production deployment remains separate.
 
 ## Development provenance
 

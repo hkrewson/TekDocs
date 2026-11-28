@@ -1212,7 +1212,7 @@ test('real owner creates and enters a PostgreSQL-backed organization workspace',
   const sectionChoices = page.locator('.template-section-choices').getByRole('combobox')
   await expect(sectionChoices).toHaveCount(1)
   await sectionChoices.selectOption('live')
-  await page.getByRole('button', { name: 'Documents', exact: true }).click()
+  await page.getByRole('combobox', { name: 'Knowledge view' }).selectOption('documents')
   await page.getByRole('button', { name: 'Keep editing' }).click()
   await page.getByRole('button', { name: 'Create document', exact: true }).click()
   await expect(successStatus(page)).toHaveText('Document created from the selected template.')

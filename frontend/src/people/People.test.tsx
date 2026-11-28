@@ -69,12 +69,17 @@ describe('People', () => {
 
     expect(await screen.findByRole('cell', { name: 'Jordan Avery' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'People' })).toBeInTheDocument()
+    expect(screen.queryByRole('columnheader', { name: 'Location' })).not.toBeInTheDocument()
     expect(screen.queryByRole('columnheader', { name: 'Responsibility' })).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Choose visible columns' }))
+    await user.click(screen.getByRole('checkbox', { name: 'Location' }))
     await user.click(screen.getByRole('checkbox', { name: 'Responsibility' }))
+    expect(screen.getByRole('columnheader', { name: 'Location' })).toBeInTheDocument()
+    expect(screen.getByRole('cell', { name: 'Desk 214' })).toBeInTheDocument()
     expect(screen.getByRole('columnheader', { name: 'Responsibility' })).toBeInTheDocument()
     expect(screen.getByRole('cell', { name: 'Network operations' })).toBeInTheDocument()
+    expect(window.localStorage.getItem('tekdocs.people.visible-columns.v1')).toContain('office')
     expect(window.localStorage.getItem('tekdocs.people.visible-columns.v1')).toContain('responsibility')
   })
 

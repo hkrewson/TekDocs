@@ -1124,7 +1124,8 @@ test('real owner creates and enters a PostgreSQL-backed organization workspace',
   await controlReview.getByLabel('Decision').fill('Live monitoring control reviewed')
   await controlReview.getByRole('button', { name: 'Save review' }).click()
   await expect(page.getByText('applicable · implemented')).toBeVisible()
-  await page.getByRole('link', { name: 'Review bundles' }).click()
+  await page.getByRole('combobox', { name: 'Compliance view' }).selectOption('bundles')
+  await expect(page.getByRole('heading', { name: 'Review bundles' })).toBeVisible()
   await page.getByRole('button', { name: 'Create locked bundle' }).click()
   await expect(page.getByText('Verified', { exact: true })).toBeVisible()
 

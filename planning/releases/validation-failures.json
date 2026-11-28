@@ -1667,8 +1667,8 @@
       "reproduction": "The exact hosted full Chromium suite passed 416 cases and skipped four before the repository slash-menu journey timed out with fourteen hidden `Link to document` matches. The earlier cadence-only correction passed twelve focused repetitions locally but did not synchronize the caret or new ProseMirror paragraph. The corrected test first anchors the caret in the final rendered paragraph, waits for the new empty paragraph transaction, and selects the visible slash menu; a focused eight-worker, twelve-repetition run passed 12/12.",
       "cause": "The test relied on the platform-dependent ControlOrMeta+End shortcut and immediately typed after Enter. Under full-suite load, the caret or new paragraph transaction could lag, so Milkdown correctly kept its debounced slash provider hidden. The command and keyboard product path remain functional when synchronized on rendered editor state.",
       "next_action": "Anchor the caret to the last rendered paragraph, wait for the new empty paragraph, retain human-cadence keyboard input, and select the visible menu instance. Require the exact corrected source to pass both Chromium suites without wider timeouts or retries.",
-      "fix_commit": null,
-      "retest_run": null
+      "fix_commit": "f8151edf44bcc75cc0f1c85ffae4f67eb8e55e59",
+      "retest_run": "45333182032"
     },
     {
       "run_id": "45315430869",
@@ -1676,9 +1676,21 @@
       "job_id": "138183346500",
       "job": "Live browser-to-PostgreSQL journey",
       "owner": "TekDocs maintainer",
-      "reproduction": "The hosted journey switched into the client workspace at its Vendors route and then timed out waiting for a `Data model` link. The focused mocked browser regression reproduced the navigation contract: `Manage` is itself the link to the client custom-fields route, and the destination renders the `Data model` heading; there is no second child link.",
-      "cause": "The journey treated `Manage` as an expandable hub and attempted a second `Data model` navigation click. The application intentionally uses the hub link as the default destination and exposes `Data model` as that page's heading, so the extra click targeted a control that does not exist.",
-      "next_action": "Navigate once through the exact `Manage` link and assert the client-scoped custom-fields URL and Data model page. Retain the subsequent custom-field, site and clean-start acceptance work and require the corrected hosted live journey to complete.",
+      "reproduction": "The hosted journey switched into the client workspace at its Vendors route and then timed out waiting for a `Data model` link while the Business hub was active. The first focused mock appeared to show that `Manage` linked directly to custom fields, but that fixture omitted the live workspace's integrations capability and therefore did not reproduce the actual Manage hub.",
+      "cause": "The journey attempted to use a Manage child while the Business hub was active. The incomplete regression fixture then concealed the live two-step contract: when both integrations and custom fields are authorized, `Manage` first activates its default Integrations destination and only then exposes the `Data model` child link.",
+      "next_action": "Represent the live integrations capability in the regression fixture and exercise the complete `Manage` then `Data model` interaction. Retain the subsequent custom-field, site and clean-start acceptance work and require the corrected hosted live journey to complete.",
+      "fix_commit": null,
+      "retest_run": null
+    },
+    {
+      "run_id": "45333182032",
+      "run_attempt": 1,
+      "job_id": "138244544705",
+      "job": "Live browser-to-PostgreSQL journey",
+      "owner": "TekDocs maintainer",
+      "reproduction": "The exact hosted full build passed every independent production build, scan, CodeQL, Extended validation, database and browser job except the live journey. That journey clicked `Manage`, correctly reached the client-scoped Integrations route, and then failed only the stale expectation that the same click would reach custom fields. Adding the live integrations capability to the focused workspace fixture reproduced the identical URL mismatch deterministically; the corrected two-step journey passes 12/12 with six workers.",
+      "cause": "The earlier regression fixture omitted `integrations`, making custom fields the Manage hub's default destination. Live workspaces authorize both capabilities, so the registry deliberately selects Integrations first and exposes Data model as a child only after Manage is active. The acceptance correction was based on an unrepresentative capability set, not an application routing defect.",
+      "next_action": "Keep integrations in the regression fixture, assert the intermediate client Integrations route, then activate the exact Data model child and assert custom fields. Require the corrected exact-source hosted live journey and final aggregate to pass without changing product navigation, retries or timeouts.",
       "fix_commit": null,
       "retest_run": null
     }

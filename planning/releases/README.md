@@ -60,11 +60,16 @@ Build [45315430869](https://github.com/hkrewson/TekDocs/actions/runs/45315430869
 then passed the production container builds, scans, database shards, performance,
 CodeQL and other browser coverage but exposed two acceptance-test defects. The
 repository slash-menu journey did not synchronize the final ProseMirror paragraph,
-and the live client journey looked for a nonexistent second Data model link after
-the Manage destination. The bounded correction now synchronizes on rendered editor
-state and exercises the actual one-link Manage navigation contract. Exact
-corrected-source hosted full Build and final validation remain required; no failed
-source is rerun unchanged.
+and the live client journey attempted a Manage child while the Business hub was
+active. Follow-up full Build
+[45333182032](https://github.com/hkrewson/TekDocs/actions/runs/45333182032)
+confirmed the editor correction and passed every other independent job, but exposed
+that the focused workspace fixture omitted the live integrations capability. Live
+workspaces therefore use a two-step Manage-to-Integrations then Data model route.
+The bounded correction now represents that capability set and exercises both
+links; the focused journey passes twelve parallel repetitions. Exact corrected-
+source hosted live-browser and final validation remain required; no failed source
+is rerun unchanged.
 
 ## Future release delivery
 

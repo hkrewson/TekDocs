@@ -368,9 +368,20 @@ test('client Sites area shows nested workspace-owned locations accessibly', asyn
 
 test('client custom-field definitions and Site values remain workspace scoped and accessible', async ({ page }) => {
   await mockWorkspaceApplication(page)
+  const workspaceWithIntegrations = {
+    ...clientWorkspace,
+    capabilities: [...clientWorkspace.capabilities, 'integrations'],
+  }
+  await page.route(`**/api/v1/workspaces/organizations/${clientWorkspace.id}`, (route) => route.fulfill({ json: workspaceWithIntegrations }))
+  await page.route(`**/api/v1/workspaces/organizations/${clientWorkspace.id}/integrations/**`, (route) => {
+    const path = new URL(route.request().url()).pathname
+    if (path.endsWith('/providers') || path.endsWith('/connections')) return route.fulfill({ json: [] })
+    return route.fulfill({ json: { results: [], page: 1, page_size: 50, count: 0, has_more: false } })
+  })
   await page.goto(`/workspaces/organizations/${clientWorkspace.id}/vendors`)
   await page.getByRole('link', { name: 'Manage', exact: true }).click()
-
+  await expect(page).toHaveURL(new RegExp(`/workspaces/organizations/${clientWorkspace.id}/integrations$`))
+  await page.getByRole('link', { name: 'Data model', exact: true }).click()
   await expect(page).toHaveURL(new RegExp(`/workspaces/organizations/${clientWorkspace.id}/custom_fields$`))
   await expect(page.getByRole('heading', { name: 'Data model' })).toBeVisible()
   await expect(page.getByText('Door code', { exact: true })).toBeVisible()

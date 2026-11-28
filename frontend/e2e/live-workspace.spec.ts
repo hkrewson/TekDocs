@@ -509,6 +509,8 @@ test('real owner creates and enters a PostgreSQL-backed organization workspace',
   await expect(page).toHaveURL(/\/workspaces\/organizations\/[0-9a-f-]+\/vendors$/)
 
   await page.getByRole('link', { name: 'Manage', exact: true }).click()
+  await expect(page).toHaveURL(/\/workspaces\/organizations\/[0-9a-f-]+\/integrations$/)
+  await page.getByRole('link', { name: 'Data model', exact: true }).click()
   await expect(page).toHaveURL(/\/workspaces\/organizations\/[0-9a-f-]+\/custom_fields$/)
   await page.getByRole('button', { name: /New field/ }).click()
   await page.getByLabel('Label').fill('Support tier')

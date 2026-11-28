@@ -1037,9 +1037,10 @@ test('new template documents preserve copy live and pinned sections through revi
     await settings.click()
     const reviewed = await review
     expect(reviewed.status()).toBe(200)
-    expect((await reviewed.json() as { read_only: boolean }).read_only).toBe(true)
+    const templateState = await reviewed.json() as { read_only: boolean; role: string }
+    expect(templateState).toMatchObject({ read_only: true, role: 'none' })
     await expect(reader.getByText('Template changes are not permitted for this document.', { exact: true })).toBeVisible()
-    await expect(reader.getByRole('button', { name: 'Apply reviewed update', exact: true })).toBeDisabled()
+    await expect(reader.getByRole('button', { name: 'Apply reviewed update', exact: true })).toHaveCount(0)
   } catch (error) { failed = true; primaryError = error }
   try { await viewer.close() } catch (error) { if (!failed) throw error }
   if (failed) throw primaryError

@@ -1,6 +1,7 @@
 import { RepositoryTemplateLibrary } from './RepositoryTemplates'
 import { useLocation, useNavigate } from 'react-router'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Archive, ArrowLeft, BookOpenText, Code2, Copy, Download, Ellipsis, ExternalLink, FileCheck2, FileUp, Globe2, Heading, History, Key, Link2, List, ListChecks, ListOrdered, Paperclip, Pencil, Pin, Plus, Quote, RefreshCw, Settings, Share2, ShieldCheck, Table2, Type, Unlink, X } from 'lucide-react'
 import { CollectionPagination } from '../CollectionPagination'
 import { FilterMenu } from '../FilterMenu'
@@ -1030,10 +1031,15 @@ export function Documentation({ workspace, client = browserDocumentsClient, work
       })
       const sourceId = publicationForm.source.id
       updateLoadedDocument(sourceId, (document) => ({ ...document, publications: [publication, ...document.publications], publication_count: document.publication_count + 1 }))
+      // Release the completed form's shared navigation guard before changing the
+      // URL. Firefox can otherwise observe the old dirty guard during the route
+      // transition and leave a discard dialog over the new publication viewer.
+      flushSync(() => {
+        setActivePublicationSection('content')
+        setSelected(null); setPublicationForm(null)
+        setPublicationView({ sourceId, publicationId: publication.id, phase: 'ready', record: publication })
+      })
       updatePublicationLocation(sourceId, publication.id, 'content', 'replace')
-      setActivePublicationSection('content')
-      setSelected(null); setPublicationForm(null)
-      setPublicationView({ sourceId, publicationId: publication.id, phase: 'ready', record: publication })
       setMessage(publication.lifecycle_state === 'pending_approval' ? translate('documentation.publicationSubmitted') : publication.supersedes_id ? translate('documentation.correctionPublished') : translate('documentation.publicationCreated'))
     } catch (publicationError) { setError(errorMessage(publicationError)) } finally { setSaving(false) }
   }

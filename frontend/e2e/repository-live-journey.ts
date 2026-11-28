@@ -22,6 +22,12 @@ async function expectMarkdown(page: Page, markdown: string) {
   await page.getByRole('tab', { name: 'Editor', exact: true }).click()
 }
 
+async function writeMarkdown(page: Page, markdown: string) {
+  await page.getByRole('tab', { name: 'Markdown', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Markdown source', exact: true }).fill(markdown)
+  await page.getByRole('tab', { name: 'Editor', exact: true }).click()
+}
+
 async function readMarkdown(page: Page) {
   await page.getByRole('tab', { name: 'Markdown', exact: true }).click()
   const markdown = await page.getByRole('textbox', { name: 'Markdown source', exact: true }).inputValue()
@@ -46,7 +52,7 @@ export async function rehearseRepositoryContent(page: Page, organizationId: stri
   await page.getByLabel('Title', { exact: true }).fill('Live Git setup guide')
   await page.getByText('Source details', { exact: true }).click()
   await page.getByLabel('Repository path', { exact: true }).fill('docs/live-git-setup.md')
-  await page.getByLabel('Markdown body').fill(initialBody)
+  await writeMarkdown(page, initialBody)
   const created = await saveToGit(page, endpoint)
   expect(created.markdown).toBe(initialBody)
   // A fresh Git-only document is discoverable in the ordinary library too.
@@ -68,10 +74,10 @@ export async function rehearseRepositoryContent(page: Page, organizationId: stri
   try {
     await secondPage.goto(directLink)
     await expectMarkdown(secondPage, initialBody)
-    await page.getByLabel('Markdown body').fill(currentBody)
+    await writeMarkdown(page, currentBody)
     const current = await saveToGit(page, endpoint)
     expect(current.accepted_commit).not.toBe(created.accepted_commit)
-    await secondPage.getByLabel('Markdown body').fill(proposedBody)
+    await writeMarkdown(secondPage, proposedBody)
     const conflictPromise = secondPage.waitForResponse((response) =>
       new URL(response.url()).pathname === endpoint && response.request().method() === 'POST')
     await secondPage.getByRole('button', { name: 'Save', exact: true }).click()
@@ -117,7 +123,7 @@ export async function rehearseRepositoryContent(page: Page, organizationId: stri
   await expect(page.getByText('Linked in current Markdown')).toBeVisible()
 
   // A saved export excludes a later unsaved draft and names its actual Git commit.
-  await page.getByLabel('Markdown body').fill(`${linkedBody}\nUnsaved browser-only text.\n`)
+  await writeMarkdown(page, `${linkedBody}\nUnsaved browser-only text.\n`)
   const exportPromise = page.waitForResponse((response) =>
     new URL(response.url()).pathname === `${graph}/documents/${created.content_id}/export/html`)
   const downloadPromise = page.waitForEvent('download')
@@ -141,7 +147,7 @@ export async function rehearseRepositoryContent(page: Page, organizationId: stri
   } finally {
     await download.delete()
   }
-  await page.getByLabel('Markdown body').fill(linkedBody)
+  await writeMarkdown(page, linkedBody)
 
   // Configure monitoring on the newly authored Git-only document through the
   // visible editor, then reload it from the retained SQL settings.

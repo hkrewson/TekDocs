@@ -39,7 +39,9 @@ export async function rehearseRepositoryContent(page: Page, organizationId: stri
   const proposedBody = '# Device setup\n\nReviewed repair instructions.\n'
 
   await page.goto(documentation)
-  await page.getByRole('button', { name: 'Repository content', exact: true }).click()
+  const libraryMore = page.locator('.knowledge-page-header .document-more-menu')
+  await libraryMore.getByText('More', { exact: true }).click()
+  await libraryMore.getByRole('button', { name: 'Repository content', exact: true }).click()
   await page.getByRole('button', { name: 'New document' }).click()
   await page.getByLabel('Title', { exact: true }).fill('Live Git setup guide')
   await page.getByText('Source details', { exact: true }).click()

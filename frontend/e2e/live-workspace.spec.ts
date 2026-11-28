@@ -1341,7 +1341,9 @@ test('real owner creates and enters a PostgreSQL-backed organization workspace',
   await page.getByLabel(/Time zone/).fill('America/Chicago')
   await page.getByRole('button', { name: 'Save site' }).click()
   await expect(page.getByText('Live Recovery Site was added.', { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Archive', exact: true }).click()
+  const recoverySiteDrawer = page.getByRole('dialog', { name: 'Live Recovery Site' })
+  await recoverySiteDrawer.getByText('More', { exact: true }).click()
+  await recoverySiteDrawer.getByRole('button', { name: 'Archive', exact: true }).click()
   await page.getByRole('alertdialog').getByRole('button', { name: 'Archive', exact: true }).click()
   await expect(page.getByText('Live Recovery Site and its locations were archived.', { exact: true })).toBeVisible()
 

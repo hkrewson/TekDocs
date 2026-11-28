@@ -840,7 +840,7 @@ test('real owner creates and enters a PostgreSQL-backed organization workspace',
   await page.getByRole('button', { name: /^Needs attention/ }).click()
   await expect(page).toHaveURL(/doc_library=health/)
   await expect(page.getByRole('button', { name: /Live Acme onboarding/ })).toBeVisible()
-  await page.getByRole('button', { name: 'Browse documents' }).click()
+  await page.getByRole('button', { name: 'All documents' }).click()
   await page.getByRole('button', { name: 'New document' }).click()
   await page.getByRole('button', { name: 'Upload file' }).click()
   await page.getByLabel('Document title').fill('Live vendor source file')

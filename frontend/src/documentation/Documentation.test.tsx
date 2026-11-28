@@ -440,6 +440,13 @@ it('loads the complete content-health queue from the server', async () => {
   expect(await screen.findByRole('button', { name: /Off-page stale checklist/ })).toBeVisible()
   expect(screen.queryByRole('button', { name: /Current standard/ })).not.toBeInTheDocument()
   expect(within(screen.getByRole('navigation', { name: 'documents pages' })).getByText('1–25 of 26')).toBeVisible()
+
+  await user.click(screen.getByRole('button', { name: 'All documents' }))
+  await waitFor(() => expect(listDocuments).toHaveBeenLastCalledWith(
+    {}, expect.any(AbortSignal), expect.objectContaining({ health: '', page: 1, page_size: 25 }),
+  ))
+  expect(await screen.findByRole('button', { name: /Current standard/ })).toBeVisible()
+  expect(screen.queryByRole('button', { name: /Off-page stale checklist/ })).not.toBeInTheDocument()
 })
 
 it('lists titles and persists an independently edited block', async () => {

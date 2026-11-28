@@ -1,13 +1,13 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { translate } from '../i18n/localization'
 import { lockBodyScroll } from '../shell/bodyScrollLock'
 import './unsavedChanges.css'
 
-export default function UnsavedChangesDialog({ dirty, busy, onKeep, onDiscard }: { dirty: boolean; busy: boolean; onKeep: () => void; onDiscard: () => void }) {
+export default function UnsavedChangesDialog({ dirty, busy, returnFocus = null, onKeep, onDiscard }: { dirty: boolean; busy: boolean; returnFocus?: HTMLElement | null; onKeep: () => void; onDiscard: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const [previous] = useState(() => returnFocus ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null))
   useEffect(() => {
     const dialog = dialogRef.current!
-    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const releaseScroll = lockBodyScroll()
     dialog.showModal()
     return () => {
@@ -15,7 +15,7 @@ export default function UnsavedChangesDialog({ dirty, busy, onKeep, onDiscard }:
       releaseScroll()
       if (previous?.isConnected) previous.focus({ preventScroll: true })
     }
-  }, [])
+  }, [previous])
   return <dialog ref={dialogRef} className="unsaved-changes-dialog" aria-labelledby="unsaved-changes-title" aria-describedby="unsaved-changes-description" onKeyDown={(event) => {
     if (event.key !== 'Tab') return
     const buttons = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]

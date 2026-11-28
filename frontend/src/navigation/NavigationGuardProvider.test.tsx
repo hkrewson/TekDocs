@@ -33,8 +33,13 @@ function setup() {
 it('presents draft protection in the departure interaction without waiting for another module', () => {
   setup()
   fireEvent.change(screen.getByLabelText('Draft'), { target: { value: 'Unsaved' } })
-  fireEvent.click(screen.getByRole('button', { name: 'Close form' }))
+  const trigger = screen.getByRole('button', { name: 'Close form' })
+  screen.getByLabelText('Draft').focus()
+  fireEvent.pointerDown(trigger)
+  fireEvent.click(trigger)
   expect(screen.getByRole('dialog')).toBeVisible()
+  fireEvent.click(screen.getByRole('button', { name: 'Keep editing' }))
+  expect(trigger).toHaveFocus()
 })
 
 it('blocks page and section links, preserves values on Keep editing, and clears them on Discard', async () => {

@@ -1064,7 +1064,7 @@ test.describe.serial('native template browser acceptance', () => {
     const templateState = await reviewed.json() as { read_only: boolean; role: string; enrollment?: { can_apply: boolean } }
     expect(templateState).toMatchObject({ read_only: true, role: 'enrolled', enrollment: { can_apply: false } })
     await expect(reader.getByText('Template changes are not permitted for this document.', { exact: true })).toBeVisible()
-    await expect(reader.getByRole('button', { name: 'Apply reviewed update', exact: true })).toHaveCount(0)
+    await expect(reader.getByRole('button', { name: 'Apply reviewed update', exact: true })).toBeDisabled()
     } catch (error) { failed = true; primaryError = error }
     try { await viewer.close() } catch (error) { if (!failed) throw error }
     if (failed) throw primaryError

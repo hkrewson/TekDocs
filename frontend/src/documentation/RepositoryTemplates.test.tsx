@@ -23,6 +23,7 @@ it('enrolls with reviewed definition and independent, live and pinned section ch
   const user = userEvent.setup(), onCreated = vi.fn()
   const client = { ...browserRepositoryClient, templates: vi.fn().mockResolvedValue({ results: [{ id: 'template', title: 'Runbook', definition_sha256: 'hash', sections: [{ id: 'one', title: 'Steps', markdown: 'Text' }, { id: 'two', title: 'Policy', markdown: 'Fixed' }] }], count: 1, page: 1, page_size: 25, has_more: false }), enrollTemplate: vi.fn().mockResolvedValue(source) }
   mount(<RepositoryTemplateLibrary organizationId="client" workspaceName="Client" client={client} onCreated={onCreated} />)
+  expect(screen.getByRole('heading', { name: 'Git-backed templates', level: 2 })).toBeInTheDocument()
   await user.click(await screen.findByRole('button', { name: 'Use Git-backed template' }))
   await user.selectOptions(screen.getByLabelText('Behavior for Steps'), 'live')
   await user.selectOptions(screen.getByLabelText('Behavior for Policy'), 'pinned')
@@ -36,6 +37,8 @@ it('applies the exact reviewed revision and detaches only a clean review', async
   const client = { ...browserRepositoryClient, template: vi.fn().mockResolvedValue(enrolled), templateAction: vi.fn().mockResolvedValue(source) }
   mount(<RepositoryTemplates source={source} organizationId="client" client={client} disabled={false} onSaved={onSaved} onEditingChange={vi.fn()} />)
   await user.click(screen.getByRole('button', { name: 'Template settings and updates' }))
+  expect(await screen.findByRole('heading', { name: 'Enrolled from Runbook', level: 2 })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'Available source text', level: 3 })).toBeInTheDocument()
   await user.selectOptions(await screen.findByLabelText('Behavior for Policy'), 'pinned')
   expect(screen.getByRole('button', { name: 'Make Policy a local copy' })).toBeDisabled()
   await user.click(screen.getByRole('button', { name: 'Apply reviewed update' }))

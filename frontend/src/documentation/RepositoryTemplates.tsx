@@ -65,8 +65,8 @@ export function RepositoryTemplates({ source, organizationId, client, disabled, 
         <button type="button" className="primary-button" disabled={!dirty} onClick={() => { void write({ action: 'configure', base_commit: source.accepted_commit, base_blob: source.source_blob, enabled: config.enabled, library_visible: config.library_visible, fragment_ids: config.selected_fragment_ids }) }}>{translate('repository.templates.save')}</button>
       </fieldset>}
       {enrollment && review && <>
-        <h3>{translate('repository.templates.source', { title: enrollment.source_title })}</h3><p>{translate('repository.templates.review')}</p>
-        <ul>{enrollment.changes.map(row => <li key={row.id}><strong>{row.title}</strong><p>{translate(`repository.templates.${row.state}`)}</p>{row.state === 'conflict' && <p>{translate('repository.templates.conflictHelp')}</p>}{row.mode === 'copy' && row.current_markdown !== undefined && <><h4>{translate('repository.templates.local')}</h4><pre>{row.current_markdown}</pre></>}<h4>{translate('repository.templates.proposed')}</h4><pre>{row.markdown}</pre>
+        <h2>{translate('repository.templates.source', { title: enrollment.source_title })}</h2><p>{translate('repository.templates.review')}</p>
+        <ul>{enrollment.changes.map(row => <li key={row.id}><strong>{row.title}</strong><p>{translate(`repository.templates.${row.state}`)}</p>{row.state === 'conflict' && <p>{translate('repository.templates.conflictHelp')}</p>}{row.mode === 'copy' && row.current_markdown !== undefined && <><h3>{translate('repository.templates.local')}</h3><pre>{row.current_markdown}</pre></>}<h3>{translate('repository.templates.proposed')}</h3><pre>{row.markdown}</pre>
           {row.state === 'removed' ? <label><input type="checkbox" disabled={locked} checked={rules[row.id] === 'keep'} onChange={event => setRules(current => { const next = { ...current }; if (event.target.checked) next[row.id] = 'keep'; else delete next[row.id]; return next })} />{translate('repository.templates.keep')}</label>
             : <Behavior title={row.title} disabled={locked} keep={row.state !== 'added'} value={rules[row.id] ?? (row.state === 'added' ? 'copy' : 'keep')} onChange={value => setRules({ ...rules, [row.id]: value })} />}
           {row.state === 'conflict' && !rules[row.id] && <button type="button" disabled={locked} onClick={() => setRules({ ...rules, [row.id]: 'keep' })}>{translate('repository.templates.keep')}</button>}
@@ -100,12 +100,12 @@ export function RepositoryTemplateLibrary({ organizationId, workspaceName, clien
       onCreated(created)
     } catch (error) { setError(failure(error)) } finally { setBusy(false) }
   }
-  return <section className="content-section repository-template-library" aria-label={translate('repository.templates.library')}><h3>{translate('repository.templates.library')}</h3>
+  return <section className="content-section repository-template-library" aria-label={translate('repository.templates.library')}><h2>{translate('repository.templates.library')}</h2>
     {error && <div role="alert"><p>{error}</p>{!draft && <button type="button" onClick={() => { setError(''); setResult(null); setRetry(value => value + 1) }}>{translate('common.retry')}</button>}</div>}
     {draft ? <>
       <p>{translate('documentation.templatePrimaryCopy')}</p>
       <label>{translate('documentation.clientDocumentTitle')}<input value={draft.title} maxLength={240} disabled={busy} onChange={event => setDraft({ ...draft, title: event.target.value })} /></label>
-      {draft.source.sections.map(section => <div key={section.id}><h4>{section.title}</h4><Behavior title={section.title} value={draft.rules[section.id]} disabled={busy} onChange={value => setDraft({ ...draft, rules: { ...draft.rules, [section.id]: value as RepositoryTemplateMode } })} /><details><summary>{translate('documentation.previewSection')}</summary><pre>{section.markdown}</pre></details></div>)}
+      {draft.source.sections.map(section => <div key={section.id}><h3>{section.title}</h3><Behavior title={section.title} value={draft.rules[section.id]} disabled={busy} onChange={value => setDraft({ ...draft, rules: { ...draft.rules, [section.id]: value as RepositoryTemplateMode } })} /><details><summary>{translate('documentation.previewSection')}</summary><pre>{section.markdown}</pre></details></div>)}
       <p>{translate('documentation.templateBehaviorHelp')}</p>
       <button type="button" className="primary-button" disabled={busy || !draft.title.trim()} onClick={() => { void create() }}>{translate('repository.templates.create')}</button>
       <button type="button" className="secondary-button" disabled={busy} onClick={() => attempt(() => { setDraft(null); setError(''); setResult(null); setRetry(value => value + 1) })}>{translate('common.cancel')}</button>

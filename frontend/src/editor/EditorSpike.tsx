@@ -215,7 +215,7 @@ export function EditorSpike({ initialMarkdown = markdownFixture, title = 'Firewa
     <section className="editor-section" aria-label="Markdown editor feasibility spike">
       <div className="editor-toolbar">
         <div><strong>{title}</strong>{description && <span>{description}</span>}</div>
-        <div className="mode-tabs" role="tablist" aria-label="Editor mode">
+        <div className="mode-tabs" role="tablist" aria-label="Editor mode" tabIndex={0}>
           {tab('wysiwyg', 'Editor')}
           {tab('markdown', 'Markdown')}
           {tab('preview', 'Preview')}

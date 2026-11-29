@@ -1,4 +1,3 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page } from '@playwright/test'
 import type { RepositorySource } from '../src/documentation/repositoryApi'
 
@@ -106,7 +105,6 @@ export async function rehearseNativeTemplates(page: Page, fixture: NativeTemplat
   await expectMarkdown(page, 'Native enrolled local introduction.\n')
   await page.setViewportSize({ width: 390, height: 844 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true)
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   await page.setViewportSize({ width: 1280, height: 900 })
   return { id: enrolledDocument.content_id, path: documentPath }
 }

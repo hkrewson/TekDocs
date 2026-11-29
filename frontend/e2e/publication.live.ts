@@ -1001,17 +1001,32 @@ test('cross-Workspace reuse retains distinct pins, live updates, file versions a
 
 
 test.describe.serial('native template browser acceptance', () => {
-  let document: Awaited<ReturnType<typeof rehearseNativeTemplates>> | undefined
+  let acceptedDocument: Awaited<ReturnType<typeof rehearseNativeTemplates>> | undefined
 
   test('new template documents preserve copy live and pinned sections through reviewed updates and detach', async ({ page }) => {
     const state = JSON.parse(await readFile(`${stateDirectory}/ready.json`, 'utf8')) as State
     await page.context().addCookies([{ name: state.session_name, value: state.sessions.owner, url: 'http://localhost:8080' }])
-    document = await rehearseNativeTemplates(page, state.native_templates, state.template.organization_id)
+    acceptedDocument = await rehearseNativeTemplates(page, state.native_templates, state.template.organization_id)
+  })
+
+  test('new template documents keep reviewed controls accessible on narrow screens', async ({ page }) => {
+    expect(acceptedDocument).toBeDefined()
+    const state = JSON.parse(await readFile(`${stateDirectory}/ready.json`, 'utf8')) as State
+    await page.context().addCookies([{ name: state.session_name, value: state.sessions.owner, url: 'http://localhost:8080' }])
+    await page.goto(acceptedDocument!.path)
+    await openRepositoryDisclosure(page, 'Document tools')
+    const settings = page.getByRole('button', { name: 'Template settings and updates', exact: true })
+    const review = page.waitForResponse(response => response.request().method() === 'GET' && new URL(response.url()).pathname.endsWith(`/content-graph/authoring/${acceptedDocument!.id}/template`))
+    await settings.click()
+    expect((await review).status()).toBe(200)
+    await page.setViewportSize({ width: 390, height: 844 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true)
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   })
 
   test('new template documents deny template changes to read-only viewers', async ({ page, browser }) => {
-    expect(document).toBeDefined()
-    const accepted = document!
+    expect(acceptedDocument).toBeDefined()
+    const accepted = acceptedDocument!
     const state = JSON.parse(await readFile(`${stateDirectory}/ready.json`, 'utf8')) as State
     const viewer = await browser.newContext()
     let failed = false

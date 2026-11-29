@@ -5,7 +5,7 @@ start here. Historical review narratives are supporting evidence, not the live
 work queue. `.github/release-candidate.json` pins the latest exact-source
 publication record; the checkout's HEAD may be a later evidence/tooling commit.
 
-## Prepared 1.1.0 candidate; published 1.0.0 remains the latest release
+## Published 1.1.0
 
 The [1.1.0 candidate](1.1.0-candidate.md) packages the reviewed post-1.0
 task-focused interface, Knowledge authoring and bounded NetBox/renderer
@@ -13,10 +13,20 @@ corrections. It also replaces the ambiguous version-only runtime claim with
 semantic version, exact source revision and release state derived from the
 immutable application tag relationship. The
 [layered source review](1.1.0-source-review.md) covers the complete range from
-`v1.0.0` through the versioned release commit. The maintainer authorized its
-single-push release pipeline on November 28, 2026; exact-source hosted gates,
-image publication, tags and receipt remain pending until that run succeeds.
-Production deployment remains separate.
+`v1.0.0` through release commit
+`4886a2feaccfcb4ba7ea02ad5043d010fc89cf52`.
+
+Exact-source Build
+[46246190511](https://github.com/hkrewson/TekDocs/actions/runs/46246190511)
+passed all 50 executed jobs and final validation on attempt 1. CI published the
+four tested images, generated their SBOMs, verified all eight signed provenance
+and SBOM attestations, and atomically delivered annotated application tag
+`v1.1.0` plus `receipts/v1.1.0`. The receipt commit is
+`3022a33e499ee4f0e84af25265e2b5dbf454af76`; its sole parent is the application
+commit and its sole change is `scripts/releases/v1.1.0.images`. Independent
+read-only reconciliation matched both tags, the retained receipt bytes, all
+four registry aliases and all eight attestations. Production deployment remains
+separate and was not performed by this release.
 
 ## Published 1.0.0
 
@@ -48,8 +58,8 @@ public raw bytes, all 55 rendered content pages returned successfully, and all
 
 The maintainer reports that production was separately advanced to a 1.0.0
 image. This release-preparation slice did not inspect production, so the host's
-exact source/digest identity is not reverified here. The pinned 1.0.0 manifest
-remains the published release authority until 1.1.0 completes.
+exact source/digest identity is not reverified here. The pinned 1.1.0 manifest
+is now the latest published release authority.
 
 ## Post-1.0 renderer browser maintenance
 

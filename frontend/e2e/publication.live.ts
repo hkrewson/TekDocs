@@ -1000,14 +1000,23 @@ test('cross-Workspace reuse retains distinct pins, live updates, file versions a
 })
 
 
-test('new template documents preserve copy live and pinned sections through reviewed updates and detach', async ({ page, browser }) => {
-  const state = JSON.parse(await readFile(`${stateDirectory}/ready.json`, 'utf8')) as State
-  await page.context().addCookies([{ name: state.session_name, value: state.sessions.owner, url: 'http://localhost:8080' }])
-  const document = await rehearseNativeTemplates(page, state.native_templates, state.template.organization_id)
-  const viewer = await browser.newContext()
-  let failed = false
-  let primaryError: unknown
-  try {
+test.describe.serial('native template browser acceptance', () => {
+  let document: Awaited<ReturnType<typeof rehearseNativeTemplates>> | undefined
+
+  test('new template documents preserve copy live and pinned sections through reviewed updates and detach', async ({ page }) => {
+    const state = JSON.parse(await readFile(`${stateDirectory}/ready.json`, 'utf8')) as State
+    await page.context().addCookies([{ name: state.session_name, value: state.sessions.owner, url: 'http://localhost:8080' }])
+    document = await rehearseNativeTemplates(page, state.native_templates, state.template.organization_id)
+  })
+
+  test('new template documents deny template changes to read-only viewers', async ({ page, browser }) => {
+    expect(document).toBeDefined()
+    const accepted = document!
+    const state = JSON.parse(await readFile(`${stateDirectory}/ready.json`, 'utf8')) as State
+    const viewer = await browser.newContext()
+    let failed = false
+    let primaryError: unknown
+    try {
     await viewer.addCookies([{ name: state.session_name, value: state.sessions.viewer, url: 'http://localhost:8080' }])
     const reader = await viewer.newPage()
     additionalDiagnostics.set(page, [attachPublicationDiagnostics(reader, { scenario: 'native_templates' })])
@@ -1021,8 +1030,8 @@ test('new template documents preserve copy live and pinned sections through revi
     const auth = boundary('/api/v1/auth/context')
     const workspacePath = '/api/v1/workspaces/organizations/' + state.native_templates.organization_id
     const workspace = boundary(workspacePath)
-    const source = boundary(workspacePath + '/content-graph/authoring/' + document.id)
-    await reader.goto(document.path)
+    const source = boundary(workspacePath + '/content-graph/authoring/' + accepted.id)
+    await reader.goto(accepted.path)
     expect((await session).status()).toBe(200)
     const authenticated = await auth
     expect(authenticated.status()).toBe(200)
@@ -1033,7 +1042,7 @@ test('new template documents preserve copy live and pinned sections through revi
     const settings = reader.getByRole('button', { name: 'Template settings and updates', exact: true })
     await expect(settings).toBeVisible()
     await expect(settings).toBeEnabled()
-    const review = boundary(workspacePath + '/content-graph/authoring/' + document.id + '/template')
+    const review = boundary(workspacePath + '/content-graph/authoring/' + accepted.id + '/template')
     await settings.click()
     const reviewed = await review
     expect(reviewed.status()).toBe(200)
@@ -1041,7 +1050,8 @@ test('new template documents preserve copy live and pinned sections through revi
     expect(templateState).toMatchObject({ read_only: true, role: 'none' })
     await expect(reader.getByText('Template changes are not permitted for this document.', { exact: true })).toBeVisible()
     await expect(reader.getByRole('button', { name: 'Apply reviewed update', exact: true })).toHaveCount(0)
-  } catch (error) { failed = true; primaryError = error }
-  try { await viewer.close() } catch (error) { if (!failed) throw error }
-  if (failed) throw primaryError
+    } catch (error) { failed = true; primaryError = error }
+    try { await viewer.close() } catch (error) { if (!failed) throw error }
+    if (failed) throw primaryError
+  })
 })

@@ -3672,6 +3672,7 @@ def test_native_template_runtime_viewer_requires_client_assignment(native_enroll
             assert response.status_code == 200, response.content
         assert responses[1].json()["markdown"] == "Initial instructions.\n"
         review = responses[2].json()
+        assert review["role"] == "enrolled"
         assert review["read_only"] is True
         assert review["enrollment"]["can_apply"] is False
         assert [row["mode"] for row in review["enrollment"]["changes"]] == ["copy", "copy", "pinned"]

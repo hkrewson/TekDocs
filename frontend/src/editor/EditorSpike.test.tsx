@@ -132,8 +132,7 @@ describe('editor feasibility spike', () => {
     const user = userEvent.setup()
     render(<EditorSpike />)
 
-    expect(screen.getByRole('toolbar', { name: 'Block formatting' })).toHaveAttribute('tabindex', '0')
-    expect(screen.getByRole('tablist', { name: 'Editor mode' })).toHaveAttribute('tabindex', '0')
+    expect(screen.getByRole('toolbar', { name: 'Block formatting' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Task list' })).toBeDisabled()
     expect(await screen.findByRole('button', { name: 'Task list' })).toBeEnabled()
 

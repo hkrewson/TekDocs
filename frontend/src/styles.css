@@ -922,7 +922,6 @@ select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .editor-toolbar strong { font-size: 13px; }
 .editor-toolbar span { color: var(--muted); font-size: 11px; }
 .mode-tabs { display: flex; align-items: center; gap: 2px; border-bottom: 1px solid var(--border-strong); }
-.mode-tabs:focus-visible, .editor-format-controls:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .mode-tabs button { padding: 7px 10px; color: var(--muted); background: transparent; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
 .mode-tabs button.selected { color: var(--text); border-bottom-color: var(--accent); }
 .editor-format-controls { min-height: 46px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; overflow-x: auto; background: #f5f3ee; border-bottom: 1px solid var(--border); }
@@ -931,6 +930,7 @@ select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .editor-format-controls button { width: 32px; height: 32px; display: inline-grid; place-items: center; padding: 0; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
 .editor-format-controls button:hover { color: var(--text); background: #ebe8e0; border-color: var(--border); }
 .editor-format-controls button:disabled, .editor-format-controls select:disabled { cursor: wait; opacity: .55; }
+.repository-editor-fields:disabled .mode-tabs, .repository-editor-fields:disabled .editor-format-controls { flex-wrap: wrap; overflow-x: visible; }
 .editor-history-controls { margin-left: auto; padding-right: 0; border-right: 0; }
 .milkdown-host { min-height: 480px; padding: 24px 30px; }
 .milkdown-host .milkdown { box-shadow: none; }

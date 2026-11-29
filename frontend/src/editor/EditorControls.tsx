@@ -126,7 +126,7 @@ export function EditorControls({ editor, ready, onDiagram, diagramButtonRef }: P
   )
 
   return (
-    <div className="editor-format-controls" role="toolbar" aria-label="Block formatting" tabIndex={0}>
+    <div className="editor-format-controls" role="toolbar" aria-label="Block formatting">
       <select aria-label="Text style" defaultValue="" disabled={!ready} onChange={setTextStyle}>
         <option value="" disabled>Text style</option>
         <option value="paragraph">Paragraph</option>

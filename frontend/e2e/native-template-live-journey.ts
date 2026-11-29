@@ -11,7 +11,10 @@ async function expectMarkdown(page: Page, markdown: string) {
 }
 async function edit(page: Page, path: string, markdown: string) {
   await page.goto(path)
-  await page.getByLabel('Markdown body', { exact: true }).fill(markdown)
+  await page.getByRole('tab', { name: 'Markdown', exact: true }).click()
+  const source = page.getByRole('textbox', { name: 'Markdown source', exact: true })
+  await source.fill(markdown)
+  await expect(source).toHaveValue(markdown)
   const saved = page.waitForResponse(response => response.url().endsWith('/content-graph/authoring') && response.request().method() === 'POST')
   await page.getByRole('button', { name: 'Save', exact: true }).click()
   expect((await saved).status()).toBe(200)
@@ -21,6 +24,9 @@ async function mutation(page: Page, name: string, status = 200) {
   const saved = page.waitForResponse(response => response.url().endsWith('/template') && response.request().method() === 'POST')
   await templateRegion(page).getByRole('button', { name, exact: true }).click()
   expect((await saved).status()).toBe(status)
+  if (status >= 200 && status < 300) {
+    await expect(templateRegion(page).getByRole('button', { name: 'Close', exact: true })).toHaveCount(0)
+  }
 }
 export async function rehearseNativeTemplates(page: Page, fixture: NativeTemplateFixture, foreignOrganizationId: string) {
   const clientPath = `/workspaces/organizations/${fixture.organization_id}/documentation`
@@ -91,6 +97,8 @@ export async function rehearseNativeTemplates(page: Page, fixture: NativeTemplat
   await mutation(page, 'Apply reviewed update')
   expect(await rendered()).toContain('Native pinned newest.')
   expect(await rendered()).toContain('Native copied local edit.')
+  await page.goto(documentPath)
+  await page.getByText('Document tools', { exact: true }).click()
   await page.getByRole('button', { name: 'Template settings and updates', exact: true }).click()
   await mutation(page, `Make ${fixture.fragments.live.title} a local copy`)
   await edit(page, `/documentation?repository=${fixture.fragments.live.id}`, 'Native live after detach.\n')

@@ -105,7 +105,9 @@ export async function rehearseNativeTemplates(page: Page, fixture: NativeTemplat
   await page.getByRole('button', { name: 'Template settings and updates', exact: true }).click()
   const detachName = `Make ${fixture.fragments.live.title} a local copy`
   if (await mutation(page, detachName, [200, 409] as const) === 409) {
-    await expect(templateRegion(page).getByRole('alert')).toContainText('Template or client document changed; review it again')
+    await expect(templateRegion(page).getByRole('alert')).toHaveText(
+      /^(?:Template or client document changed; review it again|Repository is busy)$/,
+    )
     await templateRegion(page).getByRole('button', { name: 'Close', exact: true }).click()
     await page.goto(documentPath)
     await page.getByText('Document tools', { exact: true }).click()

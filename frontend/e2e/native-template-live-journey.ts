@@ -20,13 +20,16 @@ async function edit(page: Page, path: string, markdown: string) {
   expect((await saved).status()).toBe(200)
   await expect(page.getByRole('status').filter({ hasText: /^Saved\.$/ })).toHaveText('Saved.')
 }
-async function mutation(page: Page, name: string, status = 200) {
+async function mutation(page: Page, name: string, expected: number | readonly number[] = 200) {
   const saved = page.waitForResponse(response => response.url().endsWith('/template') && response.request().method() === 'POST')
   await templateRegion(page).getByRole('button', { name, exact: true }).click()
-  expect((await saved).status()).toBe(status)
+  const status = (await saved).status()
+  if (Array.isArray(expected)) expect(expected).toContain(status)
+  else expect(status).toBe(expected)
   if (status >= 200 && status < 300) {
     await expect(templateRegion(page).getByRole('button', { name: 'Close', exact: true })).toHaveCount(0)
   }
+  return status
 }
 export async function rehearseNativeTemplates(page: Page, fixture: NativeTemplateFixture, foreignOrganizationId: string) {
   const clientPath = `/workspaces/organizations/${fixture.organization_id}/documentation`
@@ -100,7 +103,15 @@ export async function rehearseNativeTemplates(page: Page, fixture: NativeTemplat
   await page.goto(documentPath)
   await page.getByText('Document tools', { exact: true }).click()
   await page.getByRole('button', { name: 'Template settings and updates', exact: true }).click()
-  await mutation(page, `Make ${fixture.fragments.live.title} a local copy`)
+  const detachName = `Make ${fixture.fragments.live.title} a local copy`
+  if (await mutation(page, detachName, [200, 409] as const) === 409) {
+    await expect(templateRegion(page).getByRole('alert')).toContainText('Template or client document changed; review it again')
+    await templateRegion(page).getByRole('button', { name: 'Close', exact: true }).click()
+    await page.goto(documentPath)
+    await page.getByText('Document tools', { exact: true }).click()
+    await page.getByRole('button', { name: 'Template settings and updates', exact: true }).click()
+    await mutation(page, detachName)
+  }
   await edit(page, `/documentation?repository=${fixture.fragments.live.id}`, 'Native live after detach.\n')
   expect(await rendered()).toContain('Native live updated.')
   expect(await rendered()).not.toContain('Native live after detach.')

@@ -49,8 +49,6 @@ import type { InventoryClient } from './inventory/api'
 import { browserWebhooksClient } from './integrations/api'
 import type { WebhooksClient } from './integrations/api'
 import type { NetworksClient } from './networks/api'
-import { ActivityLog } from './operations/ActivityLog'
-import { Reminders } from './operations/Reminders'
 import { browserStaffAdministrationClient } from './staff/api'
 import type { StaffAdministrationClient } from './staff/api'
 import { browserNotificationDeliveryAdminClient, browserNotificationsClient } from './notifications/api'
@@ -81,6 +79,7 @@ const Overview = lazy(() => import('./workspaces/Overview'))
 
 const Assets = lazy(async () => ({ default: (await import('./inventory/Assets')).Assets }))
 const AccessControl = lazy(async () => ({ default: (await import('./access-control/AccessControl')).AccessControl }))
+const ActivityLog = lazy(async () => ({ default: (await import('./operations/ActivityLog')).ActivityLog }))
 const ClientPortal = lazy(async () => ({ default: (await import('./portal/ClientPortal')).ClientPortal }))
 const CredentialReferences = lazy(async () => ({ default: (await import('./credential-references/CredentialReferences')).CredentialReferences }))
 const CustomFields = lazy(async () => ({ default: (await import('./custom-fields/CustomFields')).CustomFields }))
@@ -92,6 +91,7 @@ const Organizations = lazy(async () => ({ default: (await import('./organization
 const People = lazy(async () => ({ default: (await import('./people/People')).People }))
 const Products = lazy(async () => ({ default: (await import('./catalog/Products')).Products }))
 const RecycleBin = lazy(async () => ({ default: (await import('./recycle-bin/RecycleBin')).RecycleBin }))
+const Reminders = lazy(async () => ({ default: (await import('./operations/Reminders')).Reminders }))
 const SecuritySettings = lazy(async () => ({ default: (await import('./auth/SecuritySettings')).SecuritySettings }))
 const StaffAdministration = lazy(async () => ({ default: (await import('./staff/StaffAdministration')).StaffAdministration }))
 const Sites = lazy(async () => ({ default: (await import('./sites/Sites')).Sites }))

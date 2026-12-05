@@ -67,6 +67,12 @@ the renderer dependency contract, frontend type checking, 27 focused frontend
 tests and an isolated diagram export on the rebuilt development renderer
 passed. Hosted full validation and production-image evidence are pending.
 
+The dependency updates raised the production frontend shell to 131,958
+compressed bytes against its 131,072-byte limit. Loading Activity Log and
+Reminders on demand reduces the shell to 127,721 bytes under the same limit.
+The production frontend build and 28 focused shell, navigation and operations
+tests passed.
+
 ## Published 1.0.0
 
 The [1.0.0 candidate](1.0.0-candidate.md) freezes the Git-backed compatibility

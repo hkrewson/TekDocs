@@ -138,7 +138,7 @@ describe('application shell', () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ results: [], count: 0, page: 1, page_size: 50, has_more: false, actions: [] }), { status: 200 }))
     render(app('/activity'))
 
-    expect(screen.getByRole('heading', { name: 'Activity' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Activity' })).toBeInTheDocument()
     expect(await screen.findByText('No activity matches these filters.')).toBeInTheDocument()
     expect(screen.queryByText(/Planned|Not scheduled/)).not.toBeInTheDocument()
   })

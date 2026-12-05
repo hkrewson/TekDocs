@@ -1,9 +1,22 @@
 import { expect, type Page } from '@playwright/test'
 import type { RepositorySource } from '../src/documentation/repositoryApi'
+import { openRepositoryDocument } from './repository-document-navigation'
 
 export type NativeTemplateFixture = { organization_id: string; source_id: string; fragments: Record<'copy' | 'live' | 'pinned', { id: string; title: string }> }
 const modes = ['copy', 'live', 'pinned'] as const
 const templateRegion = (page: Page) => page.getByRole('region', { name: 'Template settings and updates', exact: true })
+const templateSettings = (page: Page) => templateRegion(page).getByRole('button', { name: 'Template settings and updates', exact: true })
+
+async function openTemplateReview(page: Page, reviewPath: string, keyboard = false) {
+  const settings = templateSettings(page)
+  if (keyboard) await settings.focus()
+  const [review] = await Promise.all([
+    page.waitForResponse(response => new URL(response.url()).pathname === reviewPath && response.request().method() === 'GET'),
+    keyboard ? page.keyboard.press('Enter') : settings.click(),
+  ])
+  expect(review.status()).toBe(200)
+  await expect(templateRegion(page).getByRole('heading', { name: 'Enrolled from Native browser template', exact: true })).toBeVisible()
+}
 async function expectMarkdown(page: Page, markdown: string) {
   await page.getByRole('tab', { name: 'Markdown', exact: true }).click()
   await expect(page.getByRole('textbox', { name: 'Markdown source', exact: true })).toHaveValue(markdown)
@@ -59,6 +72,8 @@ export async function rehearseNativeTemplates(page: Page, fixture: NativeTemplat
   const { response, document: enrolledDocument } = await enrolled
   expect(response.status()).toBe(201)
   const documentPath = `${clientPath}?repository=${enrolledDocument.content_id}`
+  const authoringPath = `${clientApi}/authoring/${enrolledDocument.content_id}`
+  const reviewPath = `${authoringPath}/template`
   await expect(page).toHaveURL(new RegExp(`[?&]repository=${enrolledDocument.content_id}(?:&|$)`))
   const openedSource = await sourceRead
   expect(openedSource.status()).toBe(200)
@@ -83,9 +98,9 @@ export async function rehearseNativeTemplates(page: Page, fixture: NativeTemplat
   expect(current).toContain('Native live updated.')
   expect(current).toContain('Native pinned original.')
   expect(current).not.toContain('Native copy updated.')
-  await page.goto(documentPath)
+  await openRepositoryDocument(page, documentPath, authoringPath)
   await page.getByText('Document tools', { exact: true }).click()
-  await page.getByRole('button', { name: 'Template settings and updates', exact: true }).click()
+  await openTemplateReview(page, reviewPath)
   await templateRegion(page).getByLabel(`Behavior for ${fixture.fragments.pinned.title}`, { exact: true }).selectOption('pinned')
   await templateRegion(page).getByLabel(`Behavior for ${fixture.fragments.copy.title}`, { exact: true }).selectOption('keep')
   const editor = await page.context().newPage()
@@ -94,38 +109,39 @@ export async function rehearseNativeTemplates(page: Page, fixture: NativeTemplat
   await expect(templateRegion(page).getByRole('alert')).toContainText('Template or client document changed; review it again')
   await templateRegion(page).getByRole('button', { name: 'Close', exact: true }).click()
   await page.getByRole('button', { name: 'Discard changes', exact: true }).click()
-  await page.getByRole('button', { name: 'Template settings and updates', exact: true }).click()
+  await openTemplateReview(page, reviewPath)
   await templateRegion(page).getByLabel(`Behavior for ${fixture.fragments.pinned.title}`, { exact: true }).selectOption('pinned')
   await templateRegion(page).getByLabel(`Behavior for ${fixture.fragments.copy.title}`, { exact: true }).selectOption('keep')
   await mutation(page, 'Apply reviewed update')
-  expect(await rendered()).toContain('Native pinned newest.')
-  expect(await rendered()).toContain('Native copied local edit.')
-  await page.goto(documentPath)
-  await page.getByText('Document tools', { exact: true }).click()
-  await page.getByRole('button', { name: 'Template settings and updates', exact: true }).click()
+  const updated = await rendered()
+  expect(updated).toContain('Native pinned newest.')
+  expect(updated).toContain('Native copied local edit.')
+  // The saved editor already has the new source. Reopen its review without
+  // restarting the concurrent document reads that accompany a page navigation.
+  await openTemplateReview(page, reviewPath)
   const detachName = `Make ${fixture.fragments.live.title} a local copy`
   if (await mutation(page, detachName, [200, 409] as const) === 409) {
     await expect(templateRegion(page).getByRole('alert')).toHaveText(
       /^(?:Template or client document changed; review it again|Repository is busy)$/,
     )
     await templateRegion(page).getByRole('button', { name: 'Close', exact: true }).click()
-    await page.goto(documentPath)
-    await page.getByText('Document tools', { exact: true }).click()
-    await page.getByRole('button', { name: 'Template settings and updates', exact: true }).click()
+    await openTemplateReview(page, reviewPath)
     await mutation(page, detachName)
   }
-  await edit(page, `/documentation?repository=${fixture.fragments.live.id}`, 'Native live after detach.\n')
-  expect(await rendered()).toContain('Native live updated.')
-  expect(await rendered()).not.toContain('Native live after detach.')
+  const sourceEditor = await page.context().newPage()
+  try {
+    await edit(sourceEditor, `/documentation?repository=${fixture.fragments.live.id}`, 'Native live after detach.\n')
+  } finally {
+    await sourceEditor.close()
+  }
+  const detached = await rendered()
+  expect(detached).toContain('Native live updated.')
+  expect(detached).not.toContain('Native live after detach.')
   expect((await page.request.get(`/api/v1/workspaces/organizations/${foreignOrganizationId}/content-graph/authoring/${enrolledDocument.content_id}/template`)).status()).toBe(404)
-  await page.goto(documentPath)
-  await page.getByText('Document tools', { exact: true }).click()
-  const settings = page.getByRole('button', { name: 'Template settings and updates', exact: true })
-  await settings.focus()
-  await page.keyboard.press('Enter')
+  await openTemplateReview(page, reviewPath, true)
   await expect(templateRegion(page).getByRole('button', { name: `Make ${fixture.fragments.live.title} a local copy`, exact: true })).toHaveCount(0)
   await templateRegion(page).getByRole('button', { name: 'Close', exact: true }).click()
-  await expect(settings).toHaveAttribute('aria-expanded', 'false')
+  await expect(templateSettings(page)).toHaveAttribute('aria-expanded', 'false')
   await expectMarkdown(page, 'Native enrolled local introduction.\n')
   await page.setViewportSize({ width: 390, height: 844 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true)

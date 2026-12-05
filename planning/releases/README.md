@@ -36,6 +36,23 @@ contract and repository policy suite passed. Hosted CodeQL confirmation remains
 pending. Backend alert #325 is deferred. No new release or production change is
 claimed.
 
+## Native template browser validation follow-up
+
+The November 30 [scheduled build](https://github.com/hkrewson/TekDocs/actions/runs/46503465155)
+exhausted the native-template test budget while reopening Document tools after
+a successful detach. The [manual build](https://github.com/hkrewson/TekDocs/actions/runs/46484996949)
+received two detach conflicts after page loads with overlapping reads. The
+unchanged journey passed locally, so the hosted failures are intermittent.
+
+The journey now uses the saved editor for fresh template reviews around detach,
+checks the exact review response and visible enrollment, and reads the rendered
+document once per assertion group. The browser still exercises stale-review
+rejection, successful detach, local-copy independence, keyboard access, and
+cross-Workspace denial. The retained Compose project's publication browser gate
+passed all 17 cases and server verification with the correction. Full
+assurance on corrected `main` is pending. No release publication is required
+for this test-only correction.
+
 ## Published 1.0.0
 
 The [1.0.0 candidate](1.0.0-candidate.md) freezes the Git-backed compatibility

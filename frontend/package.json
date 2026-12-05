@@ -25,7 +25,7 @@
     "@milkdown/kit": "^7.22.0",
     "@milkdown/react": "^7.22.0",
     "cytoscape": "^3.33.1",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
     "lucide-react": "^1.29.0",
     "mermaid": "11.16.1",
     "openapi-fetch": "^0.17.0",
@@ -33,7 +33,7 @@
     "qrcode.react": "^4.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router": "8.3.0"
+    "react-router": "8.5.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.12.1",

@@ -53,6 +53,20 @@ passed all 17 cases and server verification with the correction. Full
 assurance on corrected `main` is pending. No release publication is required
 for this test-only correction.
 
+## December 5 frontend and renderer dependency maintenance
+
+The [main push build](https://github.com/hkrewson/TekDocs/actions/runs/47535788273)
+failed npm's high-severity check for DOMPurify and React Router. Repeating the
+production audit against both lockfiles also identified vulnerable `ws` in the
+renderer. The frontend now pins DOMPurify 3.5.1 and React Router 8.5.3. The
+renderer resolves DOMPurify 3.5.1 and `ws` 8.23.1 within its existing dependency
+ranges. Mermaid, Puppeteer and Chromium pins stay aligned.
+
+Both production npm audits report zero vulnerabilities. Both license checks,
+the renderer dependency contract, frontend type checking, 27 focused frontend
+tests and an isolated diagram export on the rebuilt development renderer
+passed. Hosted full validation and production-image evidence are pending.
+
 ## Published 1.0.0
 
 The [1.0.0 candidate](1.0.0-candidate.md) freezes the Git-backed compatibility

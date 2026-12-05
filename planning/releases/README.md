@@ -28,6 +28,14 @@ read-only reconciliation matched both tags, the retained receipt bytes, all
 four registry aliases and all eight attestations. Production deployment remains
 separate and was not performed by this release.
 
+## Local quality maintenance after 1.1.0
+
+The [CodeQL triage record](../codeql-quality-triage.md) records the explicit
+error exit for renderer-checker alert #166. The targeted CLI tests, dependency
+contract and repository policy suite passed. Hosted CodeQL confirmation remains
+pending. Backend alert #325 is deferred. No new release or production change is
+claimed.
+
 ## Published 1.0.0
 
 The [1.0.0 candidate](1.0.0-candidate.md) freezes the Git-backed compatibility

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -122,6 +123,40 @@ class RendererDependencyContractTests(unittest.TestCase):
         self.assertEqual(contract["versions"]["zod"], ["4.6.7"])
         self.assertEqual(contract["versions"]["chromium_series"], 152)
         self.assertEqual(set(contract["contract_file_sha256"]), set(MODULE.CONTRACT_FILES))
+
+    def test_cli_writes_validated_contract(self) -> None:
+        output = self.root / "evidence" / "contract.json"
+        result = subprocess.run(
+            [sys.executable, str(MODULE_PATH), "--root", str(self.root), "--output", str(output)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Renderer dependency contract passed:", result.stdout)
+        self.assertEqual(result.stderr, "")
+        self.assertEqual(json.loads(output.read_text(encoding="utf-8")), MODULE.build_contract(self.root))
+
+    def test_cli_invalid_contract_exits_without_writing_evidence(self) -> None:
+        package = self.read_json("renderer/package.json")
+        package["dependencies"]["puppeteer"] = "^25.7.0"
+        self.write_json("renderer/package.json", package)
+        output = self.root / "evidence" / "contract.json"
+
+        result = subprocess.run(
+            [sys.executable, str(MODULE_PATH), "--root", str(self.root), "--output", str(output)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("error:", result.stderr)
+        self.assertIn("exact semantic version", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual(result.stdout, "")
+        self.assertFalse(output.parent.exists())
 
     def test_rejects_version_ranges(self) -> None:
         package = self.read_json("renderer/package.json")

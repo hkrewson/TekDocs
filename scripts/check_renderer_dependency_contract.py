@@ -334,7 +334,7 @@ def main() -> int:
     try:
         contract = build_contract(args.root.resolve())
     except ContractError as exc:
-        parser.error(str(exc))
+        return parser.error(str(exc))
 
     rendered = json.dumps(contract, indent=2, sort_keys=True) + "\n"
     if args.output:

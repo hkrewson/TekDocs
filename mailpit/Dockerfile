@@ -20,7 +20,7 @@ RUN go mod edit -require=golang.org/x/net@v0.62.0 \
     && cat /mailpit-build-info
 
 # Match upstream runtime layout without carrying its vulnerable executable layer.
-FROM alpine:3.24.3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 RUN apk upgrade --no-cache && apk add --no-cache tzdata
 COPY --from=builder /mailpit /mailpit
 RUN ln -sf /mailpit /usr/sbin/sendmail && ln -sf /mailpit /usr/local/bin/sendmail

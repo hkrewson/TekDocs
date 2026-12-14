@@ -146,3 +146,18 @@ formats. Unrelated local Wiki edits are preserved.
 is not accepted until the exact production/AMD64 probe passes.
 **Blocked for release/activation:** hosted evidence and the later trust/schema/key-custody/mixed-history migration gates. No production
 deployment, signing-key rotation, historical rewriting or backup conversion occurred.
+
+## Hosted preflight correction
+
+Initial push run `49202014707` and manual full run `49202013888` failed before
+runtime jobs: the new CMS test filename shifted the round-robin PostgreSQL
+module allocation. `python3 -m unittest scripts/tests/test_postgres_shard_plan.py`
+reproduced five failures locally with a no-op Docker planner (no extra stack).
+The runner now excludes the new file from the legacy round-robin inventory and
+assigns it explicitly to `core-b`. Existing allocation assertions and coverage
+requirements are unchanged. The failure ledger retains both failed attempts;
+new exact-source hosted validation is required.
+
+The authorized Wiki commits through `15cf4cb` are published. Public raw contents
+for Roadmap, Security-model and Documentation match the committed pages; unrelated
+working edits in Integrations-and-API and Networks were not staged or published.

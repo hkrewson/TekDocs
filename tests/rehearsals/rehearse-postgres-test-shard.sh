@@ -68,6 +68,7 @@ case "$shard" in
       ! -name 'test_content_include_schema_cleanup.py' \
       ! -name 'test_document_discovery.py' \
       ! -name 'test_exception_response_boundaries.py' \
+      ! -name 'test_pq_cms.py' \
       ! -name 'test_permission_idor_matrix.py' \
       ! -name 'test_key_entity_publication_migration.py' \
       ! -name 'test_content_key_publication_migration.py' \
@@ -121,8 +122,9 @@ case "$shard" in
           'apps/core/tests/test_exception_response_boundaries.py')
         ;;
       core-b)
-        core_files=$(printf '%s\n%s\n' "$core_files" \
-          'apps/core/tests/test_content_include_schema_cleanup.py')
+        core_files=$(printf '%s\n%s\n%s\n' "$core_files" \
+          'apps/core/tests/test_content_include_schema_cleanup.py' \
+          'apps/core/tests/test_pq_cms.py')
         ;;
     esac
     # shellcheck disable=SC2086

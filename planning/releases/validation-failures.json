@@ -1693,6 +1693,46 @@
       "next_action": "Keep integrations in the regression fixture, assert the intermediate client Integrations route, then activate the exact Data model child and assert custom fields. Require the corrected exact-source hosted live journey and final aggregate to pass without changing product navigation, retries or timeouts.",
       "fix_commit": null,
       "retest_run": null
+    },
+    {
+      "run_id": "49202014707",
+      "job": "Prepare and validate workflow policy",
+      "owner": "TekDocs maintainer",
+      "reproduction": "python3 -m unittest scripts/tests/test_postgres_shard_plan.py: reproduced five failures before changing the runner; planning substitutes a no-op Docker executable, provisions no stack.",
+      "cause": "Adding test_pq_cms.py to the sorted round-robin core inventory redistributed later existing modules. The baseline allocation assertions correctly failed; final validation consequently failed with required jobs skipped.",
+      "next_action": "Assign the new CMS module explicitly to core-b, retain baseline assertions and complete exact-source hosted assurance.",
+      "fix_commit": null,
+      "retest_run": null
+    },
+    {
+      "run_id": "49202014707",
+      "job": "Validation passed",
+      "owner": "TekDocs maintainer",
+      "reproduction": "python3 -m unittest scripts/tests/test_postgres_shard_plan.py: reproduced five failures before changing the runner; planning substitutes a no-op Docker executable, provisions no stack.",
+      "cause": "Adding test_pq_cms.py to the sorted round-robin core inventory redistributed later existing modules. The baseline allocation assertions correctly failed; final validation consequently failed with required jobs skipped.",
+      "next_action": "Assign the new CMS module explicitly to core-b, retain baseline assertions and complete exact-source hosted assurance.",
+      "fix_commit": null,
+      "retest_run": null
+    },
+    {
+      "run_id": "49202013888",
+      "job": "Prepare and validate workflow policy",
+      "owner": "TekDocs maintainer",
+      "reproduction": "python3 -m unittest scripts/tests/test_postgres_shard_plan.py: reproduced five failures before changing the runner; planning substitutes a no-op Docker executable, provisions no stack.",
+      "cause": "Adding test_pq_cms.py to the sorted round-robin core inventory redistributed later existing modules. The baseline allocation assertions correctly failed; final validation consequently failed with required jobs skipped.",
+      "next_action": "Assign the new CMS module explicitly to core-b, retain baseline assertions and complete exact-source hosted assurance.",
+      "fix_commit": null,
+      "retest_run": null
+    },
+    {
+      "run_id": "49202013888",
+      "job": "Validation passed",
+      "owner": "TekDocs maintainer",
+      "reproduction": "python3 -m unittest scripts/tests/test_postgres_shard_plan.py: reproduced five failures before changing the runner; planning substitutes a no-op Docker executable, provisions no stack.",
+      "cause": "Adding test_pq_cms.py to the sorted round-robin core inventory redistributed later existing modules. The baseline allocation assertions correctly failed; final validation consequently failed with required jobs skipped.",
+      "next_action": "Assign the new CMS module explicitly to core-b, retain baseline assertions and complete exact-source hosted assurance.",
+      "fix_commit": null,
+      "retest_run": null
     }
   ]
 }

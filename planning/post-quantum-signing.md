@@ -261,8 +261,7 @@ both required. The [adapter closeout](post-quantum-cms-adapter.md) records 85 te
 provider-upgrade compatibility and CI preparation. Production architecture
 validation and full costs remain open; local evidence is not hosted acceptance.
 
-**Blocked for activation:** hosted production/AMD64 evidence, existing Django
-audit findings, schema migration, key-custody implementation and mixed-history
+**Blocked for activation:** hosted production/AMD64 evidence, schema migration, key-custody implementation and mixed-history
 recovery remain open. The adapter has no application issuance call sites.
 
 The original planning change performed no runtime tests or key generation.

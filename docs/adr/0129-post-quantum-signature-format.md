@@ -149,7 +149,7 @@ source/variant/architecture. Its failure blocks existing release dependencies.
 
 **No-go for activation yet:** hosted results are pending, as are the later
 historical trust refactor, additive schema, key inventory, mixed-record recovery
-and application authorization/payload bindings. Full audit also finds pre-existing
-Django advisories requiring a separate maintenance disposition before release.
+and application authorization/payload bindings. The authorized Django 5.2.20
+maintenance update resolves all nine original package-audit findings.
 No legacy verifier, schema, API, backup format or issuance path is changed by
 this decision. See [adapter closeout](../../planning/post-quantum-cms-adapter.md).

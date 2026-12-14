@@ -154,5 +154,21 @@
       ]
     }
   ],
-  "disposition": "Existing Django 5.2.17 advisories block release acceptance; no suppression or unrelated dependency upgrade in the CMS slice."
+  "disposition": "All nine recorded Django advisories resolved by 5.2.20. Full locked runtime package audit clean; production image scans and hosted runtime acceptance remain separate gates.",
+  "remediation": {
+    "date": "2026-12-13",
+    "package": "django",
+    "previous_version": "5.2.17",
+    "fixed_version": "5.2.20",
+    "baseline_reproduction": "pip-audit in the retained backend: nine advisories in Django 5.2.17, exit 1",
+    "patched_audit": {
+      "command": "pip-audit --no-deps --disable-pip -r requirements.lock --format json",
+      "packages": 75,
+      "known_advisories": 0,
+      "exit_code": 0
+    },
+    "release_notes": "https://docs.djangoproject.com/en/5.2/releases/5.2.20/",
+    "license": "BSD-3-Clause (unchanged)",
+    "scope": "Only Django changed in both hash-locked dependency sets; minimum supported patch raised to 5.2.20."
+  }
 }

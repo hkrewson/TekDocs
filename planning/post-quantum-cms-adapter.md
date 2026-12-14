@@ -9,8 +9,8 @@ application signing/key migration work. No PQ issuance is enabled.
 
 Select pyHanko 0.38.2's public CMS signer/integrity APIs, pyhanko-certvalidator
 0.33.1 and their asn1crypto parser. Update cryptography from 50.0.0 to the currently
-supported 51.0.1; the rebuilt wheel uses OpenSSL 4.1.1. Other existing dependency
-versions remain unchanged. Both runtime/development locks carry package hashes.
+supported 51.0.1; the rebuilt wheel uses OpenSSL 4.1.1. The subsequent authorized Django maintenance update selects 5.2.20; other existing
+dependency versions remain unchanged. Both runtime/development locks carry package hashes.
 The lock generator was adapted to `docker compose exec` in the existing backend
 using temporary tool/work directories; its new-container script was not run.
 
@@ -107,7 +107,8 @@ Existing SBOM/license/image vulnerability gates remain required. These checks
 run in integration/release lanes, not every light push; the database-free unit
 gate runs in the ordinary code lane too.
 
-**Hosted status: not run.** No push or workflow dispatch was authorized/performed.
+**Hosted status: pending.** The maintainer authorized the Django fix, push and
+full hosted validation on December 13, 2026.
 Production containers, AMD64 runtime, full supported upgrade/recovery and the
 aggregate release gate remain hosted acceptance. The repository prohibits running
 their separate-container/stack recipes locally. `make test-pq-cms` is the strongest
@@ -121,11 +122,17 @@ known advisories for all 14 new/updated packages. The repository production
 license policy passes when applied to the locked runtime distributions installed
 in the rebuilt image. Exact production SBOM/image scans remain hosted gates.
 
-The full audit is **not clean**: unchanged Django 5.2.17 has nine reported
-advisories; the recorded fixes span 5.2.19 and 5.2.20. They predate this dependency delta.
-No advisory was suppressed and Django was not silently upgraded inside the CMS
-slice. Treat this as a separate maintenance/release blocker, not PQ readiness
-evidence. A package audit is not an OpenSSL or whole-image vulnerability scan.
+The original full audit reproduced nine advisories in Django 5.2.17 (exit 1).
+The authorized maintenance update raises the minimum and both hash-locked pins
+to Django 5.2.20; only Django changes in those lockfiles. The full locked runtime
+package audit now reports zero known advisories (exit 0). No suppression was
+added. Django remains on the supported 5.2 LTS series with its unchanged BSD
+license. See the [upstream security fixes](https://docs.djangoproject.com/en/5.2/releases/5.2.20/).
+The rebuilt retained backend reports Django 5.2.20; all 85 `make test-pq-cms`
+cases and the standalone CMS probe (positive plus ten negative cases) pass again.
+No application use of RasterField, GeoDjango, cache_page or UpdateCacheMiddleware
+was found. Existing signatures, key storage, database schema and recovery formats
+are unchanged. Package audit results do not replace the hosted image scan.
 
 Source review checked: no application call sites or settings activation; exact
 external trust pins; both required signatures; bounded/profile-aware parsing;
@@ -137,6 +144,5 @@ formats. Unrelated local Wiki edits are preserved.
 **Verified:** adapter selection, local tests/interoperability and CI preparation.
 **Inferred:** production behavior should match the tested locked stack, but this
 is not accepted until the exact production/AMD64 probe passes.
-**Blocked for release/activation:** hosted evidence, existing Django audit findings
-and the later trust/schema/key-custody/mixed-history migration gates. No production
+**Blocked for release/activation:** hosted evidence and the later trust/schema/key-custody/mixed-history migration gates. No production
 deployment, signing-key rotation, historical rewriting or backup conversion occurred.

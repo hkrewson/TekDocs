@@ -41,8 +41,8 @@ refreshes cryptography to 51.0.1, and records 85 passing CMS/compatibility/recov
 secret tests in the rebuilt ARM64 backend plus independent OpenSSL verification.
 Exact production-image/AMD64 checks are prepared in CI; hosted results remain
 pending. No application signing format, schema or backup format changed.
-The full dependency audit identifies nine pre-existing Django 5.2.17 advisories,
-with fixes through 5.2.20, as a separate release-blocking maintenance item.
+The authorized Django 5.2.20 maintenance update resolves all nine reproduced
+Django 5.2.17 advisories; the full locked runtime package audit is now clean.
 
 The [CodeQL triage record](../codeql-quality-triage.md) records the explicit
 error exit for renderer-checker alert #166. The targeted CLI tests, dependency

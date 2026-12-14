@@ -1,0 +1,41 @@
+{
+  "profile": "tekdocs-cms-ed25519-mldsa65-v1",
+  "verified": true,
+  "negative_cases": [
+    "payload_tamper",
+    "truncated_der",
+    "trailing_der",
+    "oversized_der",
+    "signer_stripping",
+    "duplicate_signer",
+    "algorithm_substitution",
+    "missing_algorithm_protection",
+    "signature_tamper",
+    "trust_substitution"
+  ],
+  "cms_bytes": 9923,
+  "sign_ms": 138.451,
+  "verify_ms": 118.203,
+  "architecture": "aarch64",
+  "python": "3.13.15",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "packages": {
+    "pyHanko": "0.38.2",
+    "pyhanko-certvalidator": "0.33.1",
+    "asn1crypto": "1.5.1",
+    "cryptography": "51.0.1"
+  },
+  "source_revision": "development",
+  "image_variant": "development",
+  "host_openssl": "OpenSSL 3.6.0 1 Oct 2025 (Library: OpenSSL 3.6.0 1 Oct 2025)",
+  "independent_tool_cms_verified": true,
+  "independent_tool_tamper_rejected": true,
+  "checkout_revision": "e2631153418d2f8fa2d0045ef57bb2f607d95242",
+  "source_sha256": {
+    "backend/tekdocs/pq_cms.py": "d7cf24fc6ba862c6a5dab8b0c9af0845f3addb5cb8f36d1a2d788ef7933c590a",
+    "backend/tekdocs/pq_cms_probe.py": "147063d7d2def02f33c70a021c8f21ca20f71fac5a0ed55e360fb9ac3c24563a",
+    "backend/requirements.lock": "685867d69cc4f7b9467e984c3ed6b118e8b3e0d68be20806b7a9bbede7902a32",
+    "scripts/probe_cms_interop.py": "eb5ecda05522ab8eb34ced0cb07f5e9371d55b68d5f9f4aacfb846641b39f3aa"
+  },
+  "image_id": "sha256:4738aa1cd93c27232a571cb8dbc5138e25e9f11704da93d2576b5f1375a3e9b9"
+}

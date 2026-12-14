@@ -15,3 +15,4 @@ transition review.
 | [0125](0125-native-primary-file-controls.md) | Primary-file controls for Git-native documents | accepted scope; runtime validation pending | 2026-11-03 |
 | [0126](0126-native-key-configuration-and-evidence.md) | Native key configuration and frozen evidence | accepted scope; local validation complete | 2026-11-03 |
 | [0127](0127-native-template-enrollment.md) | Native template enrollment and retained source proof | accepted scope; validation in progress | 2026-11-03 |
+| [0129](0129-post-quantum-signature-format.md) | CMS dual signatures for new retained evidence | accepted dormant adapter; hosted validation pending | 2026-12-13 |

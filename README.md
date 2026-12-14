@@ -29,8 +29,11 @@ The [immediate 1.0 closeout plan](planning/1.0-closeout-plan.md) now uses a clea
 Git-backed start with reviewed manual document copies, Git-backed workflow
 validation and final acceptance. The six remaining automatic legacy-migration
 gaps are deferred and do not block 1.0. Existing data remains intact. A
-distinct TekDocs [interface rework](planning/post-1.0-interface-rework.md) is the
-first post-1.0 priority.
+distinct TekDocs [interface rework](planning/post-1.0-interface-rework.md) was the
+first post-1.0 priority. The next priority is
+[post-quantum signing with historical and recovery compatibility](planning/post-quantum-signing.md).
+The CMS adapter is locally validated and production/AMD64 checks are prepared in
+CI; application issuance and existing backup formats remain unchanged.
 
 ## 0.9.19 release candidate
 

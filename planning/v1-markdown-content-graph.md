@@ -12,7 +12,10 @@ workflow validation, then candidate acceptance. The November 2 scope revision
 defers the six remaining automatic legacy-migration gaps; existing data remains
 intact. Historical migration milestones below retain their original evidence
 but do not override that current release boundary. The maintainer's first post-1.0 priority
-is the [end-to-end interface rework](post-1.0-interface-rework.md).
+was the [end-to-end interface rework](post-1.0-interface-rework.md). As of
+December 13, 2026, the next engineering priority is
+[post-quantum signing with compatible history and recovery](post-quantum-signing.md)
+(TD-PQ-001). Remaining interface acceptance stays open.
 
 ## Version boundary
 

@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-13",
+  "tool": "pip-audit 2.10.1",
+  "scope": "backend/requirements.lock",
+  "new_or_updated_packages": [
+    {
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "known_advisories": 0
+    },
+    {
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "known_advisories": 0
+    },
+    {
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "known_advisories": 0
+    },
+    {
+      "name": "asn1crypto",
+      "version": "1.5.1",
+      "known_advisories": 0
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "known_advisories": 0
+    },
+    {
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "known_advisories": 0
+    },
+    {
+      "name": "multidict",
+      "version": "7.2.1",
+      "known_advisories": 0
+    },
+    {
+      "name": "oscrypto",
+      "version": "1.3.0",
+      "known_advisories": 0
+    },
+    {
+      "name": "propcache",
+      "version": "0.5.4",
+      "known_advisories": 0
+    },
+    {
+      "name": "pyhanko",
+      "version": "0.38.2",
+      "known_advisories": 0
+    },
+    {
+      "name": "pyhanko-certvalidator",
+      "version": "0.33.1",
+      "known_advisories": 0
+    },
+    {
+      "name": "tzlocal",
+      "version": "5.4.5",
+      "known_advisories": 0
+    },
+    {
+      "name": "uritools",
+      "version": "7.0.3",
+      "known_advisories": 0
+    },
+    {
+      "name": "yarl",
+      "version": "1.25.1",
+      "known_advisories": 0
+    }
+  ],
+  "existing_findings": [
+    {
+      "name": "django",
+      "version": "5.2.17",
+      "advisories": [
+        {
+          "id": "CVE-2026-111211",
+          "fix_versions": [
+            "5.2.19",
+            "6.0.10",
+            "6.1.3"
+          ]
+        },
+        {
+          "id": "CVE-2026-111362",
+          "fix_versions": [
+            "5.2.19",
+            "6.0.10",
+            "6.1.3"
+          ]
+        },
+        {
+          "id": "CVE-2026-132092",
+          "fix_versions": [
+            "5.2.20",
+            "6.0.11",
+            "6.1.4"
+          ]
+        },
+        {
+          "id": "CVE-2026-132809",
+          "fix_versions": [
+            "5.2.20",
+            "6.0.11",
+            "6.1.4"
+          ]
+        },
+        {
+          "id": "CVE-2026-115868",
+          "fix_versions": [
+            "5.2.20",
+            "6.0.11",
+            "6.1.4"
+          ]
+        },
+        {
+          "id": "CVE-2026-127929",
+          "fix_versions": [
+            "5.2.20",
+            "6.0.11",
+            "6.1.4"
+          ]
+        },
+        {
+          "id": "CVE-2026-124827",
+          "fix_versions": [
+            "5.2.20",
+            "6.0.11",
+            "6.1.4"
+          ]
+        },
+        {
+          "id": "CVE-2026-119642",
+          "fix_versions": [
+            "5.2.20",
+            "6.0.11",
+            "6.1.4"
+          ]
+        },
+        {
+          "id": "CVE-2026-125673",
+          "fix_versions": [
+            "5.2.20",
+            "6.0.11",
+            "6.1.4"
+          ]
+        }
+      ]
+    }
+  ],
+  "disposition": "Existing Django 5.2.17 advisories block release acceptance; no suppression or unrelated dependency upgrade in the CMS slice."
+}

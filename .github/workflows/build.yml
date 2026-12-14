@@ -168,6 +168,12 @@ jobs:
           python -m pip install --require-hashes -r backend/build-requirements.lock
           python -m pip install --require-hashes -r backend/requirements-dev.lock
           python -m pip install --no-build-isolation --no-deps ./backend
+      - name: Validate offline CMS adapter and existing recovery formats
+        working-directory: backend
+        env:
+          TEKDOCS_VALIDATE_RUNTIME_DATABASE: "false"
+          DJANGO_SETTINGS_MODULE: tekdocs.settings.test
+        run: pytest apps/core/tests/test_pq_cms.py apps/core/tests/test_recovery_archive.py apps/core/tests/test_recovery_preflight.py apps/core/tests/test_crypto.py apps/core/tests/test_secret_files.py -q
       - name: Lint, types, migrations, and OpenAPI drift
         working-directory: backend
         run: |
@@ -467,7 +473,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Build production images
         run: |
-          docker build --target production \
+          docker build --platform linux/amd64 --target production \
             --build-arg "TEKDOCS_SOURCE_REVISION=${GITHUB_SHA}" \
             --build-arg "TEKDOCS_RELEASE_STATE=${TEKDOCS_RELEASE_STATE}" \
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
@@ -504,6 +510,24 @@ jobs:
           backend_environment=$(docker image inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "${BACKEND_IMAGE}:${COMMIT_TAG}")
           grep -Fx "TEKDOCS_SOURCE_REVISION=${GITHUB_SHA}" <<< "$backend_environment"
           grep -Fx "TEKDOCS_RELEASE_STATE=${TEKDOCS_RELEASE_STATE}" <<< "$backend_environment"
+      - name: Validate CMS profile in the exact AMD64 production image
+        run: |
+          mkdir -p artifacts/post-quantum
+          reference="${BACKEND_IMAGE}:${COMMIT_TAG}"
+          [[ "$(docker image inspect --format '{{.Architecture}}' "$reference")" == "amd64" ]]
+          docker image inspect --format '{{.Id}}' "$reference" > artifacts/post-quantum/backend-image-id.txt
+          docker run --rm --platform linux/amd64 --network none --read-only \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --entrypoint python "$reference" -m tekdocs.pq_cms_probe \
+            --expected-architecture x86_64 --expected-variant production \
+            --expected-revision "$GITHUB_SHA" > artifacts/post-quantum/cms-amd64.json
+      - name: Retain CMS production-image evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: post-quantum-production-${{ github.sha }}
+          path: artifacts/post-quantum/
+          retention-days: 14
       - name: Verify Mailpit capture and persistence
         run: MAILPIT_TEST_IMAGE="${MAILPIT_IMAGE}:${COMMIT_TAG}" python3 tests/rehearsals/test-mailpit-image.py
       - name: Verify existing Mailpit data upgrade

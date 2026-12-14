@@ -221,6 +221,10 @@ test-recovery:
 test-recovery-archive:
 	docker compose run --rm --no-deps migrate pytest apps/core/tests/test_recovery_archive.py apps/core/tests/test_recovery_preflight.py -q
 
+.PHONY: test-pq-cms
+test-pq-cms:
+	docker compose exec -T -e TEKDOCS_VALIDATE_RUNTIME_DATABASE=false -e DJANGO_SETTINGS_MODULE=tekdocs.settings.test backend pytest apps/core/tests/test_pq_cms.py apps/core/tests/test_recovery_archive.py apps/core/tests/test_recovery_preflight.py apps/core/tests/test_crypto.py apps/core/tests/test_secret_files.py -q
+
 test-repository-recovery:
 	docker compose run --rm migrate pytest apps/core/tests/test_repository_recovery.py apps/core/tests/test_recovery_archive.py -q
 

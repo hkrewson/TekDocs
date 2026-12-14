@@ -1,0 +1,15 @@
+{
+  "generated_with": "50.0.0",
+  "manifest": {
+    "format": "tekdocs-static-publication/v4",
+    "fixture": "synthetic pre-PQ compatibility"
+  },
+  "canonical_markdown": "Synthetic historical publication.",
+  "sanitized_html": "<p>Synthetic historical publication.</p>",
+  "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAABVeyJmaXh0dXJlIjoic3ludGhldGljIHByZS1QUSBjb21wYXRpYmlsaXR5IiwiZm9ybWF0IjoidGVrZG9jcy1zdGF0aWMtcHVibGljYXRpb24vdjQifQAIbWFya2Rvd24AAAAAAAAAIVN5bnRoZXRpYyBoaXN0b3JpY2FsIHB1YmxpY2F0aW9uLgAEaHRtbAAAAAAAAAAoPHA+U3ludGhldGljIGhpc3RvcmljYWwgcHVibGljYXRpb24uPC9wPg==",
+  "content_digest": "e05936c29ee2c32731b3920c9f54c2f3a8b38167ab5ea6c052d186b6bc98e9a9",
+  "signature_algorithm": "Ed25519",
+  "signature": "cGY3IVvKfXGIV9x006gUj657Wl0D40JaydCSZ9dcihmkspUaRSOr3b33g8a0OvvV1H58pSYMigqG0RF93nffCg==",
+  "public_key": "N8haa_mK-UtebluCcf3HuIcQG6F2s0VGzeaKZzObdAo=",
+  "key_fingerprint": "54f330b1b2a73877ab0db814ce13e2c4ea65eff9324eab3eabade210de225258"
+}

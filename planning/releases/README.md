@@ -30,6 +30,20 @@ separate and was not performed by this release.
 
 ## Local quality maintenance after 1.1.0
 
+Next engineering priority, selected December 13, 2026:
+[TD-PQ-001 — post-quantum signing and recovery](../post-quantum-signing.md).
+This is a staged implementation plan, not a completed capability or release
+candidate. It preserves historical signatures and old backup compatibility;
+existing maintenance validation obligations below remain open.
+
+[Slice 1's adapter closeout](../post-quantum-cms-adapter.md) selects pyHanko 0.38.2,
+refreshes cryptography to 51.0.1, and records 85 passing CMS/compatibility/recovery/
+secret tests in the rebuilt ARM64 backend plus independent OpenSSL verification.
+Exact production-image/AMD64 checks are prepared in CI; hosted results remain
+pending. No application signing format, schema or backup format changed.
+The full dependency audit identifies nine pre-existing Django 5.2.17 advisories,
+with fixes through 5.2.20, as a separate release-blocking maintenance item.
+
 The [CodeQL triage record](../codeql-quality-triage.md) records the explicit
 error exit for renderer-checker alert #166. The targeted CLI tests, dependency
 contract and repository policy suite passed. Hosted CodeQL confirmation remains

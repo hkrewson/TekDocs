@@ -1,7 +1,7 @@
 # ADR 0129: CMS dual signatures for new retained evidence
 
-Date: 2026-12-13. Status: accepted for the dormant adapter; hosted production
-validation and application activation gates remain open.
+Date: 2026-12-13. Status: accepted; dormant adapter and hosted production
+validation complete. Application activation gates remain open.
 Scope: TD-PQ-001 slice 1. Maintainer authorized inventory, Docker validation and
 format selection; this record does not authorize deployment or new issuance.
 
@@ -142,13 +142,18 @@ historical Ed25519 compatibility tests. OpenSSL 3.6.0 independently verifies its
 CMS output. The selected production dependency licenses pass repository policy;
 new/updated packages have no reported advisories in the recorded audit.
 
-**Prepared in CI:** the backend job runs the CMS and existing recovery/secret
+**Verified in CI:** the backend job runs the CMS and existing recovery/secret
 suites; the production-containers job explicitly builds AMD64 and probes the exact
 production image with no network, read-only root, no capabilities and checked
 source/variant/architecture. Its failure blocks existing release dependencies.
 
-**No-go for activation yet:** hosted results are pending, as are the later
-historical trust refactor, additive schema, key inventory, mixed-record recovery
+Hosted run [49213292690](https://github.com/hkrewson/TekDocs/actions/runs/49213292690)
+passes all 49 executed jobs and final validation, including AMD64 production,
+image scans, supported upgrades and recovery. See the retained
+[artifact evidence](../../planning/post-quantum-hosted-evidence.json).
+
+**No-go for activation yet:** the later historical trust refactor, additive
+schema, key inventory, mixed-record recovery
 and application authorization/payload bindings. The authorized Django 5.2.20
 maintenance update resolves all nine original package-audit findings.
 No legacy verifier, schema, API, backup format or issuance path is changed by

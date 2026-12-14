@@ -39,8 +39,10 @@ existing maintenance validation obligations below remain open.
 [Slice 1's adapter closeout](../post-quantum-cms-adapter.md) selects pyHanko 0.38.2,
 refreshes cryptography to 51.0.1, and records 85 passing CMS/compatibility/recovery/
 secret tests in the rebuilt ARM64 backend plus independent OpenSSL verification.
-Exact production-image/AMD64 checks are prepared in CI; hosted results remain
-pending. No application signing format, schema or backup format changed.
+Exact production-image/AMD64 checks and all 49 executed jobs passed in
+[run 49213292690](https://github.com/hkrewson/TekDocs/actions/runs/49213292690)
+on `feed229b`, including all four image scans, supported upgrades and recovery.
+Slice 1 is complete. No application signing format, schema or backup format changed.
 The authorized Django 5.2.20 maintenance update resolves all nine reproduced
 Django 5.2.17 advisories; the full locked runtime package audit is now clean.
 

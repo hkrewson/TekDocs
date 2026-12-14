@@ -1,8 +1,8 @@
 # Post-quantum signing and recovery
 
 Planning ID: **TD-PQ-001**. Priority: **next engineering priority**, selected by
-the maintainer on December 13, 2026. Status: slice 1 adapter implemented and locally
-validated; hosted acceptance pending, new issuance disabled. No release version is assigned. This priority supersedes
+the maintainer on December 13, 2026. Status: slice 1 complete with local and hosted
+production/AMD64 acceptance; new issuance remains disabled. No release version is assigned. This priority supersedes
 the prior interface-first scheduling statement; remaining interface acceptance
 and maintenance evidence stay open. An active security defect may still preempt it.
 
@@ -55,7 +55,7 @@ Slice 1's [inventory and evidence](post-quantum-slice-1.md) establish local
 ML-DSA-65 capability and select [CMS dual signatures](../docs/adr/0129-post-quantum-signature-format.md).
 The [maintained pyHanko adapter](post-quantum-cms-adapter.md) now passes in the
 rebuilt ARM64 backend and its output verifies independently with host OpenSSL.
-Production-image/AMD64 checks are prepared in CI; hosted results remain open. The initial selection criteria
+Exact production-image/AMD64 checks pass in hosted CI. The initial selection criteria
 below remain the rationale; they are not a claim that new signing is implemented.
 
 Use standardized **ML-DSA-65** through the maintained `cryptography` library as
@@ -111,7 +111,7 @@ authenticated enrollment and rotation, and scope binding explicitly.
 Each completed slice is one descriptive commit with its own source review and
 evidence. Do not activate new issuance as a side effect of a schema migration.
 
-### 1. Crypto inventory, interoperability and format ADR
+### 1. Crypto inventory, interoperability and format ADR — complete
 
 - Inventory all persisted signature formats, hash bindings, producers, readers,
   database guards, API/export consumers and recovery secret paths. Include trust
@@ -258,11 +258,13 @@ preflight tests pass. See the [evidence record](post-quantum-slice-1.md).
 
 **Selected and locally validated:** pyHanko CMS with Ed25519 and ML-DSA-65 signers,
 both required. The [adapter closeout](post-quantum-cms-adapter.md) records 85 tests,
-provider-upgrade compatibility and CI preparation. Production architecture
-validation and full costs remain open; local evidence is not hosted acceptance.
+provider-upgrade compatibility and [hosted acceptance](post-quantum-hosted-evidence.json).
+Run 49213292690 passes all 49 executed jobs, including exact production AMD64,
+all four image scans, supported upgrades and backup/recovery. Full application
+issuance and recovery throughput budgets remain later-slice work.
 
-**Blocked for activation:** hosted production/AMD64 evidence, schema migration, key-custody implementation and mixed-history
-recovery remain open. The adapter has no application issuance call sites.
+**Blocked for activation:** historical verification refactoring, schema migration,
+key-custody implementation and mixed-history recovery remain open. The adapter has no application issuance call sites.
 
 The original planning change performed no runtime tests or key generation.
 Slice 1 subsequently ran synthetic-key probes and existing recovery tests; no

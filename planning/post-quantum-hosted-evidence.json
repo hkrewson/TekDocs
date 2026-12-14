@@ -1,17 +1,17 @@
 {
   "date": "2026-12-13",
   "scope": "TD-PQ-001 slice 1; dormant CMS adapter, unchanged issuance and backup formats",
-  "source_revision": "aec7d4b2cfe376a871ff2bb86f54d278d26388f2",
-  "workflow_run": 49203741563,
-  "workflow_url": "https://github.com/hkrewson/TekDocs/actions/runs/49203741563",
-  "production_job_id": 151393507282,
+  "source_revision": "feed229bc08ed416398362ee3bb8edaa071acc52",
+  "workflow_run": 49213292690,
+  "workflow_url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690",
+  "production_job_id": 151416357215,
   "artifact": {
-    "id": 16716523798,
-    "name": "post-quantum-production-aec7d4b2cfe376a871ff2bb86f54d278d26388f2",
-    "sha256": "039cb175f92eb90196c1aa50f6f27322b11c17ab792748a26892a64c9c28f3bc",
+    "id": 16720142012,
+    "name": "post-quantum-production-feed229bc08ed416398362ee3bb8edaa071acc52",
+    "sha256": "ee7b0653156f77db17a4d21ce5c8bcbd1743761491918f341df78ee5799af582",
     "downloaded_archive_digest_verified": true
   },
-  "backend_image_id": "sha256:2bd74868d41490920768972a1fc5cf5ba5b85f4d56386f5f27899abfd3d873cd",
+  "backend_image_id": "sha256:ba2f04b31061ed19e01ddadbce38f40ed50b28d839ee6dfdba890a03eb6fee59",
   "probe": {
     "profile": "tekdocs-cms-ed25519-mldsa65-v1",
     "verified": true,
@@ -28,8 +28,8 @@
       "trust_substitution"
     ],
     "cms_bytes": 9923,
-    "sign_ms": 236.007,
-    "verify_ms": 215.171,
+    "sign_ms": 389.88,
+    "verify_ms": 364.011,
     "architecture": "x86_64",
     "python": "3.13.15",
     "openssl": "OpenSSL 4.1.1 1 Dec 2026",
@@ -39,7 +39,7 @@
       "asn1crypto": "1.5.1",
       "cryptography": "51.0.1"
     },
-    "source_revision": "aec7d4b2cfe376a871ff2bb86f54d278d26388f2",
+    "source_revision": "feed229bc08ed416398362ee3bb8edaa071acc52",
     "image_variant": "production"
   },
   "source_sha256": {
@@ -47,7 +47,8 @@
     "backend/tekdocs/pq_cms_probe.py": "147063d7d2def02f33c70a021c8f21ca20f71fac5a0ed55e360fb9ac3c24563a",
     "backend/requirements.lock": "9d362e158a80ce76a068a7259e85b4ee4969a38079daee496401bb50cff768ff",
     "backend/requirements-dev.lock": "1fa4bd40237c8379bd19b547997cbd3af03644cae59eb252a0a127361cfb4c30",
-    ".github/workflows/build.yml": "a454b2e0cb1d8d496738a57fd862b6e725dad3f1638fafe72bfe06a873f27d66"
+    ".github/workflows/build.yml": "a454b2e0cb1d8d496738a57fd862b6e725dad3f1638fafe72bfe06a873f27d66",
+    "mailpit/Dockerfile": "6859bf20e0b25eaee101ea2224975d1764b8b3eda9737de26724d8bb1fc94de0"
   },
   "runtime_constraints": [
     "linux/amd64",
@@ -57,18 +58,682 @@
     "no-new-privileges",
     "no deployment secrets, database or application data mounts"
   ],
-  "full_workflow_status": "in_progress",
+  "full_workflow_status": "success",
   "notes": [
     "Single-call timings are evidence, not a throughput benchmark.",
     "Django 5.2.20 is pinned in both locks; the hosted full runtime dependency audit passed.",
     "No new signing issuance, key rotation, schema migration, backup conversion or production deployment."
   ],
-  "production_job_status": "failure",
-  "production_job_blocker": {
-    "package": "github.com/klauspost/compress",
-    "version": "v1.20.1",
-    "advisory": "CVE-2026-116591",
-    "fixed_version": "v1.20.2",
-    "scope": "Mailpit image; backend CMS probe, production licenses, backend/frontend/renderer scans passed"
+  "production_job_status": "success",
+  "previous_attempts": [
+    {
+      "date": "2026-12-13",
+      "scope": "TD-PQ-001 slice 1; dormant CMS adapter, unchanged issuance and backup formats",
+      "source_revision": "aec7d4b2cfe376a871ff2bb86f54d278d26388f2",
+      "workflow_run": 49203741563,
+      "workflow_url": "https://github.com/hkrewson/TekDocs/actions/runs/49203741563",
+      "production_job_id": 151393507282,
+      "artifact": {
+        "id": 16716523798,
+        "name": "post-quantum-production-aec7d4b2cfe376a871ff2bb86f54d278d26388f2",
+        "sha256": "039cb175f92eb90196c1aa50f6f27322b11c17ab792748a26892a64c9c28f3bc",
+        "downloaded_archive_digest_verified": true
+      },
+      "backend_image_id": "sha256:2bd74868d41490920768972a1fc5cf5ba5b85f4d56386f5f27899abfd3d873cd",
+      "probe": {
+        "profile": "tekdocs-cms-ed25519-mldsa65-v1",
+        "verified": true,
+        "negative_cases": [
+          "payload_tamper",
+          "truncated_der",
+          "trailing_der",
+          "oversized_der",
+          "signer_stripping",
+          "duplicate_signer",
+          "algorithm_substitution",
+          "missing_algorithm_protection",
+          "signature_tamper",
+          "trust_substitution"
+        ],
+        "cms_bytes": 9923,
+        "sign_ms": 236.007,
+        "verify_ms": 215.171,
+        "architecture": "x86_64",
+        "python": "3.13.15",
+        "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+        "packages": {
+          "pyHanko": "0.38.2",
+          "pyhanko-certvalidator": "0.33.1",
+          "asn1crypto": "1.5.1",
+          "cryptography": "51.0.1"
+        },
+        "source_revision": "aec7d4b2cfe376a871ff2bb86f54d278d26388f2",
+        "image_variant": "production"
+      },
+      "source_sha256": {
+        "backend/tekdocs/pq_cms.py": "d7cf24fc6ba862c6a5dab8b0c9af0845f3addb5cb8f36d1a2d788ef7933c590a",
+        "backend/tekdocs/pq_cms_probe.py": "147063d7d2def02f33c70a021c8f21ca20f71fac5a0ed55e360fb9ac3c24563a",
+        "backend/requirements.lock": "9d362e158a80ce76a068a7259e85b4ee4969a38079daee496401bb50cff768ff",
+        "backend/requirements-dev.lock": "1fa4bd40237c8379bd19b547997cbd3af03644cae59eb252a0a127361cfb4c30",
+        ".github/workflows/build.yml": "a454b2e0cb1d8d496738a57fd862b6e725dad3f1638fafe72bfe06a873f27d66"
+      },
+      "runtime_constraints": [
+        "linux/amd64",
+        "network none",
+        "read-only root",
+        "cap-drop ALL",
+        "no-new-privileges",
+        "no deployment secrets, database or application data mounts"
+      ],
+      "full_workflow_status": "failure",
+      "notes": [
+        "Single-call timings are evidence, not a throughput benchmark.",
+        "Django 5.2.20 is pinned in both locks; the hosted full runtime dependency audit passed.",
+        "No new signing issuance, key rotation, schema migration, backup conversion or production deployment."
+      ],
+      "production_job_status": "failure",
+      "production_job_blocker": {
+        "package": "github.com/klauspost/compress",
+        "version": "v1.20.1",
+        "advisory": "CVE-2026-116591",
+        "fixed_version": "v1.20.2",
+        "scope": "Mailpit image; backend CMS probe, production licenses, backend/frontend/renderer scans passed"
+      },
+      "supported_upgrade_status": "success",
+      "supported_recovery_status": "success"
+    }
+  ],
+  "supported_upgrade_status": "success",
+  "supported_recovery_status": "success",
+  "run_attempt": 1,
+  "successful_jobs": 49,
+  "skipped_jobs": [
+    "release-extended / Assign validation failure follow-up",
+    "Publish tested production images"
+  ],
+  "production_steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Build production images",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify immutable build identity",
+      "conclusion": "success"
+    },
+    {
+      "name": "Validate CMS profile in the exact AMD64 production image",
+      "conclusion": "success"
+    },
+    {
+      "name": "Retain CMS production-image evidence",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify Mailpit capture and persistence",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify existing Mailpit data upgrade",
+      "conclusion": "success"
+    },
+    {
+      "name": "Rehearse the production diagram path",
+      "conclusion": "success"
+    },
+    {
+      "name": "Validate Python production licenses",
+      "conclusion": "success"
+    },
+    {
+      "name": "Generate image SBOMs with pinned Syft",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "conclusion": "success"
+    },
+    {
+      "name": "Scan backend image",
+      "conclusion": "success"
+    },
+    {
+      "name": "Scan frontend image",
+      "conclusion": "success"
+    },
+    {
+      "name": "Scan diagram renderer image",
+      "conclusion": "success"
+    },
+    {
+      "name": "Scan Mailpit image",
+      "conclusion": "success"
+    },
+    {
+      "name": "Write production image scan evidence",
+      "conclusion": "success"
+    },
+    {
+      "name": "Record production diagram image evidence",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "conclusion": "success"
+    },
+    {
+      "name": "Preserve tested application images for publication",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Upload tested application images",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "Prepare and validate workflow policy",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399264868"
+    },
+    {
+      "name": "Frontend code and tests",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520450"
+    },
+    {
+      "name": "Backend static validation",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520454"
+    },
+    {
+      "name": "Focused PostgreSQL runtime and RLS boundary",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520494"
+    },
+    {
+      "name": "Dependency, license, code, and secret policy",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520544"
+    },
+    {
+      "name": "release-codeql / Check scheduled assurance freshness",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520573"
+    },
+    {
+      "name": "PostgreSQL shard (core-c)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520749"
+    },
+    {
+      "name": "PostgreSQL shard (core-a-1)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520758"
+    },
+    {
+      "name": "PostgreSQL shard (route-access)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520761"
+    },
+    {
+      "name": "PostgreSQL shard (template-migration-c)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520766"
+    },
+    {
+      "name": "PostgreSQL shard (route-methods)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520776"
+    },
+    {
+      "name": "PostgreSQL shard (route-session)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520792"
+    },
+    {
+      "name": "PostgreSQL shard (monitored-migration)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520798"
+    },
+    {
+      "name": "PostgreSQL shard (core-a-2)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520799"
+    },
+    {
+      "name": "PostgreSQL shard (core-a-5)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520806"
+    },
+    {
+      "name": "PostgreSQL shard (core-b)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520808"
+    },
+    {
+      "name": "PostgreSQL shard (diagram-migration)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520809"
+    },
+    {
+      "name": "PostgreSQL shard (content-key-migration)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520814"
+    },
+    {
+      "name": "PostgreSQL shard (key-entity-migration)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520822"
+    },
+    {
+      "name": "PostgreSQL shard (template-migration-a)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520826"
+    },
+    {
+      "name": "PostgreSQL shard (accounts)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520836"
+    },
+    {
+      "name": "PostgreSQL shard (client-publication-migration)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520839"
+    },
+    {
+      "name": "PostgreSQL shard (core-a-3)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520850"
+    },
+    {
+      "name": "PostgreSQL shard (migration-foundation)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520853"
+    },
+    {
+      "name": "PostgreSQL shard (core-a-4)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520868"
+    },
+    {
+      "name": "PostgreSQL shard (template-migration-b)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520874"
+    },
+    {
+      "name": "PostgreSQL shard (migration-guards)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520936"
+    },
+    {
+      "name": "release-extended / Check scheduled assurance freshness",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399520957"
+    },
+    {
+      "name": "PostgreSQL shard (migration-isolation)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399521055"
+    },
+    {
+      "name": "release-codeql / analyze (javascript-typescript)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399568223"
+    },
+    {
+      "name": "release-codeql / analyze (python)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399568246"
+    },
+    {
+      "name": "release-extended / Supported upgrade matrix",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399618050"
+    },
+    {
+      "name": "release-extended / Public-beta performance reference",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399618121"
+    },
+    {
+      "name": "release-extended / Dynamic application security test",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399618135"
+    },
+    {
+      "name": "release-extended / Supported backup and restore",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399618145"
+    },
+    {
+      "name": "release-extended / Browser (webkit)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399618147"
+    },
+    {
+      "name": "release-extended / Browser (mobile-webkit)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399618204"
+    },
+    {
+      "name": "release-extended / Browser (chromium)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399618217"
+    },
+    {
+      "name": "release-extended / Browser (mobile-chromium)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399618220"
+    },
+    {
+      "name": "release-extended / Browser (firefox)",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151399618229"
+    },
+    {
+      "name": "Diagram authoring, failures, and exports",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151401296652"
+    },
+    {
+      "name": "Chromium regression",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151401296678"
+    },
+    {
+      "name": "Live browser-to-PostgreSQL journey",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151401296692"
+    },
+    {
+      "name": "release-codeql / CodeQL evidence",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151403120688"
+    },
+    {
+      "name": "Combined PostgreSQL coverage",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151410940131"
+    },
+    {
+      "name": "release-extended / Browser security evidence",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151413136601"
+    },
+    {
+      "name": "Production containers, SBOMs, and vulnerability scan",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151416357215"
+    },
+    {
+      "name": "release-extended / Diagram upgrade and restore evidence",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151419155689"
+    },
+    {
+      "name": "release-extended / Assign validation failure follow-up",
+      "conclusion": "skipped",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151419219344"
+    },
+    {
+      "name": "Validation passed",
+      "conclusion": "success",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151420908555"
+    },
+    {
+      "name": "Publish tested production images",
+      "conclusion": "skipped",
+      "url": "https://github.com/hkrewson/TekDocs/actions/runs/49213292690/job/151420911041"
+    }
+  ],
+  "wiki": {
+    "commit": "aff0f8a3dc3702566ed255a6922c6840ed4f7739",
+    "public_raw_pages_verified": 56,
+    "pages": [
+      {
+        "page": "API-v1.md",
+        "sha256": "a46d64e22eed02c77116e4ecfa6f7fe849e9df477729129bbaf9b1709fdffe93"
+      },
+      {
+        "page": "Account-security.md",
+        "sha256": "8f6eb585246c65f64fb3c96f901adde30bf7b87ba3932e5dbde1b660f3fa4af9"
+      },
+      {
+        "page": "Assets.md",
+        "sha256": "12d209155087bb483e10dd8bfc024aae2a50fc8e0d70035398cdc1dc0f6143cd"
+      },
+      {
+        "page": "Assigned-organization-access.md",
+        "sha256": "e463dac36ce5982c29e2efbf985d419697fcaf341e2bd9d35d8ecc12aa57d9e9"
+      },
+      {
+        "page": "Audit-and-activity.md",
+        "sha256": "36ab4ea214f8b7ad8ea56267f6de52c1d5c4624ea3e3238fe72f82e85159bd6a"
+      },
+      {
+        "page": "Automated-Production-Setup.md",
+        "sha256": "0a70bfad1624fc1b1696ff4a4dcf21f2a45d6bd3b72617d1452366a9998c3a44"
+      },
+      {
+        "page": "Backup-and-recovery.md",
+        "sha256": "2dacd0e5d52acdd6ff0ad29c63601ad28503c57d50299d9e928f225a5f4ac5d4"
+      },
+      {
+        "page": "Compatibility.md",
+        "sha256": "ce2224aef06a72a09f9a2839c919b98b89ffdac1f712abe9764e30b2060782b2"
+      },
+      {
+        "page": "Compliance.md",
+        "sha256": "13edc4252ad8f59a55a7fe145ae2d03c299f4d7f26d03597b9db09788d39285a"
+      },
+      {
+        "page": "Content-key-migration.md",
+        "sha256": "28bb8ff2fd3858196341e6c207e84a031f7b4f8ddf4d570096811876e5b89b67"
+      },
+      {
+        "page": "Credential-references.md",
+        "sha256": "03ab5f8f035ba068b1ec5ba465c351a99b810bbc997ca827c9b308af20178c8c"
+      },
+      {
+        "page": "Custom-fields.md",
+        "sha256": "289dde5b185c5af1ece3bfa959b978f44cf6d3c9f6e73332c2e53197448118f8"
+      },
+      {
+        "page": "Deployment-Verification.md",
+        "sha256": "c23476f140ce12da23de86edccb4c35bbd2eb3285bf6b5e510bd3b1e3e187a2f"
+      },
+      {
+        "page": "Diagram-migration.md",
+        "sha256": "4cb6e1db38df06e8089c77a4b563502959e338fccb37fdb5c1e0affa5476ba23"
+      },
+      {
+        "page": "Diagrams-in-documents.md",
+        "sha256": "899e87dd368548c7632d841f30061948eec29f559ff1226d362e3ec92815e4e2"
+      },
+      {
+        "page": "Documentation-Composition-Backlog.md",
+        "sha256": "e77049b6f856fe32e4ef7e538dab00d291fde5a762a1b9feeee539c7eb9954e3"
+      },
+      {
+        "page": "Documentation.md",
+        "sha256": "73e18f6cad1e88d1ca54268a74d06ff0720609177c933962ce1f805dd68635a4"
+      },
+      {
+        "page": "Domains-and-certificates.md",
+        "sha256": "f4abf5d4557b178c3954ca0c0b53d738c0ef706507c0007a41768ed7bcbfdea4"
+      },
+      {
+        "page": "Field-key-migration.md",
+        "sha256": "9a5fca28d7040734335b08309f24ee72b3b1bf13559df7c22b2028764ec98278"
+      },
+      {
+        "page": "Files-and-attachments.md",
+        "sha256": "8421e07a3671d9fc28b927c485067e6c087e60e34ce9185d414a58716bf93d92"
+      },
+      {
+        "page": "Finalize-Production-Setup.md",
+        "sha256": "fccfea4106b62ff9f0723d68b24128bdfb656e9cbdb15f0b5541a16222339a92"
+      },
+      {
+        "page": "First-Owner-Setup.md",
+        "sha256": "1e7b424ef44234e764cc1c3875e5ee3ff7fb91d97ed22823c427f9de40119468"
+      },
+      {
+        "page": "Git-native-monitored-sources.md",
+        "sha256": "57d56e64c07cd2602da23d7fa02f308b50779c6e708efdaffa807cbc9101a0d2"
+      },
+      {
+        "page": "Help-and-operations.md",
+        "sha256": "8051e87ea67d7287d2ea5a352c8ae518fb31cd2d2433fb9a90537cbbf372f373"
+      },
+      {
+        "page": "Home.md",
+        "sha256": "ecd11ce4ea995fe20e523c411a4f37d532262136529185c8ff84fa5fd345213d"
+      },
+      {
+        "page": "Imports-and-migration.md",
+        "sha256": "3e597c588e9c0d3580682a099b0c83c1b3c01b5fed7ebbbbbc0ba5000d54cecb"
+      },
+      {
+        "page": "Integrations-and-API.md",
+        "sha256": "0581ee181d9a6cc1820dedf104e004b4d43ccfbde6c847ef7a4cabe77ce7ab73"
+      },
+      {
+        "page": "Invoice-drafts.md",
+        "sha256": "a088ccc4c4901963d46f371c9788d7614a157577ff97d47bd2d9e7c87ddc7f82"
+      },
+      {
+        "page": "Invoices.md",
+        "sha256": "554de9fde1b4d55213ba9b6a3225d2f71cb1040b2801aac631984e28af5169f3"
+      },
+      {
+        "page": "Markdown-document-copy.md",
+        "sha256": "30199858d9c31d01ed93d8fac8d9b662f24a36cc7aa67cd19ee621dd856d3fcb"
+      },
+      {
+        "page": "Monitored-source-migration.md",
+        "sha256": "f1f929670e47fecebb4d5a89f6a9e0a34b1fcfcfd7d4157ddb9ac8e65f22e817"
+      },
+      {
+        "page": "Networks.md",
+        "sha256": "596db59619dcb2fe891c4db206d18ed5ceaa0138433f6667c5e479179ecef78d"
+      },
+      {
+        "page": "Notifications.md",
+        "sha256": "6933cff1c2a6a0f09396199a53ea3ee19220f16bfd8c63a8babe23ed58371884"
+      },
+      {
+        "page": "Organizations.md",
+        "sha256": "2806b8635c67bbe423a6c14d4acaf4bf9460d0821b07c8e00311738af30e90f2"
+      },
+      {
+        "page": "People-and-access.md",
+        "sha256": "00042819e4b230ed50c6503f5d2c476819104c45b6e41aa77d51981986ef154e"
+      },
+      {
+        "page": "Product-boundaries.md",
+        "sha256": "bfd25d60055d71eee02cf8262c486408ba3fc8e6b7d79676b76e2d267774f35e"
+      },
+      {
+        "page": "Production-Prerequisites.md",
+        "sha256": "44145b127a133dfe68cac5ffa84b46b6cf1bde61a5acc81150a4ba8f5e53b016"
+      },
+      {
+        "page": "Production-Updates.md",
+        "sha256": "71a8dc06413fa944b7f15b54816e1883d88b9a531b5eaa785e5113f8af0c73d1"
+      },
+      {
+        "page": "Recycle-bin.md",
+        "sha256": "15a0e6542212083f8743a44f1a750111cda081caff686fc8331e302dfddfeaaa"
+      },
+      {
+        "page": "Release-record.md",
+        "sha256": "5494ae4527166a21ceaf77ffc0f256ebd17953c7396874a7c02195b7c37fe5fa"
+      },
+      {
+        "page": "Roadmap.md",
+        "sha256": "6da98b14153cbb8a65536e4316be70fe6f04220a724868878f7f2ff54764297d"
+      },
+      {
+        "page": "Roles-and-permissions.md",
+        "sha256": "83591e54ce70ed2d5a899ec7f5c71fa7e7aaba1bdbc93ba8cfee283c6a7b1747"
+      },
+      {
+        "page": "Scripts-Reference.md",
+        "sha256": "9ca334ccd076c1e256f2281a2bb1f856c4d4cb0282b70dcb3f4d7e5cdd582e42"
+      },
+      {
+        "page": "Search.md",
+        "sha256": "3098eb623d0cf25e7eac42bb51b8e53103ace47d180a8c0f1557076aa8a73f04"
+      },
+      {
+        "page": "Security-model.md",
+        "sha256": "d141fbfcd98be424745e2a4fae977b65c19b39a1ecfa5580ce5fdd22d32f12bb"
+      },
+      {
+        "page": "Services-and-contracts.md",
+        "sha256": "22e80a65a60e49ebe8da469954cfbafde143fa3339da2e7c9b82298d3b00506e"
+      },
+      {
+        "page": "Sites-and-locations.md",
+        "sha256": "5c6fd70a8c2cf0ab804aa9ef7f32179276618727a361c6ae4d525e124efb5b98"
+      },
+      {
+        "page": "Software-and-licenses.md",
+        "sha256": "d8cc8794238bfeaceff7206b466572770a20c44c3742921db1496ef2c8e5f996"
+      },
+      {
+        "page": "Stock.md",
+        "sha256": "08887bcb5c16d7a14bc99f0d3502f971610111103d4586d3d6184508272db7c6"
+      },
+      {
+        "page": "Structured-topics-and-publication-checks.md",
+        "sha256": "cbee7afedd5123ab7ddd21211198b36e863b488f845b3cb2a46a0559d847df13"
+      },
+      {
+        "page": "TekDocs-Setup.md",
+        "sha256": "f7574cd27947d69b8ce832f37e6cc9c275956dddd5eb7c05caef19130252f6bf"
+      },
+      {
+        "page": "Template-library.md",
+        "sha256": "19d34b2e4e850d6cbfce3a36c66dc1666ce9fe23503518f86305e621caff17df"
+      },
+      {
+        "page": "Upgrade-and-rollback.md",
+        "sha256": "5deb3e2e97799efb34ccc8b6f0dbc26dc9c5f260bb3d39dc811bb3de9cba80fb"
+      },
+      {
+        "page": "Vendors-and-products.md",
+        "sha256": "7abfcc56381fd98d01febc179c5917c8472d152f18607e8f6f4edaa024e6a277"
+      },
+      {
+        "page": "Workspaces-and-organizations.md",
+        "sha256": "a1505f2b5bc2ed25b3b6ebcaee4ab69d5de4f21912f6e69bc8916f11241db5e9"
+      },
+      {
+        "page": "_Sidebar.md",
+        "sha256": "94baeb596a5b53a6ecda8ab8e62d0187a8c6f5d5fcee12bae281bc61aca44ded"
+      }
+    ]
   }
 }

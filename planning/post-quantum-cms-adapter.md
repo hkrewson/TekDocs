@@ -1,7 +1,7 @@
-# TD-PQ-001 slice 1: maintained CMS adapter and CI preparation
+# TD-PQ-001 slice 1: completed CMS adapter and hosted acceptance
 
-Date: December 13, 2026. **Implementation and local validation complete; hosted
-production/AMD64 acceptance pending.** This closes the adapter-selection blocker
+Date: December 13, 2026. **Slice 1 complete: implementation, local validation and
+exact-source hosted production/AMD64 acceptance passed.** This closes the adapter-selection blocker
 from the [initial slice 1 investigation](post-quantum-slice-1.md), not the later
 application signing/key migration work. No PQ issuance is enabled.
 
@@ -107,13 +107,29 @@ Existing SBOM/license/image vulnerability gates remain required. These checks
 run in integration/release lanes, not every light push; the database-free unit
 gate runs in the ordinary code lane too.
 
-**Hosted status: pending.** The maintainer authorized the Django fix, push and
-full hosted validation on December 13, 2026.
-Production containers, AMD64 runtime, full supported upgrade/recovery and the
-aggregate release gate remain hosted acceptance. The repository prohibits running
-their separate-container/stack recipes locally. `make test-pq-cms` is the strongest
-new bounded local gate and uses only the existing backend. Do not call CI green
-until the exact candidate runs the added steps.
+**Hosted status: verified.** Full run
+[49213292690](https://github.com/hkrewson/TekDocs/actions/runs/49213292690), attempt 1,
+passed all **49 executed jobs** and final validation at source
+`feed229bc08ed416398362ee3bb8edaa071acc52`. The two skipped jobs are failure
+follow-up and release-only image publication. No version/tag/image publication
+or production deployment was performed. This closeout is a later documentation
+commit; its tested runtime source remains explicitly pinned to `feed229b`.
+
+The [retained public evidence](post-quantum-hosted-evidence.json) includes the
+GitHub artifact ID and independently verified archive SHA-256, backend image ID,
+source hashes, production probe and job results. The image reports `x86_64`,
+production variant, the exact source revision, cryptography 51.0.1 / OpenSSL 4.1.1
+and pyHanko 0.38.2. Valid dual signing/verification and all ten negative probe
+cases pass. CMS is 9,923 bytes; this run measured about 390 ms signing (including
+self-verification) and 364 ms verification. These single-call measurements are
+not a throughput guarantee.
+
+The full gate also passes all PostgreSQL shards/coverage, authorization, the
+browser matrix and live publication journey, CodeQL, dynamic security testing,
+production licenses/SBOMs, all four unsuppressed HIGH/CRITICAL image scans,
+supported upgrades, encrypted backup/restore and recurring invoice recovery.
+`make test-pq-cms` remains the strongest bounded local gate; separate-stack
+rehearsals ran in hosted CI under the repository's local-environment constraint.
 
 ## Dependency risk and source review
 
@@ -141,11 +157,25 @@ fixed public error text and private-key repr suppression; failure propagated to
 CI; unchanged historical writers/verifiers, migrations, OpenAPI and recovery
 formats. Unrelated local Wiki edits are preserved.
 
-**Verified:** adapter selection, local tests/interoperability and CI preparation.
-**Inferred:** production behavior should match the tested locked stack, but this
-is not accepted until the exact production/AMD64 probe passes.
-**Blocked for release/activation:** hosted evidence and the later trust/schema/key-custody/mixed-history migration gates. No production
-deployment, signing-key rotation, historical rewriting or backup conversion occurred.
+**Verified:** crypto inventory/ADR, maintained adapter, local compatibility,
+all 85 bounded tests, independent OpenSSL interoperability and exact-source full
+hosted acceptance. Backend, worker and scheduler in the retained local Compose
+project now all report Django 5.2.20. No extra local project or data volume was
+created. Historical application verifiers/writers and backup formats are intact.
+
+**Inferred, not claimed as verified:** later application-wide throughput and
+mixed-format issuance behavior; the adapter is dormant and those paths do not
+exist yet.
+
+**Blocked for activation:** slices 2–5: historical verifier boundary/fixtures,
+additive schema, trusted key custody, authorized new issuance and mixed-history
+recovery. Slice 1 completion does not make TekDocs generally post-quantum ready.
+
+**Separate maintenance:** GitHub reports five open frontend development-dependency
+alerts (cross-spawn and minimatch: #35, #36, #37, #39, #40). Runtime dependency
+and production-image gates pass. These alerts are not suppressed or closed by
+this Django/CMS slice and remain follow-up work, not a claim of a clean full
+development dependency inventory.
 
 ## Hosted preflight correction
 
@@ -156,7 +186,7 @@ reproduced five failures locally with a no-op Docker planner (no extra stack).
 The runner now excludes the new file from the legacy round-robin inventory and
 assigns it explicitly to `core-b`. Existing allocation assertions and coverage
 requirements are unchanged. The failure ledger retains both failed attempts;
-new exact-source hosted validation is required.
+new exact-source hosted validation subsequently passed in run 49213292690.
 
 The authorized Wiki commits through `15cf4cb` are published. Public raw contents
 for Roadmap, Security-model and Documentation match the committed pages; unrelated
@@ -188,5 +218,12 @@ regenerated third-party licenses and a compiled-version assertion. A no-cache
 rebuild also refreshes the existing `apk upgrade` packages. The rebuilt ARM64
 image has zero HIGH/CRITICAL findings without suppressions, and the existing
 Compose Mailpit service retains its message count and exact synthetic capture
-across the in-place upgrade. Hosted production acceptance must confirm the new
-source before the full gate is called green.
+across the in-place upgrade. The patched service also captured a new synthetic
+message and retained both fixtures across restart. Final hosted run 49213292690 confirms the corrected
+Mailpit image, unchanged capture/persistence behavior and all production scans.
+The full gate is green; the earlier failed attempt remains in the ledger.
+
+Final Wiki closeout `aff0f8a` is published. All 56 committed Markdown pages
+(including navigation) match public raw bytes; their hashes are retained in the
+hosted evidence record. The unrelated Integrations-and-API and Networks working
+edits remain local and uncommitted.

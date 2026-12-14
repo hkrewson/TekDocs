@@ -1700,9 +1700,9 @@
       "owner": "TekDocs maintainer",
       "reproduction": "python3 -m unittest scripts/tests/test_postgres_shard_plan.py: reproduced five failures before changing the runner; planning substitutes a no-op Docker executable, provisions no stack.",
       "cause": "Adding test_pq_cms.py to the sorted round-robin core inventory redistributed later existing modules. The baseline allocation assertions correctly failed; final validation consequently failed with required jobs skipped.",
-      "next_action": "Assign the new CMS module explicitly to core-b, retain baseline assertions and complete exact-source hosted assurance.",
-      "fix_commit": null,
-      "retest_run": null
+      "next_action": "Corrected push workflow passed, including preflight and final validation. Full assurance follows separately.",
+      "fix_commit": "eab314edb00c1654901c73a7291eb1a5d60f1169",
+      "retest_run": "49202392151"
     },
     {
       "run_id": "49202014707",
@@ -1710,9 +1710,9 @@
       "owner": "TekDocs maintainer",
       "reproduction": "python3 -m unittest scripts/tests/test_postgres_shard_plan.py: reproduced five failures before changing the runner; planning substitutes a no-op Docker executable, provisions no stack.",
       "cause": "Adding test_pq_cms.py to the sorted round-robin core inventory redistributed later existing modules. The baseline allocation assertions correctly failed; final validation consequently failed with required jobs skipped.",
-      "next_action": "Assign the new CMS module explicitly to core-b, retain baseline assertions and complete exact-source hosted assurance.",
-      "fix_commit": null,
-      "retest_run": null
+      "next_action": "Corrected push workflow passed, including preflight and final validation. Full assurance follows separately.",
+      "fix_commit": "eab314edb00c1654901c73a7291eb1a5d60f1169",
+      "retest_run": "49202392151"
     },
     {
       "run_id": "49202013888",
@@ -1720,9 +1720,9 @@
       "owner": "TekDocs maintainer",
       "reproduction": "python3 -m unittest scripts/tests/test_postgres_shard_plan.py: reproduced five failures before changing the runner; planning substitutes a no-op Docker executable, provisions no stack.",
       "cause": "Adding test_pq_cms.py to the sorted round-robin core inventory redistributed later existing modules. The baseline allocation assertions correctly failed; final validation consequently failed with required jobs skipped.",
-      "next_action": "Assign the new CMS module explicitly to core-b, retain baseline assertions and complete exact-source hosted assurance.",
-      "fix_commit": null,
-      "retest_run": null
+      "next_action": "Corrected push workflow passed, including preflight and final validation. Full assurance follows separately.",
+      "fix_commit": "eab314edb00c1654901c73a7291eb1a5d60f1169",
+      "retest_run": "49202392151"
     },
     {
       "run_id": "49202013888",
@@ -1730,7 +1730,17 @@
       "owner": "TekDocs maintainer",
       "reproduction": "python3 -m unittest scripts/tests/test_postgres_shard_plan.py: reproduced five failures before changing the runner; planning substitutes a no-op Docker executable, provisions no stack.",
       "cause": "Adding test_pq_cms.py to the sorted round-robin core inventory redistributed later existing modules. The baseline allocation assertions correctly failed; final validation consequently failed with required jobs skipped.",
-      "next_action": "Assign the new CMS module explicitly to core-b, retain baseline assertions and complete exact-source hosted assurance.",
+      "next_action": "Corrected push workflow passed, including preflight and final validation. Full assurance follows separately.",
+      "fix_commit": "eab314edb00c1654901c73a7291eb1a5d60f1169",
+      "retest_run": "49202392151"
+    },
+    {
+      "run_id": "49202390763",
+      "job": "Dependency, license, code, and secret policy",
+      "owner": "TekDocs maintainer",
+      "reproduction": "Pinned Gitleaks 8.24.3 full Git history scan reproduced three generic-api-key findings. Source-only export reproduced the same three plus existing reviewed metadata/prose findings.",
+      "cause": "False positives: SHA-256 of a synthetic public Ed25519 key in the legacy fixture, public-key custody prose and a test-suite name. Independently recalculated the public-key fingerprint. No credential or private key is present.",
+      "next_action": "Retain exact historical and /src path-line fingerprints in .gitleaksignore with review comments; keep all scan rules enabled. Local full history and source-only retests required before new hosted assurance.",
       "fix_commit": null,
       "retest_run": null
     }

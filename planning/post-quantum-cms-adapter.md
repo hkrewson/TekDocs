@@ -161,3 +161,11 @@ new exact-source hosted validation is required.
 The authorized Wiki commits through `15cf4cb` are published. Public raw contents
 for Roadmap, Security-model and Documentation match the committed pages; unrelated
 working edits in Integrations-and-API and Networks were not staged or published.
+
+Full assurance `49202390763` then reproduced three Gitleaks false positives in
+history: the public synthetic-key SHA-256 fingerprint and two ordinary prose
+phrases. The fingerprint was independently recalculated from the public key.
+Pinned Gitleaks 8.24.3 reproduced the findings locally. Exact commit/path/rule/line
+exceptions (and matching source-scan fingerprints) document the review; no scan
+rule or directory is excluded. Full-history scanning passes with these exceptions.
+The corrected shard policy suite passes 199 tests (three existing skips).

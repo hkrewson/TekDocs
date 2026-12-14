@@ -23,3 +23,15 @@ d0ca059c1273ead353dba83789f5d56329d9ab4e:planning/responsive-layouts/progress.md
 /src/backend/apps/core/permission_inventory.py:generic-api-key:1560
 /src/frontend/src/App.tsx:generic-api-key:190
 /src/planning/responsive-layouts/progress.md:generic-api-key:957
+
+# Reviewed 2026-12-13: public synthetic-key SHA-256 fingerprint and ordinary
+# key-custody/test-suite prose. Reproduced with pinned Gitleaks 8.24.3.
+# Exact historical findings only; no rule, file or directory exclusion.
+a078dcfc25aeef9766f5f0dbe24f19f4834525f0:docs/adr/0129-post-quantum-signature-format.md:generic-api-key:82
+a078dcfc25aeef9766f5f0dbe24f19f4834525f0:backend/apps/core/tests/fixtures/pq_legacy_publication.json:generic-api-key:14
+a078dcfc25aeef9766f5f0dbe24f19f4834525f0:planning/post-quantum-signing.md:generic-api-key:235
+
+# The same reviewed public fingerprint/prose in the source-only scan.
+/src/docs/adr/0129-post-quantum-signature-format.md:generic-api-key:82
+/src/backend/apps/core/tests/fixtures/pq_legacy_publication.json:generic-api-key:14
+/src/planning/post-quantum-signing.md:generic-api-key:235

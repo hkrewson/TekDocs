@@ -1,0 +1,527 @@
+{
+  "scope": "Frozen signature-boundary vectors, not complete ORM/custody manifests. Full retained-custody checks remain in family integration tests.",
+  "baseline_commit": "602c19ae762d352201d20e0e2605c3d4d294b0c6",
+  "module_sha256": {
+    "apps.core.publications": "d8ae349bbfade60c321224dcc9758133a56e7adb86a6f79ae1ccb74da5730258",
+    "apps.core.repository_publication_evidence": "86df996e293a9b74c7a0c39d9b453e1acae1b5fac681bc0f8e3cc920bb8767d5",
+    "apps.core.repository_static_publications": "44a2f6d139ad5de139de15d1816f764d0d71790512e42092bcf674d1d6b9eb7c",
+    "apps.core.invoicing": "8cbd46d47e2a807454e77eea60981246b9812acef5a1b335782c0a595299b0b8",
+    "apps.core.compliance_bundles": "f415b0f884089350181b7229fa76d5e1c718faf1401450122e835f9183d987ee"
+  },
+  "verification_material": {
+    "raw_b64": "8ibHSEyOTiB7dqp9j_fBM8hDvbF7SAiwDvjsz6OOHQc=",
+    "spki_der_b64": "MCowBQYDK2VwAyEA8ibHSEyOTiB7dqp9j/fBM8hDvbF7SAiwDvjsz6OOHQc=",
+    "fingerprint_sha256": "ddfc519a569239d293425521545a780191a2dd14fef41da595ecfd59ad509285"
+  },
+  "cases": [
+    {
+      "family": "document",
+      "format": "tekdocs-static-publication/v1",
+      "manifest": {
+        "format": "tekdocs-static-publication/v1",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAACYeyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3Mtc3RhdGljLXB1YmxpY2F0aW9uL3YxIiwibmVzdGVkIjp7ImEiOiJmaXJzdCIsInoiOiJsYXN0In0sIm9yZGVyZWQiOlsyLDFdLCJzeW50aGV0aWMiOnRydWUsInRpdGxlIjoiU3ludGhldGljIHLDqXN1bcOpIM67In0ACG1hcmtkb3duAAAAAAAAACojIFN5bnRoZXRpYyByw6lzdW3DqSDOuw0KClJldGFpbmVkIGJ5dGVzLgoABGh0bWwAAAAAAAAAHzxoMT5TeW50aGV0aWMgcsOpc3Vtw6kgzrs8L2gxPgo=",
+      "digest_sha256": "42e3a6acfa7948285d2c70137c809e015419fc0262eca069f9e0c724e9642c73",
+      "signature_b64": "fZ4KpIjy1_U1oiDuWMtGmHeq2Afy39zs5wI4aOHNWJXoPJjVOI9Scxfwp8makGwZFGByTfyZrpa4W6uzU9JiAg==",
+      "baseline_wrapper_valid": true
+    },
+    {
+      "family": "document",
+      "format": "tekdocs-static-publication/v2",
+      "manifest": {
+        "format": "tekdocs-static-publication/v2",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAACYeyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3Mtc3RhdGljLXB1YmxpY2F0aW9uL3YyIiwibmVzdGVkIjp7ImEiOiJmaXJzdCIsInoiOiJsYXN0In0sIm9yZGVyZWQiOlsyLDFdLCJzeW50aGV0aWMiOnRydWUsInRpdGxlIjoiU3ludGhldGljIHLDqXN1bcOpIM67In0ACG1hcmtkb3duAAAAAAAAACojIFN5bnRoZXRpYyByw6lzdW3DqSDOuw0KClJldGFpbmVkIGJ5dGVzLgoABGh0bWwAAAAAAAAAHzxoMT5TeW50aGV0aWMgcsOpc3Vtw6kgzrs8L2gxPgo=",
+      "digest_sha256": "65433e3382c86ae8472847853e9d78e5bef7ffd3b7e7ec0e17f4623c715eebe2",
+      "signature_b64": "aoRBTc5UihqRdLxiVT6HurKCN2wqNDoKSPr6qHCgpcrSGg9F4awLjFEp-MqOna3Qk9A8szXwmkgNe0VhiE2wDA==",
+      "baseline_wrapper_valid": true
+    },
+    {
+      "family": "document",
+      "format": "tekdocs-static-publication/v3",
+      "manifest": {
+        "format": "tekdocs-static-publication/v3",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAACYeyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3Mtc3RhdGljLXB1YmxpY2F0aW9uL3YzIiwibmVzdGVkIjp7ImEiOiJmaXJzdCIsInoiOiJsYXN0In0sIm9yZGVyZWQiOlsyLDFdLCJzeW50aGV0aWMiOnRydWUsInRpdGxlIjoiU3ludGhldGljIHLDqXN1bcOpIM67In0ACG1hcmtkb3duAAAAAAAAACojIFN5bnRoZXRpYyByw6lzdW3DqSDOuw0KClJldGFpbmVkIGJ5dGVzLgoABGh0bWwAAAAAAAAAHzxoMT5TeW50aGV0aWMgcsOpc3Vtw6kgzrs8L2gxPgo=",
+      "digest_sha256": "2be0830182e5e5e922a65ae8dde8d79bb9ded7d91cf6b5b059f465a5ce559227",
+      "signature_b64": "BRcNIp7O9ufjpQD2Wf6_DgBFSdTPpNFh9IC7vv8hIgRwwgkafq4AiIi8QJrRpB7pVtsONVh2yycbhuUWeNATBw==",
+      "baseline_wrapper_valid": true
+    },
+    {
+      "family": "document",
+      "format": "tekdocs-static-publication/v4",
+      "manifest": {
+        "format": "tekdocs-static-publication/v4",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAACYeyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3Mtc3RhdGljLXB1YmxpY2F0aW9uL3Y0IiwibmVzdGVkIjp7ImEiOiJmaXJzdCIsInoiOiJsYXN0In0sIm9yZGVyZWQiOlsyLDFdLCJzeW50aGV0aWMiOnRydWUsInRpdGxlIjoiU3ludGhldGljIHLDqXN1bcOpIM67In0ACG1hcmtkb3duAAAAAAAAACojIFN5bnRoZXRpYyByw6lzdW3DqSDOuw0KClJldGFpbmVkIGJ5dGVzLgoABGh0bWwAAAAAAAAAHzxoMT5TeW50aGV0aWMgcsOpc3Vtw6kgzrs8L2gxPgo=",
+      "digest_sha256": "e0ad4de6705f80d4c2b0a47b85727d1ce82af5e2ee13c5f4ea40b79680b5abff",
+      "signature_b64": "sAJbqNH5eugY3tQUJ3xrsTN0vwITeGhXn1TpBsL7wmwNCYfHEb3WJpEYilMuK5YKnd1CA8XWfvY72i5vq5ivCg==",
+      "baseline_wrapper_valid": true
+    },
+    {
+      "family": "document",
+      "format": "tekdocs-static-publication/v5",
+      "manifest": {
+        "format": "tekdocs-static-publication/v5",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAACYeyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3Mtc3RhdGljLXB1YmxpY2F0aW9uL3Y1IiwibmVzdGVkIjp7ImEiOiJmaXJzdCIsInoiOiJsYXN0In0sIm9yZGVyZWQiOlsyLDFdLCJzeW50aGV0aWMiOnRydWUsInRpdGxlIjoiU3ludGhldGljIHLDqXN1bcOpIM67In0ACG1hcmtkb3duAAAAAAAAACojIFN5bnRoZXRpYyByw6lzdW3DqSDOuw0KClJldGFpbmVkIGJ5dGVzLgoABGh0bWwAAAAAAAAAHzxoMT5TeW50aGV0aWMgcsOpc3Vtw6kgzrs8L2gxPgo=",
+      "digest_sha256": "7fc14ab7ab263340e4a892d5abb06f867e1d458723b1d48964eb726d29972f50",
+      "signature_b64": "bImf7cOjYowl5hMVdsRBO7Ell6kjWxdfs1DEGekUcqiGlJEBqUpfBv8nCQtw0DbUPne4ggVk5JCirF3Ncie1DQ==",
+      "baseline_wrapper_valid": true
+    },
+    {
+      "family": "document",
+      "format": "tekdocs-static-publication/v6",
+      "manifest": {
+        "format": "tekdocs-static-publication/v6",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAACYeyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3Mtc3RhdGljLXB1YmxpY2F0aW9uL3Y2IiwibmVzdGVkIjp7ImEiOiJmaXJzdCIsInoiOiJsYXN0In0sIm9yZGVyZWQiOlsyLDFdLCJzeW50aGV0aWMiOnRydWUsInRpdGxlIjoiU3ludGhldGljIHLDqXN1bcOpIM67In0ACG1hcmtkb3duAAAAAAAAACojIFN5bnRoZXRpYyByw6lzdW3DqSDOuw0KClJldGFpbmVkIGJ5dGVzLgoABGh0bWwAAAAAAAAAHzxoMT5TeW50aGV0aWMgcsOpc3Vtw6kgzrs8L2gxPgo=",
+      "digest_sha256": "66990ab250ed3968382a0cfa8b7fd105b943c1df6f1e652610569aa905270f9b",
+      "signature_b64": "gt3DTmHxwlSIfG8txB68J8jMiYJh3BwJUmzJgY7qV5hBZQ50thfjQzKFptoiXqWPWfi8PVArKq1PYdsrHABcAQ==",
+      "baseline_wrapper_valid": true
+    },
+    {
+      "family": "document",
+      "format": "tekdocs-static-publication/v7",
+      "manifest": {
+        "format": "tekdocs-static-publication/v7",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAACYeyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3Mtc3RhdGljLXB1YmxpY2F0aW9uL3Y3IiwibmVzdGVkIjp7ImEiOiJmaXJzdCIsInoiOiJsYXN0In0sIm9yZGVyZWQiOlsyLDFdLCJzeW50aGV0aWMiOnRydWUsInRpdGxlIjoiU3ludGhldGljIHLDqXN1bcOpIM67In0ACG1hcmtkb3duAAAAAAAAACojIFN5bnRoZXRpYyByw6lzdW3DqSDOuw0KClJldGFpbmVkIGJ5dGVzLgoABGh0bWwAAAAAAAAAHzxoMT5TeW50aGV0aWMgcsOpc3Vtw6kgzrs8L2gxPgo=",
+      "digest_sha256": "f41a1439f514922f94427c8ea39755786342b102d8591daf82b92e1979ab68c5",
+      "signature_b64": "j2bEm_gYiTPagLUjkgu4VWIaUCorKGVpemsVB1nnvz_Zqa1La62IHDvi-eNKWG7xJQ6J2zLxAJEM2uG9-PwVAw==",
+      "baseline_wrapper_valid": true
+    },
+    {
+      "family": "document",
+      "format": "tekdocs-static-publication/v8",
+      "manifest": {
+        "format": "tekdocs-static-publication/v8",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAACYeyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3Mtc3RhdGljLXB1YmxpY2F0aW9uL3Y4IiwibmVzdGVkIjp7ImEiOiJmaXJzdCIsInoiOiJsYXN0In0sIm9yZGVyZWQiOlsyLDFdLCJzeW50aGV0aWMiOnRydWUsInRpdGxlIjoiU3ludGhldGljIHLDqXN1bcOpIM67In0ACG1hcmtkb3duAAAAAAAAACojIFN5bnRoZXRpYyByw6lzdW3DqSDOuw0KClJldGFpbmVkIGJ5dGVzLgoABGh0bWwAAAAAAAAAHzxoMT5TeW50aGV0aWMgcsOpc3Vtw6kgzrs8L2gxPgo=",
+      "digest_sha256": "5ff05aa822a6712ca49ed318811aa3572b4c25a3f13771930bfcc449fee6bbfa",
+      "signature_b64": "UJZmJXkTK14Jo0wb8jGCfUqGDdHkiTnYmr5j8nENL0gZNAc0zBB5uBEPhr3HljCcB0PTjVa2D0y0jkKeVasqBg==",
+      "baseline_wrapper_valid": true
+    },
+    {
+      "family": "document",
+      "format": "tekdocs-static-publication/v9",
+      "manifest": {
+        "format": "tekdocs-static-publication/v9",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAACYeyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3Mtc3RhdGljLXB1YmxpY2F0aW9uL3Y5IiwibmVzdGVkIjp7ImEiOiJmaXJzdCIsInoiOiJsYXN0In0sIm9yZGVyZWQiOlsyLDFdLCJzeW50aGV0aWMiOnRydWUsInRpdGxlIjoiU3ludGhldGljIHLDqXN1bcOpIM67In0ACG1hcmtkb3duAAAAAAAAACojIFN5bnRoZXRpYyByw6lzdW3DqSDOuw0KClJldGFpbmVkIGJ5dGVzLgoABGh0bWwAAAAAAAAAHzxoMT5TeW50aGV0aWMgcsOpc3Vtw6kgzrs8L2gxPgo=",
+      "digest_sha256": "37b2f2140cabfc6619d884862d88c4a47672f571b915b249fcdf06505f24af32",
+      "signature_b64": "Yb5UMHofPpSAbrL3HWP99kKpcHcx1Df0PeYxbaZagveBT5GZzDGTlvGx6tnGBC8GakgoBzdl6nIGKUdNGN_KDg==",
+      "baseline_wrapper_valid": true
+    },
+    {
+      "family": "document",
+      "format": "tekdocs-static-publication/v10",
+      "manifest": {
+        "format": "tekdocs-static-publication/v10",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAACZeyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3Mtc3RhdGljLXB1YmxpY2F0aW9uL3YxMCIsIm5lc3RlZCI6eyJhIjoiZmlyc3QiLCJ6IjoibGFzdCJ9LCJvcmRlcmVkIjpbMiwxXSwic3ludGhldGljIjp0cnVlLCJ0aXRsZSI6IlN5bnRoZXRpYyByw6lzdW3DqSDOuyJ9AAhtYXJrZG93bgAAAAAAAAAqIyBTeW50aGV0aWMgcsOpc3Vtw6kgzrsNCgpSZXRhaW5lZCBieXRlcy4KAARodG1sAAAAAAAAAB88aDE+U3ludGhldGljIHLDqXN1bcOpIM67PC9oMT4K",
+      "digest_sha256": "07124fca0f93b5fd54580b59b4d6bcea2b106c55395236610cf00b7f2a80c39f",
+      "signature_b64": "wDy54nMnhkgbRO-1qDtkcHIlnsOTehb5A5hfYPj4MOtu_Jw36d0BE8OljQT0sVblC31oajx6QIjzCthOdhF7Bg==",
+      "baseline_wrapper_valid": true
+    },
+    {
+      "family": "document",
+      "format": "tekdocs-static-publication/v11",
+      "manifest": {
+        "format": "tekdocs-static-publication/v11",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAACZeyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3Mtc3RhdGljLXB1YmxpY2F0aW9uL3YxMSIsIm5lc3RlZCI6eyJhIjoiZmlyc3QiLCJ6IjoibGFzdCJ9LCJvcmRlcmVkIjpbMiwxXSwic3ludGhldGljIjp0cnVlLCJ0aXRsZSI6IlN5bnRoZXRpYyByw6lzdW3DqSDOuyJ9AAhtYXJrZG93bgAAAAAAAAAqIyBTeW50aGV0aWMgcsOpc3Vtw6kgzrsNCgpSZXRhaW5lZCBieXRlcy4KAARodG1sAAAAAAAAAB88aDE+U3ludGhldGljIHLDqXN1bcOpIM67PC9oMT4K",
+      "digest_sha256": "2b7e3368b571191df2fde1264da7cfbfc7b96ffb2012dc6455ce77a44b7e5b53",
+      "signature_b64": "sKkhdMEj4zmBeBuZBgIQtChW95Pk8ny6_xE_hC53S4DlT_RcqXBc0VfNUHHdsx2iljtPu7AwQQf9FAMbCHkYCA==",
+      "baseline_wrapper_valid": true
+    },
+    {
+      "family": "document",
+      "format": "tekdocs-static-publication/v12",
+      "manifest": {
+        "format": "tekdocs-static-publication/v12",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAACZeyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3Mtc3RhdGljLXB1YmxpY2F0aW9uL3YxMiIsIm5lc3RlZCI6eyJhIjoiZmlyc3QiLCJ6IjoibGFzdCJ9LCJvcmRlcmVkIjpbMiwxXSwic3ludGhldGljIjp0cnVlLCJ0aXRsZSI6IlN5bnRoZXRpYyByw6lzdW3DqSDOuyJ9AAhtYXJrZG93bgAAAAAAAAAqIyBTeW50aGV0aWMgcsOpc3Vtw6kgzrsNCgpSZXRhaW5lZCBieXRlcy4KAARodG1sAAAAAAAAAB88aDE+U3ludGhldGljIHLDqXN1bcOpIM67PC9oMT4K",
+      "digest_sha256": "027f87010db0d2ff487954085cd232f489aaa755d9ddcb420061e23eed586dfd",
+      "signature_b64": "Tpr7B4v5pqAiT2stwt-Eitq7moWzOuRhtgcmWFz34iUnbzp_dGyoP3ZvXjDub8v6Nq5mRaqz4q0ENAkuCcO4Cg==",
+      "baseline_wrapper_valid": true
+    },
+    {
+      "family": "document",
+      "format": "tekdocs-static-publication/v13",
+      "manifest": {
+        "format": "tekdocs-static-publication/v13",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1TVEFUSUMtU05BUFNIT1QAdjEAAAhtYW5pZmVzdAAAAAAAAACZeyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3Mtc3RhdGljLXB1YmxpY2F0aW9uL3YxMyIsIm5lc3RlZCI6eyJhIjoiZmlyc3QiLCJ6IjoibGFzdCJ9LCJvcmRlcmVkIjpbMiwxXSwic3ludGhldGljIjp0cnVlLCJ0aXRsZSI6IlN5bnRoZXRpYyByw6lzdW3DqSDOuyJ9AAhtYXJrZG93bgAAAAAAAAAqIyBTeW50aGV0aWMgcsOpc3Vtw6kgzrsNCgpSZXRhaW5lZCBieXRlcy4KAARodG1sAAAAAAAAAB88aDE+U3ludGhldGljIHLDqXN1bcOpIM67PC9oMT4K",
+      "digest_sha256": "164818a815189ceeca28f99ed4bc543de39cf46ac28a6147259d77cec10dac7a",
+      "signature_b64": "MjcbiHg7x117TnaPHAkb2JzrMfNK7Z-N6SksrBg24NovGpl_NiYwC-k9GCCHMOcWnRble-zjB_VCT2qCECBLDw==",
+      "baseline_wrapper_valid": true
+    },
+    {
+      "family": "repository_evidence",
+      "format": "tekdocs-repository-publication-evidence/v1",
+      "manifest": {
+        "format": "tekdocs-repository-publication-evidence/v1",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1SRVBPU0lUT1JZLVBVQkxJQ0FUSU9OLUVWSURFTkNFAHYxAAAIbWFuaWZlc3QAAAAAAAAApXsiZW1wdHkiOiIiLCJmb3JtYXQiOiJ0ZWtkb2NzLXJlcG9zaXRvcnktcHVibGljYXRpb24tZXZpZGVuY2UvdjEiLCJuZXN0ZWQiOnsiYSI6ImZpcnN0IiwieiI6Imxhc3QifSwib3JkZXJlZCI6WzIsMV0sInN5bnRoZXRpYyI6dHJ1ZSwidGl0bGUiOiJTeW50aGV0aWMgcsOpc3Vtw6kgzrsifQAIbWFya2Rvd24AAAAAAAAAKiMgU3ludGhldGljIHLDqXN1bcOpIM67DQoKUmV0YWluZWQgYnl0ZXMuCg==",
+      "digest_sha256": "5463f4ff301a1a95a560dba4865e99dc2fd041c3970e73c949a83c2d7ec9e99d",
+      "signature_b64": "wHmHKaDqvnovEsb_jvgx3uNlcVd6i3bhMayblX5tmiLy740ZmH0B24hJ5FJe1l6u1xAyDi2okzxaIUR58fZTBA==",
+      "baseline_wrapper_valid": null
+    },
+    {
+      "family": "repository_evidence",
+      "format": "tekdocs-repository-publication-evidence/v2",
+      "manifest": {
+        "format": "tekdocs-repository-publication-evidence/v2",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1SRVBPU0lUT1JZLVBVQkxJQ0FUSU9OLUVWSURFTkNFAHYxAAAIbWFuaWZlc3QAAAAAAAAApXsiZW1wdHkiOiIiLCJmb3JtYXQiOiJ0ZWtkb2NzLXJlcG9zaXRvcnktcHVibGljYXRpb24tZXZpZGVuY2UvdjIiLCJuZXN0ZWQiOnsiYSI6ImZpcnN0IiwieiI6Imxhc3QifSwib3JkZXJlZCI6WzIsMV0sInN5bnRoZXRpYyI6dHJ1ZSwidGl0bGUiOiJTeW50aGV0aWMgcsOpc3Vtw6kgzrsifQAIbWFya2Rvd24AAAAAAAAAKiMgU3ludGhldGljIHLDqXN1bcOpIM67DQoKUmV0YWluZWQgYnl0ZXMuCg==",
+      "digest_sha256": "1a76e2b4fee67b2ee3e3ccfe70c8853712fc73f80c58a769524423c04cf5ceb7",
+      "signature_b64": "2PrxY4VrP3TOiR7vOArI2bbMaT8trmZU0XzTQhIEGz9gxUieX9HjfUbzW6MiwuBSFBKqWSYdo-hvuxc0_5lNBA==",
+      "baseline_wrapper_valid": null
+    },
+    {
+      "family": "repository_evidence",
+      "format": "tekdocs-repository-publication-evidence/v3",
+      "manifest": {
+        "format": "tekdocs-repository-publication-evidence/v3",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1SRVBPU0lUT1JZLVBVQkxJQ0FUSU9OLUVWSURFTkNFAHYxAAAIbWFuaWZlc3QAAAAAAAAApXsiZW1wdHkiOiIiLCJmb3JtYXQiOiJ0ZWtkb2NzLXJlcG9zaXRvcnktcHVibGljYXRpb24tZXZpZGVuY2UvdjMiLCJuZXN0ZWQiOnsiYSI6ImZpcnN0IiwieiI6Imxhc3QifSwib3JkZXJlZCI6WzIsMV0sInN5bnRoZXRpYyI6dHJ1ZSwidGl0bGUiOiJTeW50aGV0aWMgcsOpc3Vtw6kgzrsifQAIbWFya2Rvd24AAAAAAAAAKiMgU3ludGhldGljIHLDqXN1bcOpIM67DQoKUmV0YWluZWQgYnl0ZXMuCg==",
+      "digest_sha256": "c5ad45399ce2666d0127be1d5eadfd2800b68a87cac5b511f7f9b442e3533f82",
+      "signature_b64": "X2SXtpw7VOSWSy2K-Iiki-7-p2_g_rb4Sg-zPlsPAcUtaBbC8zNmfEHHkXN7Y8xG95UMWpZ87zFEPQ2INszVBA==",
+      "baseline_wrapper_valid": null
+    },
+    {
+      "family": "repository_evidence",
+      "format": "tekdocs-repository-publication-evidence/v4",
+      "manifest": {
+        "format": "tekdocs-repository-publication-evidence/v4",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1SRVBPU0lUT1JZLVBVQkxJQ0FUSU9OLUVWSURFTkNFAHYxAAAIbWFuaWZlc3QAAAAAAAAApXsiZW1wdHkiOiIiLCJmb3JtYXQiOiJ0ZWtkb2NzLXJlcG9zaXRvcnktcHVibGljYXRpb24tZXZpZGVuY2UvdjQiLCJuZXN0ZWQiOnsiYSI6ImZpcnN0IiwieiI6Imxhc3QifSwib3JkZXJlZCI6WzIsMV0sInN5bnRoZXRpYyI6dHJ1ZSwidGl0bGUiOiJTeW50aGV0aWMgcsOpc3Vtw6kgzrsifQAIbWFya2Rvd24AAAAAAAAAKiMgU3ludGhldGljIHLDqXN1bcOpIM67DQoKUmV0YWluZWQgYnl0ZXMuCg==",
+      "digest_sha256": "031aa3ace983ad0b09d2893b1ada64bd4692b4e7bfcc2841a98b6703b16bb594",
+      "signature_b64": "x-zoX82YCypL9DYs72tTwzqDBkmKX8RbcpM0OPKGb19Nwp0HKUAJqE2ZzpWdhiQJsN__bdeLEZq0CDX4WyR4Cg==",
+      "baseline_wrapper_valid": null
+    },
+    {
+      "family": "repository_static",
+      "format": "tekdocs-repository-static-publication/v1",
+      "manifest": {
+        "format": "tekdocs-repository-static-publication/v1",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1SRVBPU0lUT1JZLVNUQVRJQy1QVUJMSUNBVElPTgB2MQB7ImVtcHR5IjoiIiwiZm9ybWF0IjoidGVrZG9jcy1yZXBvc2l0b3J5LXN0YXRpYy1wdWJsaWNhdGlvbi92MSIsIm5lc3RlZCI6eyJhIjoiZmlyc3QiLCJ6IjoibGFzdCJ9LCJvcmRlcmVkIjpbMiwxXSwic3ludGhldGljIjp0cnVlLCJ0aXRsZSI6IlN5bnRoZXRpYyByw6lzdW3DqSDOuyJ9",
+      "digest_sha256": "3151e8d1365cabfc2055f40f52a4b8224cc19c972d81e04c8e59a5ca070bc9ad",
+      "signature_b64": "FNNg4mXc9WtVDH8aAxHZ7j3ghxD_sOqNNWIBID-kL_ZAxZhtL3s9RTSZm0TDxtdEnDorbF4SBOJWSP9CI1z0Ag==",
+      "baseline_wrapper_valid": null
+    },
+    {
+      "family": "repository_static",
+      "format": "tekdocs-repository-static-publication/v2",
+      "manifest": {
+        "format": "tekdocs-repository-static-publication/v2",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "VEVLRE9DUy1SRVBPU0lUT1JZLVNUQVRJQy1QVUJMSUNBVElPTgB2MgB7ImVtcHR5IjoiIiwiZm9ybWF0IjoidGVrZG9jcy1yZXBvc2l0b3J5LXN0YXRpYy1wdWJsaWNhdGlvbi92MiIsIm5lc3RlZCI6eyJhIjoiZmlyc3QiLCJ6IjoibGFzdCJ9LCJvcmRlcmVkIjpbMiwxXSwic3ludGhldGljIjp0cnVlLCJ0aXRsZSI6IlN5bnRoZXRpYyByw6lzdW3DqSDOuyJ9",
+      "digest_sha256": "059270e089b472a7a0fc340bae86e037d9dacc9e930f0eb1c2ad729ac643eaeb",
+      "signature_b64": "vbowin7IzmeVyA_FF7OTKckZ31UqlQxowS-SDJkuR8ejgmB-mJZNWtR3CuztZPt4lxMZQ9y9aeXx8Xf7r-VjDA==",
+      "baseline_wrapper_valid": null
+    },
+    {
+      "family": "invoice",
+      "format": "tekdocs-issued-invoice/v1",
+      "manifest": {
+        "format": "tekdocs-issued-invoice/v1",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "eyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3MtaXNzdWVkLWludm9pY2UvdjEiLCJuZXN0ZWQiOnsiYSI6ImZpcnN0IiwieiI6Imxhc3QifSwib3JkZXJlZCI6WzIsMV0sInN5bnRoZXRpYyI6dHJ1ZSwidGl0bGUiOiJTeW50aGV0aWMgcsOpc3Vtw6kgzrsifQ==",
+      "digest_sha256": "29d8cb09626c225f2299e3ebe26631a74b4d2f9aa8de9e7432e28985fb1b5acf",
+      "signature_b64": "Hru62J4XVGwemWggFexoEHakXomOsTN7aWe285XWLObr-q_1_zg9DrhOvyqzZoQEVAbemnB-agCVQ41f9dM6Cw==",
+      "baseline_wrapper_valid": null
+    },
+    {
+      "family": "compliance",
+      "format": "tekdocs-compliance-evidence/v1",
+      "manifest": {
+        "format": "tekdocs-compliance-evidence/v1",
+        "title": "Synthetic résumé λ",
+        "synthetic": true,
+        "ordered": [
+          2,
+          1
+        ],
+        "nested": {
+          "z": "last",
+          "a": "first"
+        },
+        "empty": ""
+      },
+      "markdown": "# Synthetic résumé λ\r\n\nRetained bytes.\n",
+      "html": "<h1>Synthetic résumé λ</h1>\n",
+      "payload_b64": "eyJlbXB0eSI6IiIsImZvcm1hdCI6InRla2RvY3MtY29tcGxpYW5jZS1ldmlkZW5jZS92MSIsIm5lc3RlZCI6eyJhIjoiZmlyc3QiLCJ6IjoibGFzdCJ9LCJvcmRlcmVkIjpbMiwxXSwic3ludGhldGljIjp0cnVlLCJ0aXRsZSI6IlN5bnRoZXRpYyByw6lzdW3DqSDOuyJ9",
+      "digest_sha256": "47ae42bb1cd89f2648e8bc09ca67a02d32fd25c97fa740a768b6572574a3ccf8",
+      "signature_b64": "jQKgcsBbH24DWkNMdUPfMhpP_zUV9o4n0H9EXdH_hFGAw2hAuZJInGYyCTnbrGFxa5RAsDrdfYpx4zl0-DXbCQ==",
+      "baseline_wrapper_valid": true
+    }
+  ],
+  "independent_verification": {
+    "tool": "OpenSSL 3.6.0 1 Oct 2025 (Library: OpenSSL 3.6.0 1 Oct 2025)",
+    "verified_cases": 21,
+    "signed_input": "32-byte SHA-256 digest of frozen payload"
+  }
+}

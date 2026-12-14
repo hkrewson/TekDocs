@@ -46,6 +46,10 @@ Slice 1 is complete. No application signing format, schema or backup format chan
 The authorized Django 5.2.20 maintenance update resolves all nine reproduced
 Django 5.2.17 advisories; the full locked runtime package audit is now clean.
 
+[Slice 2](../post-quantum-slice-2.md) centralizes historical verification and
+adds frozen compatibility fixtures. Local validation passes; hosted
+acceptance and Wiki publication remain pending.
+
 The [CodeQL triage record](../codeql-quality-triage.md) records the explicit
 error exit for renderer-checker alert #166. The targeted CLI tests, dependency
 contract and repository policy suite passed. Hosted CodeQL confirmation remains

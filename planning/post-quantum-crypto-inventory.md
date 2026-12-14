@@ -19,14 +19,14 @@ bytes. Tenant/workspace policy and RLS protect records independently of that key
 | Family / producer | Signed bytes and versions | Readers / custody | Migration obligation |
 | --- | --- | --- | --- |
 | `DocumentPublication`: `publications.py`, `document_git_publications.py` | `snapshot_payload`: fixed `TEKDOCS-STATIC-SNAPSHOT` v1 domain, length-delimited manifest/Markdown/HTML; sorted compact UTF-8 JSON. Current legacy manifest v4; Git v5 through v13 cover files, shared blocks, templates, addressed/content keys, diagrams, occurrences and cross-workspace library custody | `verify_publication`, `verify_retained_publication_custody`, `document_git_publications` manifest verifiers; document/inventory views, exports, portal/release controls and recovery command | Keep every historical payload/format branch; new CMS must not reinterpret any old signature or PDF |
-| `RepositoryPublicationEvidence`: `repository_publication_evidence.py` | `evidence_payload`, versioned domain and length-delimited manifest/Markdown; evidence v1/v2 includes retained source, render/PDF and primary-file custody | `verify_repository_publication_evidence`, repository review/export views; package and STATIC verification transitively check it | Preserve full primary-history, manifest and delivered-byte checks, not just signature validity |
+| `RepositoryPublicationEvidence`: `repository_publication_evidence.py` | `evidence_payload`, fixed v1 domain and length-delimited manifest/Markdown; evidence v1/v2 includes retained source, render/PDF and primary-file custody; v3/v4 add native-key and template evidence | `verify_repository_publication_evidence`, repository review/export views; package and STATIC verification transitively check it | Preserve full primary-history, manifest and delivered-byte checks, not just signature validity |
 | `RepositoryStaticPublication`: `repository_static_publications.py` | SHA-256 of format-specific domain plus canonical manifest, v1/v2 | `verify_repository_static_publication`; release/delivery/portal views; `verify_recovery_publications` | Preserve package/evidence references and historical trust checks |
 | `Invoice`: `invoicing.py::issue_invoice` (including credit notes) | SHA-256 of sorted compact JSON containing issuance, issuer/customer/lines and PDF checksum | `invoice_views.py` exposes digest/algorithm/fingerprint; `invoice_pdf_bytes` checks size/checksum; tests independently check signatures | No shared production invoice signature-verification entry point was found in this pass. Add explicit verification/recovery coverage before claiming all signed families recover; do not treat PDF checksum as signature verification |
 | `ComplianceEvidenceBundle`: `compliance_bundles.py::create_bundle` | `tekdocs-compliance-evidence/v1`, sorted compact UTF-8 JSON hashed with SHA-256 | `verify_bundle`, `compliance_bundle_views.py` | Current verifier checks embedded public key/signature/digest/fingerprint but does not consult publication trusted-key configuration. Preserve historical interpretation and specify trusted-issuer policy for new evidence |
 
-Earlier document formats remain an inventory obligation for slice 2's frozen
-fixtures, even when current writers no longer emit them. Inspect migrations and
-historical tests rather than limiting compatibility to current constants.
+Slice 2 freezes all document v1–v13, repository evidence v1–v4, STATIC v1–v2,
+invoice v1 and compliance v1 signature profiles; see the
+[compatibility matrix and custody limits](post-quantum-slice-2.md).
 
 `repository_publication_packages.py` v1/v2, rendered/PDF snapshots, editable
 exports and `document_exports.py` portable bundles also use SHA-256 bindings.

@@ -3,19 +3,17 @@
 from __future__ import annotations
 
 import base64
-import binascii
 import hashlib
 import uuid
 from datetime import UTC, datetime
 
-from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from django.db import transaction
 from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.accounts.policy import PermissionKey, require_permission
+from tekdocs.historical_signatures import SignatureFamily, verify_historical_digest
 
 from .models import AuditEvent, RepositoryPackageAuthorization, RepositoryStaticPublication
 from .publications import canonical_json, publication_signing_key, publication_trusted_key_fingerprints
@@ -90,18 +88,16 @@ def verify_repository_static_publication(publication: RepositoryStaticPublicatio
             actor=publication.created_by, created_at=publication.created_at,
         )
         digest = hashlib.sha256(_domain(str(expected["format"])) + canonical_json(expected)).digest()
-        raw_key = base64.b64decode(publication.public_key.encode("ascii"), altchars=b"-_", validate=True)
-        signature = base64.b64decode(publication.signature.encode("ascii"), altchars=b"-_", validate=True)
         _current, trusted = publication_trusted_key_fingerprints()
-        Ed25519PublicKey.from_public_bytes(raw_key).verify(signature, digest)
-        return (
-            publication.manifest == expected
-            and publication.content_digest == digest.hex()
-            and publication.signature_algorithm == "Ed25519"
-            and hashlib.sha256(raw_key).hexdigest() == publication.key_fingerprint
-            and publication.key_fingerprint in trusted
+        result = verify_historical_digest(
+            family=SignatureFamily.REPOSITORY_STATIC, format_name=expected["format"],
+            algorithm=publication.signature_algorithm, digest=digest,
+            content_digest=publication.content_digest, public_key=publication.public_key,
+            signature=publication.signature, key_fingerprint=publication.key_fingerprint,
+            trusted_fingerprints=trusted,
         )
-    except (KeyError, TypeError, ValueError, AttributeError, binascii.Error, InvalidSignature):
+        return publication.manifest == expected and result.valid
+    except (KeyError, TypeError, ValueError, AttributeError):
         return False
 
 

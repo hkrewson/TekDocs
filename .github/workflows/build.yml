@@ -173,7 +173,7 @@ jobs:
         env:
           TEKDOCS_VALIDATE_RUNTIME_DATABASE: "false"
           DJANGO_SETTINGS_MODULE: tekdocs.settings.test
-        run: pytest apps/core/tests/test_pq_cms.py apps/core/tests/test_recovery_archive.py apps/core/tests/test_recovery_preflight.py apps/core/tests/test_crypto.py apps/core/tests/test_secret_files.py -q
+        run: pytest apps/core/tests/test_historical_signatures.py apps/core/tests/test_pq_cms.py apps/core/tests/test_recovery_archive.py apps/core/tests/test_recovery_preflight.py apps/core/tests/test_crypto.py apps/core/tests/test_secret_files.py -q
       - name: Lint, types, migrations, and OpenAPI drift
         working-directory: backend
         run: |

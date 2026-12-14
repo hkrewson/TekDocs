@@ -506,3 +506,7 @@ mail-test:
 test-frontend-routing:
 	docker build --target production -t tekdocs-frontend-routing-check frontend
 	python3 tests/rehearsals/test_frontend_routing.py
+
+.PHONY: test-historical-signatures
+test-historical-signatures:
+	docker compose exec -T -e TEKDOCS_VALIDATE_RUNTIME_DATABASE=false -e DJANGO_SETTINGS_MODULE=tekdocs.settings.test backend pytest apps/core/tests/test_historical_signatures.py apps/core/tests/test_pq_cms.py apps/core/tests/test_recovery_archive.py apps/core/tests/test_recovery_preflight.py apps/core/tests/test_crypto.py apps/core/tests/test_secret_files.py -q

@@ -130,6 +130,9 @@ keys, database writes or new-format issuance in this slice.
 
 ### 2. Historical verification boundary and compatibility fixtures
 
+Implementation and evidence: [slice 2](post-quantum-slice-2.md). Local validation
+is complete; hosted acceptance and Wiki publication remain pending.
+
 - Centralize algorithm/version dispatch while keeping exact legacy verifiers.
   Avoid unrelated publication/storage refactoring.
 - Capture synthetic fixtures for every supported historical format from the

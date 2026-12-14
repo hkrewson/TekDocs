@@ -34,6 +34,8 @@ first post-1.0 priority. The next priority is
 [post-quantum signing with historical and recovery compatibility](planning/post-quantum-signing.md).
 Slice 1 is complete: the CMS adapter passes local and hosted production/AMD64
 checks; application issuance and existing backup formats remain unchanged.
+[Slice 2](planning/post-quantum-slice-2.md) centralizes historical verification and
+adds frozen compatibility fixtures; local validation passes; hosted acceptance is pending.
 
 ## 0.9.19 release candidate
 

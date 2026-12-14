@@ -10,9 +10,8 @@ from datetime import UTC, date, datetime, timedelta
 from typing import Any
 from uuid import UUID, uuid4
 
-from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.core.files.base import ContentFile
@@ -23,6 +22,7 @@ from rest_framework.exceptions import ValidationError
 
 from apps.accounts.models import User
 from apps.accounts.policy import DataAudience
+from tekdocs.historical_signatures import SignatureFamily, verify_historical_digest
 
 from .data_flows import data_flow_projection
 from .diagram_exports import (
@@ -746,31 +746,21 @@ def verify_publication(publication: DocumentPublication) -> dict[str, bool]:
         sanitized_html=publication.sanitized_html,
     )
     calculated = hashlib.sha256(payload).digest()
-    digest_valid = calculated.hex() == publication.content_digest
-    signature_valid = False
-    key_fingerprint_valid = False
-    current_key_fingerprint, trusted_fingerprints = publication_trusted_key_fingerprints()
-    try:
-        raw_public_key = base64.b64decode(publication.public_key.encode("ascii"), altchars=b"-_", validate=True)
-        signature = base64.b64decode(publication.signature.encode("ascii"), altchars=b"-_", validate=True)
-        key_fingerprint_valid = hashlib.sha256(raw_public_key).hexdigest() == publication.key_fingerprint
-        Ed25519PublicKey.from_public_bytes(raw_public_key).verify(signature, calculated)
-        signature_valid = True
-    except (UnicodeEncodeError, binascii.Error, ValueError, InvalidSignature):
-        signature_valid = False
-    valid = (
-        digest_valid
-        and signature_valid
-        and key_fingerprint_valid
-        and publication.key_fingerprint in trusted_fingerprints
-        and publication.signature_algorithm == SIGNATURE_ALGORITHM
+    _current, trusted = publication_trusted_key_fingerprints()
+    result = verify_historical_digest(
+        family=SignatureFamily.DOCUMENT,
+        format_name=publication.manifest.get("format") if isinstance(publication.manifest, dict) else None,
+        algorithm=publication.signature_algorithm, digest=calculated,
+        content_digest=publication.content_digest, public_key=publication.public_key,
+        signature=publication.signature, key_fingerprint=publication.key_fingerprint,
+        trusted_fingerprints=trusted,
     )
     return {
-        "valid": valid,
-        "digest_valid": digest_valid,
-        "signature_valid": signature_valid,
-        "key_fingerprint_valid": key_fingerprint_valid,
-        "trusted_key": publication.key_fingerprint in trusted_fingerprints,
+        "valid": result.valid,
+        "digest_valid": result.digest_valid,
+        "signature_valid": result.signature_valid,
+        "key_fingerprint_valid": result.key_fingerprint_valid,
+        "trusted_key": result.trusted_key,
     }
 
 

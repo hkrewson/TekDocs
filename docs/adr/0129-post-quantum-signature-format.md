@@ -158,3 +158,16 @@ and application authorization/payload bindings. The authorized Django 5.2.20
 maintenance update resolves all nine original package-audit findings.
 No legacy verifier, schema, API, backup format or issuance path is changed by
 this decision. See [adapter closeout](../../planning/post-quantum-cms-adapter.md).
+
+## Historical reader boundary (slice 2)
+
+The [slice 2 implementation](../../planning/post-quantum-slice-2.md) centralizes
+legacy Ed25519 algorithm/format dispatch in `tekdocs.historical_signatures`.
+Existing readers retain canonical payload construction, custody and access
+checks. Twenty-one frozen public-only vectors cover the historical profiles;
+unsupported metadata is rejected without a CMS fallback. Issuance, schema and
+backup formats remain unchanged. Compliance v1 keeps embedded-key integrity
+semantics; invoice v1 still lacks a persisted issuance manifest for full custody
+verification. Public-key-only cryptography is separate from application trust
+configuration, whose recoverable registry remains a later gate. Hosted acceptance
+for this new source remains pending.

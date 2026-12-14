@@ -8,15 +8,12 @@ approval/delivery decision; retaining evidence alone grants no portal access.
 from __future__ import annotations
 
 import base64
-import binascii
 import hashlib
 import uuid
 from datetime import UTC
 from typing import Any
 
-from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from django.core.files.base import ContentFile
 from django.db.models import Q
 from django.utils import timezone
@@ -28,6 +25,7 @@ from apps.accounts.policy import (
     PermissionKey,
     require_permission,
 )
+from tekdocs.historical_signatures import SignatureFamily, verify_historical_digest
 
 from .content_index_models import ContentNode, ContentNodeKind
 from .content_publication_sources import pinned_git_document_dependencies
@@ -732,28 +730,31 @@ def verify_repository_publication_evidence(
     except (AttributeError, TypeError):
         identity_valid = False
 
-    digest_valid = False
-    signature_valid = False
-    key_fingerprint_valid = False
+    _current, trusted = publication_trusted_key_fingerprints()
+    digest_valid = signature_valid = key_fingerprint_valid = profile_valid = False
     try:
         payload = evidence_payload(manifest=manifest, markdown=evidence.canonical_markdown)
-        digest = hashlib.sha256(payload).digest()
-        digest_valid = digest.hex() == evidence.content_digest
-        raw_public_key = base64.b64decode(evidence.public_key.encode("ascii"), altchars=b"-_", validate=True)
-        signature = base64.b64decode(evidence.signature.encode("ascii"), altchars=b"-_", validate=True)
-        key_fingerprint_valid = hashlib.sha256(raw_public_key).hexdigest() == evidence.key_fingerprint
-        Ed25519PublicKey.from_public_bytes(raw_public_key).verify(signature, digest)
-        signature_valid = True
-    except (UnicodeEncodeError, binascii.Error, ValueError, InvalidSignature, TypeError):
+        result = verify_historical_digest(
+            family=SignatureFamily.REPOSITORY_EVIDENCE,
+            format_name=manifest.get("format") if isinstance(manifest, dict) else None,
+            algorithm=evidence.signature_algorithm, digest=hashlib.sha256(payload).digest(),
+            content_digest=evidence.content_digest, public_key=evidence.public_key,
+            signature=evidence.signature, key_fingerprint=evidence.key_fingerprint,
+            trusted_fingerprints=trusted,
+        )
+        digest_valid = result.digest_valid
+        signature_valid = result.signature_valid
+        key_fingerprint_valid = result.key_fingerprint_valid
+        profile_valid = result.profile_valid
+    except (ValueError, TypeError):
         pass
-    _current, trusted = publication_trusted_key_fingerprints()
     valid = (
         identity_valid
         and digest_valid
         and signature_valid
         and key_fingerprint_valid
         and evidence.key_fingerprint in trusted
-        and evidence.signature_algorithm == SIGNATURE_ALGORITHM
+        and profile_valid
         and attachments_valid
         and primary_file_valid
         and entity_cards_valid

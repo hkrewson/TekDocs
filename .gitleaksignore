@@ -34,4 +34,4 @@ a078dcfc25aeef9766f5f0dbe24f19f4834525f0:planning/post-quantum-signing.md:generi
 # The same reviewed public fingerprint/prose in the source-only scan.
 /src/docs/adr/0129-post-quantum-signature-format.md:generic-api-key:82
 /src/backend/apps/core/tests/fixtures/pq_legacy_publication.json:generic-api-key:14
-/src/planning/post-quantum-signing.md:generic-api-key:235
+/src/planning/post-quantum-signing.md:generic-api-key:238

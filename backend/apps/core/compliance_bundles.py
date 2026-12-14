@@ -1,17 +1,16 @@
 from __future__ import annotations
 
 import base64
-import binascii
 import hashlib
 import json
 import uuid
 from uuid import UUID
 
-from cryptography.exceptions import InvalidSignature
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from django.db import transaction
 from django.db.models import QuerySet
 from django.utils import timezone
+
+from tekdocs.historical_signatures import SignatureFamily, verify_historical_digest
 
 from .compliance_evidence import evidence_for_scope
 from .compliance_operations import assignments_for_scope
@@ -173,10 +172,10 @@ def create_bundle(
 
 def verify_bundle(bundle: ComplianceEvidenceBundle) -> bool:
     digest = hashlib.sha256(canonical_manifest_bytes(bundle.manifest)).digest()
-    try:
-        raw_key = base64.urlsafe_b64decode(bundle.public_key)
-        signature = base64.urlsafe_b64decode(bundle.signature)
-        Ed25519PublicKey.from_public_bytes(raw_key).verify(signature, digest)
-        return digest.hex() == bundle.content_digest and hashlib.sha256(raw_key).hexdigest() == bundle.key_fingerprint
-    except (binascii.Error, ValueError, InvalidSignature):
-        return False
+    return verify_historical_digest(
+        family=SignatureFamily.COMPLIANCE,
+        format_name=bundle.manifest.get("format") if isinstance(bundle.manifest, dict) else None,
+        algorithm=bundle.signature_algorithm, digest=digest, content_digest=bundle.content_digest,
+        public_key=bundle.public_key, signature=bundle.signature,
+        key_fingerprint=bundle.key_fingerprint, trusted_fingerprints=None,
+    ).valid

@@ -169,3 +169,24 @@ Pinned Gitleaks 8.24.3 reproduced the findings locally. Exact commit/path/rule/l
 exceptions (and matching source-scan fingerprints) document the review; no scan
 rule or directory is excluded. Full-history scanning passes with these exceptions.
 The corrected shard policy suite passes 199 tests (three existing skips).
+
+## Production probe and Mailpit scan blocker
+
+Run [49203741563](https://github.com/hkrewson/TekDocs/actions/runs/49203741563)
+on `aec7d4b2` passed the exact AMD64 production CMS probe, production licenses,
+diagram rehearsal and backend/frontend/renderer image scans. The
+[downloaded probe evidence](post-quantum-hosted-evidence.json) matches GitHub's
+artifact SHA-256 and the exact source revision, production variant and x86_64
+architecture. The prior template-a timeout passed unchanged on this run; its
+cause remains unknown, with no assertion or time-budget relaxation.
+
+The overall production job failed on Mailpit's compress v1.20.1 advisory
+CVE-2026-116591. Native pinned Trivy 0.73.0 reproduced that finding in the existing
+local Docker image before editing. The bounded correction follows Mailpit's
+existing module-overlay design: v1.20.2, Go module checksum verification,
+regenerated third-party licenses and a compiled-version assertion. A no-cache
+rebuild also refreshes the existing `apk upgrade` packages. The rebuilt ARM64
+image has zero HIGH/CRITICAL findings without suppressions, and the existing
+Compose Mailpit service retains its message count and exact synthetic capture
+across the in-place upgrade. Hosted production acceptance must confirm the new
+source before the full gate is called green.

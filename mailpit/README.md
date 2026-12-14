@@ -5,8 +5,9 @@ TekDocs 0.9.11 rebuilds unmodified Mailpit v1.31.6 source (commit
 is checksum-verified; Node, Go and Alpine build/runtime bases are digest-pinned.
 `GOTOOLCHAIN=local` prevents an implicit toolchain download. Upstream lockfiles,
 Go module checksums and embedded third-party license generation are retained. The
-build applies one explicit module-manifest security overlay: `golang.org/x/net`
-v0.62.0. A build assertion verifies that exact version in the compiled binary. No
+build applies explicit module-manifest security overlays: `golang.org/x/net`
+v0.62.0 and `github.com/klauspost/compress` v1.20.2. Build assertions verify
+both exact versions in the compiled binary. No
 forked Mailpit application behavior is introduced.
 
 ## Why this exists
@@ -15,7 +16,11 @@ On October 21, 2026 both upstream v1.31.6 and edge images used Go 1.27.2 and
 failed the HIGH/CRITICAL scan for CVE-2026-111943. The rebuilt binary uses Go
 1.27.3. On November 7, the scanner identified CVE-2026-78661 in the pinned
 x/net v0.61.0 dependency; the build now overlays the fixed v0.62.0 release.
-Neither finding is suppressed. The final image starts from Alpine without the old
+On December 13, the hosted production scan and a local Trivy 0.73.0 scan
+reproduced CVE-2026-116591 in compress v1.20.1. The build now selects
+[v1.20.2](https://github.com/klauspost/compress/releases/tag/v1.20.2), retaining
+upstream module-checksum verification and generated third-party licenses.
+None of these findings is suppressed. The final image starts from Alpine without the old
 binary.
 
 Mailpit captures mail locally. It does **not** deliver to recipients' external

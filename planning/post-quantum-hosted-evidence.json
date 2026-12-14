@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-13",
+  "scope": "TD-PQ-001 slice 1; dormant CMS adapter, unchanged issuance and backup formats",
+  "source_revision": "aec7d4b2cfe376a871ff2bb86f54d278d26388f2",
+  "workflow_run": 49203741563,
+  "workflow_url": "https://github.com/hkrewson/TekDocs/actions/runs/49203741563",
+  "production_job_id": 151393507282,
+  "artifact": {
+    "id": 16716523798,
+    "name": "post-quantum-production-aec7d4b2cfe376a871ff2bb86f54d278d26388f2",
+    "sha256": "039cb175f92eb90196c1aa50f6f27322b11c17ab792748a26892a64c9c28f3bc",
+    "downloaded_archive_digest_verified": true
+  },
+  "backend_image_id": "sha256:2bd74868d41490920768972a1fc5cf5ba5b85f4d56386f5f27899abfd3d873cd",
+  "probe": {
+    "profile": "tekdocs-cms-ed25519-mldsa65-v1",
+    "verified": true,
+    "negative_cases": [
+      "payload_tamper",
+      "truncated_der",
+      "trailing_der",
+      "oversized_der",
+      "signer_stripping",
+      "duplicate_signer",
+      "algorithm_substitution",
+      "missing_algorithm_protection",
+      "signature_tamper",
+      "trust_substitution"
+    ],
+    "cms_bytes": 9923,
+    "sign_ms": 236.007,
+    "verify_ms": 215.171,
+    "architecture": "x86_64",
+    "python": "3.13.15",
+    "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+    "packages": {
+      "pyHanko": "0.38.2",
+      "pyhanko-certvalidator": "0.33.1",
+      "asn1crypto": "1.5.1",
+      "cryptography": "51.0.1"
+    },
+    "source_revision": "aec7d4b2cfe376a871ff2bb86f54d278d26388f2",
+    "image_variant": "production"
+  },
+  "source_sha256": {
+    "backend/tekdocs/pq_cms.py": "d7cf24fc6ba862c6a5dab8b0c9af0845f3addb5cb8f36d1a2d788ef7933c590a",
+    "backend/tekdocs/pq_cms_probe.py": "147063d7d2def02f33c70a021c8f21ca20f71fac5a0ed55e360fb9ac3c24563a",
+    "backend/requirements.lock": "9d362e158a80ce76a068a7259e85b4ee4969a38079daee496401bb50cff768ff",
+    "backend/requirements-dev.lock": "1fa4bd40237c8379bd19b547997cbd3af03644cae59eb252a0a127361cfb4c30",
+    ".github/workflows/build.yml": "a454b2e0cb1d8d496738a57fd862b6e725dad3f1638fafe72bfe06a873f27d66"
+  },
+  "runtime_constraints": [
+    "linux/amd64",
+    "network none",
+    "read-only root",
+    "cap-drop ALL",
+    "no-new-privileges",
+    "no deployment secrets, database or application data mounts"
+  ],
+  "full_workflow_status": "in_progress",
+  "notes": [
+    "Single-call timings are evidence, not a throughput benchmark.",
+    "Django 5.2.20 is pinned in both locks; the hosted full runtime dependency audit passed.",
+    "No new signing issuance, key rotation, schema migration, backup conversion or production deployment."
+  ],
+  "production_job_status": "failure",
+  "production_job_blocker": {
+    "package": "github.com/klauspost/compress",
+    "version": "v1.20.1",
+    "advisory": "CVE-2026-116591",
+    "fixed_version": "v1.20.2",
+    "scope": "Mailpit image; backend CMS probe, production licenses, backend/frontend/renderer scans passed"
+  }
+}

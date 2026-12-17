@@ -1,0 +1,89 @@
+{
+  "scope": "Slice 2 production-image scan blocker",
+  "initial_source": "4d4a1422697be4eee0abd0cbd96f6215d07dd839",
+  "failed_job_url": "https://github.com/hkrewson/TekDocs/actions/runs/49987230424/job/154105926402",
+  "reproduction": "Trivy 0.73.0 rootfs scan of the binary copied from the existing tekdocs Mailpit container; exit 1 with the same eight HIGH findings as hosted AMD64 image scan.",
+  "findings_before": [
+    {
+      "PkgName": "golang.org/x/net",
+      "VulnerabilityID": "CVE-2026-97044",
+      "InstalledVersion": "v0.62.0",
+      "FixedVersion": "0.64.0",
+      "Severity": "HIGH"
+    },
+    {
+      "PkgName": "golang.org/x/net",
+      "VulnerabilityID": "CVE-2026-97047",
+      "InstalledVersion": "v0.62.0",
+      "FixedVersion": "0.64.0",
+      "Severity": "HIGH"
+    },
+    {
+      "PkgName": "stdlib",
+      "VulnerabilityID": "CVE-2026-97044",
+      "InstalledVersion": "v1.27.3",
+      "FixedVersion": "1.26.12, 1.27.5",
+      "Severity": "HIGH"
+    },
+    {
+      "PkgName": "stdlib",
+      "VulnerabilityID": "CVE-2026-97047",
+      "InstalledVersion": "v1.27.3",
+      "FixedVersion": "1.26.12, 1.27.5",
+      "Severity": "HIGH"
+    },
+    {
+      "PkgName": "stdlib",
+      "VulnerabilityID": "CVE-2026-97048",
+      "InstalledVersion": "v1.27.3",
+      "FixedVersion": "1.26.12, 1.27.5",
+      "Severity": "HIGH"
+    },
+    {
+      "PkgName": "stdlib",
+      "VulnerabilityID": "CVE-2026-97049",
+      "InstalledVersion": "v1.27.3",
+      "FixedVersion": "1.26.12, 1.27.5",
+      "Severity": "HIGH"
+    },
+    {
+      "PkgName": "stdlib",
+      "VulnerabilityID": "CVE-2026-97050",
+      "InstalledVersion": "v1.27.3",
+      "FixedVersion": "1.27.5",
+      "Severity": "HIGH"
+    },
+    {
+      "PkgName": "stdlib",
+      "VulnerabilityID": "CVE-2026-97053",
+      "InstalledVersion": "v1.27.3",
+      "FixedVersion": "1.26.12, 1.27.5",
+      "Severity": "HIGH"
+    }
+  ],
+  "fix": {
+    "go": "1.27.5",
+    "builder": "golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868",
+    "golang.org/x/net": "v0.64.0",
+    "required_transitive_updates": {
+      "golang.org/x/crypto": "v0.60.0",
+      "golang.org/x/sys": "v0.50.0",
+      "golang.org/x/text": "v0.44.0"
+    }
+  },
+  "local_validation": {
+    "platform": "linux/arm64",
+    "image_id": "sha256:fb3841153fb9d2f2104a07e51fb2ac26c77fbb2a302142ff0bd4902b71f50a0b",
+    "high_or_critical_findings": 0,
+    "retained_message_count_before": 26,
+    "retained_message_count_after": 26,
+    "readiness": "passed",
+    "scan_sha256": "74a2b2560b6b0e6be2c2dd6144623dcb82aa6bf76242205c1f320cb1427e5c57"
+  },
+  "hosted_validation": "Pending a full assurance run on the corrected source.",
+  "notes": [
+    "Mailpit source revision, assets, SQLite database path, final Alpine runtime and application signature/backup contracts are unchanged.",
+    "An initial Docker build reproduced missing x/text sums after go mod edit; exact-version go get updates the required module graph and sums before go mod verify.",
+    "No security suppressions or weakened assertions. No production deployment."
+  ]
+}

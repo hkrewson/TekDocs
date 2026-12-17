@@ -133,3 +133,21 @@ rehearsals and production AMD64 checks require hosted CI: their scripts provisio
 prohibit locally without a specific exception. Slice 1's hosted results are not
 evidence for this new source. The prepared Wiki changes remain local; new-source
 publication and hosted acceptance are pending.
+
+## Hosted production scan blocker
+
+The first hosted run on `4d4a1422` passed the AMD64 CMS probe and supported
+backup/recovery job but failed the Mailpit production-image scan. The same eight
+HIGH findings were reproduced with Trivy 0.73.0 against the binary copied from
+the retained local Docker service before changing the Dockerfile. They affect
+Go 1.27.3 and `golang.org/x/net` 0.62.0.
+
+The bounded fix updates the pinned builder to Go 1.27.5 on Alpine 3.24 and
+`x/net` to 0.64.0, with its required crypto/sys/text module updates. Exact-version
+`go get` maintains the module graph and sums before `go mod verify`; binary
+version assertions remain enforced. Mailpit source, final runtime and persistence
+layout are unchanged. The rebuilt ARM64 production image passes the HIGH/CRITICAL
+scan with zero findings, readiness passes, and all 26 retained messages survive
+the in-place service update. See the [reproduction and local evidence](post-quantum-slice-2-mailpit-evidence.json).
+Hosted production, upgrade and recovery checks on the corrected source are still
+required before slice 2 closes. No scan exception or production deployment is included.

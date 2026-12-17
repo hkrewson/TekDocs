@@ -5,18 +5,17 @@ RUN mkdir /src && tar -xzf /source.tar.gz -C /src --strip-components=1
 WORKDIR /src
 RUN npm ci --no-audit --no-fund && npm run package && rm -rf node_modules /source.tar.gz
 
-FROM golang:1.27.3-alpine@sha256:b8c9b82affbbb82a020bbcf998dad2ba9516944ac7e883524642a481a9505e9c AS builder
+FROM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS builder
 ENV GOTOOLCHAIN=local CGO_ENABLED=0
 WORKDIR /src
 COPY --from=assets /src/ ./
-RUN go mod edit -require=golang.org/x/net@v0.62.0 -require=github.com/klauspost/compress@v1.20.2 \
-    && go mod download golang.org/x/net@v0.62.0 github.com/klauspost/compress@v1.20.2 \
+RUN go get golang.org/x/net@v0.64.0 github.com/klauspost/compress@v1.20.2 \
     && go mod download && go mod verify \
     && go install github.com/google/go-licenses/v2@v2.0.1 \
     && go-licenses report ./... --template .github/third-party-licenses.tpl --ignore github.com/axllent/mailpit > internal/licenses/third-party.txt \
-    && go build -trimpath -ldflags "-s -w -X github.com/axllent/mailpit/config.Version=v1.31.6-tekdocs-go1.27.3-xnet0.62.0-compress1.20.2" -o /mailpit . \
+    && go build -trimpath -ldflags "-s -w -X github.com/axllent/mailpit/config.Version=v1.31.6-tekdocs-go1.27.5-xnet0.64.0-compress1.20.2" -o /mailpit . \
     && go version -m /mailpit > /mailpit-build-info \
-    && grep -Eq '^[[:space:]]*dep[[:space:]]+golang.org/x/net[[:space:]]+v0\.62\.0([[:space:]]|$)' /mailpit-build-info \
+    && grep -Eq '^[[:space:]]*dep[[:space:]]+golang.org/x/net[[:space:]]+v0\.64\.0([[:space:]]|$)' /mailpit-build-info \
     && grep -Eq '^[[:space:]]*dep[[:space:]]+github.com/klauspost/compress[[:space:]]+v1\.20\.2([[:space:]]|$)' /mailpit-build-info \
     && cat /mailpit-build-info
 

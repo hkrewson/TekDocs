@@ -80,7 +80,21 @@
     "readiness": "passed",
     "scan_sha256": "74a2b2560b6b0e6be2c2dd6144623dcb82aa6bf76242205c1f320cb1427e5c57"
   },
-  "hosted_validation": "Pending a full assurance run on the corrected source.",
+  "hosted_validation": {
+    "status": "passed",
+    "source_revision": "b19bdcc92547fb121c799cfca435ab171e7cd7da",
+    "workflow_run": 49996551415,
+    "production_job": 154133027128,
+    "workflow_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415",
+    "checks": [
+      "all four production image scans",
+      "Mailpit capture and persistence",
+      "existing Mailpit data upgrade",
+      "AMD64 CMS profile",
+      "supported upgrades",
+      "backup recovery"
+    ]
+  },
   "notes": [
     "Mailpit source revision, assets, SQLite database path, final Alpine runtime and application signature/backup contracts are unchanged.",
     "An initial Docker build reproduced missing x/text sums after go mod edit; exact-version go get updates the required module graph and sums before go mod verify.",

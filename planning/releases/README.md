@@ -47,8 +47,14 @@ The authorized Django 5.2.20 maintenance update resolves all nine reproduced
 Django 5.2.17 advisories; the full locked runtime package audit is now clean.
 
 [Slice 2](../post-quantum-slice-2.md) centralizes historical verification and
-adds frozen compatibility fixtures. Local validation passes; hosted
-acceptance and Wiki publication remain pending.
+adds frozen compatibility fixtures. Local validation and all 49 executed jobs in
+[run 49996551415](https://github.com/hkrewson/TekDocs/actions/runs/49996551415) pass on `b19bdcc9`, including production images,
+AMD64, supported upgrades and backup recovery. The reproduced Mailpit image-scan
+blocker was fixed with Go 1.27.5 and x/net 0.64.0; all four image scans pass.
+Slice 2 is complete, with [commit-bound evidence](../post-quantum-slice-2-hosted-evidence.json)
+and published Wiki updates. Six separate frontend development-dependency alerts
+remain open; they are not part of a clean production-scan claim. No new issuance,
+release or production deployment is included.
 
 The [CodeQL triage record](../codeql-quality-triage.md) records the explicit
 error exit for renderer-checker alert #166. The targeted CLI tests, dependency

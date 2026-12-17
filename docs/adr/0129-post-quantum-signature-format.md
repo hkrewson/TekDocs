@@ -170,4 +170,6 @@ backup formats remain unchanged. Compliance v1 keeps embedded-key integrity
 semantics; invoice v1 still lacks a persisted issuance manifest for full custody
 verification. Public-key-only cryptography is separate from application trust
 configuration, whose recoverable registry remains a later gate. Hosted acceptance
-for this new source remains pending.
+passed on `b19bdcc9` in [run 49996551415](https://github.com/hkrewson/TekDocs/actions/runs/49996551415), including exact AMD64
+production, all four image scans, supported upgrades and backup recovery.
+See the [retained evidence](../../planning/post-quantum-slice-2-hosted-evidence.json).

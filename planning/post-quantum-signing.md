@@ -1,7 +1,7 @@
 # Post-quantum signing and recovery
 
 Planning ID: **TD-PQ-001**. Priority: **next engineering priority**, selected by
-the maintainer on December 13, 2026. Status: slice 1 complete with local and hosted
+the maintainer on December 13, 2026. Status: slices 1 and 2 complete with local and hosted
 production/AMD64 acceptance; new issuance remains disabled. No release version is assigned. This priority supersedes
 the prior interface-first scheduling statement; remaining interface acceptance
 and maintenance evidence stay open. An active security defect may still preempt it.
@@ -130,8 +130,8 @@ keys, database writes or new-format issuance in this slice.
 
 ### 2. Historical verification boundary and compatibility fixtures
 
-Implementation and evidence: [slice 2](post-quantum-slice-2.md). Local validation
-is complete; hosted acceptance and Wiki publication remain pending.
+Implementation and evidence: [slice 2](post-quantum-slice-2.md). Local and hosted
+acceptance are complete; the compatibility boundary and Wiki updates are published.
 
 - Centralize algorithm/version dispatch while keeping exact legacy verifiers.
   Avoid unrelated publication/storage refactoring.

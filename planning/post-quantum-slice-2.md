@@ -1,7 +1,7 @@
 # TD-PQ-001 slice 2: historical verification
 
-December 14, 2026. Locally implemented and validated; hosted
-acceptance and Wiki publication pending. No release or production deployment.
+Implementation checkpoint: December 14, 2026. Slice 2 is complete with local and
+hosted acceptance and published Wiki updates. No release or production deployment.
 
 ## Implementation boundary
 
@@ -123,16 +123,59 @@ The new module is assigned explicitly to `core-b`; existing shard membership is
 preserved. The bounded backend CI gate runs the frozen compatibility suite along
 with CMS, archive, preflight, encryption and secret-file tests.
 
-**Inferred, not a completed restore claim:** unchanged writers, schema and
-recovery formats plus the frozen vectors support backward compatibility. Full
-old-backup restore acceptance on this exact source still requires the hosted
-rehearsals; invoice/compliance custody limitations above remain explicit.
+## Hosted closeout
 
-**Blocked locally / pending hosted acceptance:** full supported-upgrade/recovery
-rehearsals and production AMD64 checks require hosted CI: their scripts provision isolated stacks, which repository instructions
-prohibit locally without a specific exception. Slice 1's hosted results are not
-evidence for this new source. The prepared Wiki changes remain local; new-source
-publication and hosted acceptance are pending.
+**Verified:** [full assurance run 49996551415](https://github.com/hkrewson/TekDocs/actions/runs/49996551415), attempt 1,
+passed all 49 executed jobs on `b19bdcc92547fb121c799cfca435ab171e7cd7da`.
+The two skipped jobs are failure follow-up and release-only image publication.
+The original published compatibility commit `4d4a1422` is tree-identical to the
+reviewed `1100e29b`; only its required DCO sign-off changed the commit identity.
+The follow-on Mailpit remediation leaves the signature implementations, fixtures,
+Python locks and workflows byte-identical to that reviewed compatibility source.
+
+### Production-image checks
+
+The exact production images passed immutable source/version checks, the production
+diagram rehearsal, SBOM generation, license validation and all four vulnerability
+scans (backend, frontend, diagram renderer and Mailpit). Mailpit capture, SQLite
+restart persistence and upgrade from existing Mailpit data passed.
+
+### AMD64 checks
+
+The exact production backend ran the CMS probe as `x86_64`, with source revision
+`b19bdcc9` and image variant `production`. Both required Ed25519 and ML-DSA-65
+signatures verified, and all ten tamper/metadata/trust negative cases passed.
+The backend image ID is
+`sha256:fd666139eca8b3350e1f30a00c0b5b3643e648a3ca8d357807bb890d0dc790de`.
+
+### Supported-upgrade checks
+
+`make supported-upgrade-matrix`, `make document-migration-upgrade-rehearsal`
+and `make file-export-upgrade-rehearsal` all passed. The commit-bound upgrade
+and combined diagram upgrade/restore evidence report `passed`.
+
+### Backup-recovery checks
+
+`make supported-recovery-rehearsal`, `make repository-foundation-acceptance`
+and `make recurring-invoice-backup-rehearsal` all passed. Retained signed
+publications, diagram checksums and separate database/media restoration are
+covered by the combined evidence. This confirms the existing recovery acceptance
+scope; it does not invent full invoice/compliance custody verification.
+
+The [machine-readable closeout](post-quantum-slice-2-hosted-evidence.json) retains
+all job outcomes, exact source hashes, production probe output, image identity and
+five artifact archive SHA-256 digests. Downloaded ZIP bytes match GitHub's declared
+digests; each evidence payload is bound to the corrected commit. The isolated
+rehearsals were delegated to hosted CI under the local single-project rule and
+are now confirmed, rather than left as pending local exceptions.
+
+**Known limits:** public-key-only application trust configuration, recoverable key
+registry, new post-quantum issuance and mixed-history recovery remain later slices.
+Historical fixture vectors preserve signature contracts, not every custody proof.
+Six frontend development-dependency alerts (Vite, cross-spawn and minimatch) remain
+separate maintenance work. Runtime-only package audits and image scans do not
+close those development-tool findings. Existing signing bytes, algorithms, API,
+schema and backup formats remain unchanged; no production deployment occurred.
 
 ## Hosted production scan blocker
 
@@ -149,5 +192,7 @@ version assertions remain enforced. Mailpit source, final runtime and persistenc
 layout are unchanged. The rebuilt ARM64 production image passes the HIGH/CRITICAL
 scan with zero findings, readiness passes, and all 26 retained messages survive
 the in-place service update. See the [reproduction and local evidence](post-quantum-slice-2-mailpit-evidence.json).
-Hosted production, upgrade and recovery checks on the corrected source are still
-required before slice 2 closes. No scan exception or production deployment is included.
+Hosted production, upgrade and recovery checks on the corrected source passed
+in [run 49996551415](https://github.com/hkrewson/TekDocs/actions/runs/49996551415). The initial failed run was superseded; its
+remaining upgrade work was cancelled after the fix was pushed. No scan exception
+or production deployment is included.

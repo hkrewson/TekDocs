@@ -1,0 +1,531 @@
+{
+  "date": "2026-12-16",
+  "scope": "TD-PQ-001 slice 2: historical verification and compatibility",
+  "source_revision": "b19bdcc92547fb121c799cfca435ab171e7cd7da",
+  "reviewed_source_tree": "36d8346883f9a8a2403705e06e5333c944f89f5c",
+  "development_dependency_alerts": [
+    {
+      "manifest": "frontend/package-lock.json",
+      "number": 41,
+      "package": "vite",
+      "patched_version": "8.3.7",
+      "scope": "development",
+      "severity": "critical",
+      "url": "https://github.com/hkrewson/TekDocs/security/dependabot/41"
+    },
+    {
+      "manifest": "frontend/package-lock.json",
+      "number": 40,
+      "package": "cross-spawn",
+      "patched_version": "7.1.1",
+      "scope": "development",
+      "severity": "high",
+      "url": "https://github.com/hkrewson/TekDocs/security/dependabot/40"
+    },
+    {
+      "manifest": "frontend/package-lock.json",
+      "number": 39,
+      "package": "cross-spawn",
+      "patched_version": "7.1.0",
+      "scope": "development",
+      "severity": "high",
+      "url": "https://github.com/hkrewson/TekDocs/security/dependabot/39"
+    },
+    {
+      "manifest": "frontend/package-lock.json",
+      "number": 37,
+      "package": "minimatch",
+      "patched_version": "11.0.8",
+      "scope": "development",
+      "severity": "medium",
+      "url": "https://github.com/hkrewson/TekDocs/security/dependabot/37"
+    },
+    {
+      "manifest": "frontend/package-lock.json",
+      "number": 36,
+      "package": "cross-spawn",
+      "patched_version": "7.1.0",
+      "scope": "development",
+      "severity": "critical",
+      "url": "https://github.com/hkrewson/TekDocs/security/dependabot/36"
+    },
+    {
+      "manifest": "frontend/package-lock.json",
+      "number": 35,
+      "package": "minimatch",
+      "patched_version": "11.0.7",
+      "scope": "development",
+      "severity": "high",
+      "url": "https://github.com/hkrewson/TekDocs/security/dependabot/35"
+    }
+  ],
+  "workflow_run": 49996551415,
+  "workflow_attempt": 1,
+  "workflow_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415",
+  "full_workflow_status": "success",
+  "superseded_runs": [
+    {
+      "id": 49987230424,
+      "source_revision": "4d4a1422697be4eee0abd0cbd96f6215d07dd839",
+      "disposition": "Mailpit scan failed; remaining upgrade work cancelled after the reproduced dependency fix was pushed. AMD64 CMS and full backup recovery passed on this source."
+    },
+    {
+      "id": 49996539565,
+      "disposition": "Ordinary push run superseded in the concurrency queue by this full assurance run on the same corrected source."
+    }
+  ],
+  "successful_jobs": 49,
+  "skipped_jobs": [
+    "release-extended / Assign validation failure follow-up",
+    "Publish tested production images"
+  ],
+  "jobs": [
+    {
+      "id": 154112676600,
+      "name": "Prepare and validate workflow policy",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154112676600"
+    },
+    {
+      "id": 154113008746,
+      "name": "Focused PostgreSQL runtime and RLS boundary",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113008746"
+    },
+    {
+      "id": 154113008823,
+      "name": "Dependency, license, code, and secret policy",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113008823"
+    },
+    {
+      "id": 154113008835,
+      "name": "Frontend code and tests",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113008835"
+    },
+    {
+      "id": 154113009171,
+      "name": "Backend static validation",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009171"
+    },
+    {
+      "id": 154113009194,
+      "name": "release-codeql / Check scheduled assurance freshness",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009194"
+    },
+    {
+      "id": 154113009362,
+      "name": "PostgreSQL shard (route-access)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009362"
+    },
+    {
+      "id": 154113009378,
+      "name": "PostgreSQL shard (template-migration-b)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009378"
+    },
+    {
+      "id": 154113009385,
+      "name": "PostgreSQL shard (route-session)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009385"
+    },
+    {
+      "id": 154113009394,
+      "name": "PostgreSQL shard (core-a-2)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009394"
+    },
+    {
+      "id": 154113009413,
+      "name": "PostgreSQL shard (core-a-1)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009413"
+    },
+    {
+      "id": 154113009414,
+      "name": "PostgreSQL shard (core-a-4)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009414"
+    },
+    {
+      "id": 154113009421,
+      "name": "PostgreSQL shard (core-a-3)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009421"
+    },
+    {
+      "id": 154113009423,
+      "name": "PostgreSQL shard (accounts)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009423"
+    },
+    {
+      "id": 154113009426,
+      "name": "PostgreSQL shard (route-methods)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009426"
+    },
+    {
+      "id": 154113009427,
+      "name": "PostgreSQL shard (core-a-5)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009427"
+    },
+    {
+      "id": 154113009436,
+      "name": "PostgreSQL shard (template-migration-a)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009436"
+    },
+    {
+      "id": 154113009451,
+      "name": "PostgreSQL shard (key-entity-migration)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009451"
+    },
+    {
+      "id": 154113009454,
+      "name": "PostgreSQL shard (template-migration-c)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009454"
+    },
+    {
+      "id": 154113009488,
+      "name": "PostgreSQL shard (core-b)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009488"
+    },
+    {
+      "id": 154113009495,
+      "name": "release-extended / Check scheduled assurance freshness",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009495"
+    },
+    {
+      "id": 154113009518,
+      "name": "PostgreSQL shard (core-c)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009518"
+    },
+    {
+      "id": 154113009551,
+      "name": "PostgreSQL shard (diagram-migration)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009551"
+    },
+    {
+      "id": 154113009593,
+      "name": "PostgreSQL shard (client-publication-migration)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009593"
+    },
+    {
+      "id": 154113009626,
+      "name": "PostgreSQL shard (content-key-migration)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009626"
+    },
+    {
+      "id": 154113009631,
+      "name": "PostgreSQL shard (migration-guards)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009631"
+    },
+    {
+      "id": 154113009763,
+      "name": "PostgreSQL shard (migration-isolation)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009763"
+    },
+    {
+      "id": 154113009818,
+      "name": "PostgreSQL shard (migration-foundation)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113009818"
+    },
+    {
+      "id": 154113011146,
+      "name": "PostgreSQL shard (monitored-migration)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113011146"
+    },
+    {
+      "id": 154113067595,
+      "name": "release-codeql / analyze (javascript-typescript)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113067595"
+    },
+    {
+      "id": 154113067608,
+      "name": "release-codeql / analyze (python)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113067608"
+    },
+    {
+      "id": 154113087501,
+      "name": "release-extended / Public-beta performance reference",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113087501"
+    },
+    {
+      "id": 154113087508,
+      "name": "release-extended / Supported upgrade matrix",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113087508"
+    },
+    {
+      "id": 154113087635,
+      "name": "release-extended / Supported backup and restore",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113087635"
+    },
+    {
+      "id": 154113087760,
+      "name": "release-extended / Browser (webkit)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113087760"
+    },
+    {
+      "id": 154113087773,
+      "name": "release-extended / Browser (firefox)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113087773"
+    },
+    {
+      "id": 154113087791,
+      "name": "release-extended / Browser (mobile-webkit)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113087791"
+    },
+    {
+      "id": 154113087815,
+      "name": "release-extended / Browser (mobile-chromium)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113087815"
+    },
+    {
+      "id": 154113087901,
+      "name": "release-extended / Dynamic application security test",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113087901"
+    },
+    {
+      "id": 154113087942,
+      "name": "release-extended / Browser (chromium)",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154113087942"
+    },
+    {
+      "id": 154116449052,
+      "name": "Diagram authoring, failures, and exports",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154116449052"
+    },
+    {
+      "id": 154116449194,
+      "name": "Chromium regression",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154116449194"
+    },
+    {
+      "id": 154116449225,
+      "name": "Live browser-to-PostgreSQL journey",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154116449225"
+    },
+    {
+      "id": 154117673720,
+      "name": "release-codeql / CodeQL evidence",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154117673720"
+    },
+    {
+      "id": 154128102959,
+      "name": "release-extended / Browser security evidence",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154128102959"
+    },
+    {
+      "id": 154130975655,
+      "name": "Combined PostgreSQL coverage",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154130975655"
+    },
+    {
+      "id": 154133027128,
+      "name": "Production containers, SBOMs, and vulnerability scan",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154133027128"
+    },
+    {
+      "id": 154154350810,
+      "name": "release-extended / Diagram upgrade and restore evidence",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154154350810"
+    },
+    {
+      "id": 154154432770,
+      "name": "Validation passed",
+      "conclusion": "success",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154154432770"
+    },
+    {
+      "id": 154154433105,
+      "name": "release-extended / Assign validation failure follow-up",
+      "conclusion": "skipped",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154154433105"
+    },
+    {
+      "id": 154154435400,
+      "name": "Publish tested production images",
+      "conclusion": "skipped",
+      "html_url": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415/job/154154435400"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17095330243,
+      "name": "tekdocs-security-evidence-upgrade-b19bdcc92547fb121c799cfca435ab171e7cd7da-1",
+      "archive_sha256": "e759f53a4e45f648f550339568013081e9338b8dbc5e380ca2cc2b3d100f7533",
+      "downloaded_archive_digest_verified": true,
+      "contents": {
+        "upgrade.json": {
+          "category": "upgrade",
+          "completed_at": "2026-12-17T08:21:30.869328Z",
+          "immutable_identifier": "49996551415:1:supported-upgrades",
+          "reference": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415",
+          "schema_version": 1,
+          "scope_commit": "b19bdcc92547fb121c799cfca435ab171e7cd7da",
+          "status": "passed",
+          "tool": "TekDocs supported-minor production upgrade rehearsals",
+          "tool_version": "upgrade matrix at b19bdcc92547fb121c799cfca435ab171e7cd7da"
+        }
+      }
+    },
+    {
+      "id": 17094582436,
+      "name": "tekdocs-diagram-evidence-upgrade-and-restore-b19bdcc92547fb121c799cfca435ab171e7cd7da-1",
+      "archive_sha256": "79adfef1529cc06331ee106cce018c1efc8cf9fe86c6018485938a526552ca58",
+      "downloaded_archive_digest_verified": true,
+      "contents": {
+        "upgrade-and-restore.json": {
+          "category": "upgrade_and_restore",
+          "checks": [
+            "restored_diagram_artifact_checksums",
+            "restored_signed_publication",
+            "separate_database_and_media_restore",
+            "versioned_diagram_source_upgrade"
+          ],
+          "completed_at": "2026-12-17T08:21:39.492258Z",
+          "immutable_identifier": "49996551415:1:diagram-upgrade+restore",
+          "reference": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415",
+          "schema_version": 1,
+          "scope_commit": "b19bdcc92547fb121c799cfca435ab171e7cd7da",
+          "status": "passed",
+          "tool": "TekDocs supported upgrade and encrypted recovery rehearsals",
+          "tool_version": "rehearsal scripts at b19bdcc92547fb121c799cfca435ab171e7cd7da"
+        }
+      }
+    },
+    {
+      "id": 17092173730,
+      "name": "post-quantum-production-b19bdcc92547fb121c799cfca435ab171e7cd7da",
+      "archive_sha256": "d5e1683a37c41c1a052b0b9ea2eeb46d4e2aed6d2816997ced8d22aca083d52a",
+      "downloaded_archive_digest_verified": true,
+      "contents": {
+        "backend-image-id.txt": "sha256:fd666139eca8b3350e1f30a00c0b5b3643e648a3ca8d357807bb890d0dc790de",
+        "cms-amd64.json": {
+          "profile": "tekdocs-cms-ed25519-mldsa65-v1",
+          "verified": true,
+          "negative_cases": [
+            "payload_tamper",
+            "truncated_der",
+            "trailing_der",
+            "oversized_der",
+            "signer_stripping",
+            "duplicate_signer",
+            "algorithm_substitution",
+            "missing_algorithm_protection",
+            "signature_tamper",
+            "trust_substitution"
+          ],
+          "cms_bytes": 9923,
+          "sign_ms": 385.004,
+          "verify_ms": 360.241,
+          "architecture": "x86_64",
+          "python": "3.13.15",
+          "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+          "packages": {
+            "pyHanko": "0.38.2",
+            "pyhanko-certvalidator": "0.33.1",
+            "asn1crypto": "1.5.1",
+            "cryptography": "51.0.1"
+          },
+          "source_revision": "b19bdcc92547fb121c799cfca435ab171e7cd7da",
+          "image_variant": "production"
+        }
+      }
+    },
+    {
+      "id": 17091394756,
+      "name": "tekdocs-security-evidence-image-scan-b19bdcc92547fb121c799cfca435ab171e7cd7da-1",
+      "archive_sha256": "71b7291b20de4e1311b0aa51f5b5eb7573b2b6efe538fd73c87329436a9cc3d8",
+      "downloaded_archive_digest_verified": true,
+      "contents": {
+        "image-scan.json": {
+          "category": "image_scan",
+          "completed_at": "2026-12-17T07:51:33.041100Z",
+          "immutable_identifier": "49996551415:1:backend+frontend+renderer+mailpit",
+          "reference": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415",
+          "schema_version": 1,
+          "scope_commit": "b19bdcc92547fb121c799cfca435ab171e7cd7da",
+          "status": "passed",
+          "tool": "Trivy production image vulnerability scan",
+          "tool_version": "aquasec/trivy:latest@sha256:7cced7cae583819fc7806d4cbc0dbbc7cad18b99f7d3e235192e6da8c091045c"
+        }
+      }
+    },
+    {
+      "id": 17090274876,
+      "name": "tekdocs-security-evidence-backup-and-restore-b19bdcc92547fb121c799cfca435ab171e7cd7da-1",
+      "archive_sha256": "e001b72e442e23b854c75314bac65cb95fbf0b54f7524cc8cbf90c0299da91f1",
+      "downloaded_archive_digest_verified": true,
+      "contents": {
+        "backup-and-restore.json": {
+          "category": "backup_and_restore",
+          "completed_at": "2026-12-17T07:34:13.439655Z",
+          "immutable_identifier": "49996551415:1:supported-recovery",
+          "reference": "https://github.com/hkrewson/TekDocs/actions/runs/49996551415",
+          "schema_version": 1,
+          "scope_commit": "b19bdcc92547fb121c799cfca435ab171e7cd7da",
+          "status": "passed",
+          "tool": "TekDocs encrypted recovery and repository-foundation acceptance rehearsals",
+          "tool_version": "recovery scripts at b19bdcc92547fb121c799cfca435ab171e7cd7da"
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "backend/tekdocs/historical_signatures.py": "57cd7c5c707a77afa2284085ef790ecbe8e2e935af10ffbd061f3d2c37fbd184",
+    "backend/apps/core/publications.py": "53ce91b1ee0381d901872c40c86206abea5991daf6eee1383697a2e114f2fac3",
+    "backend/apps/core/compliance_bundles.py": "8ec2ab2019bea1bcf53748bb0859a13a33311e04a5075789b952211df82c783d",
+    "backend/apps/core/repository_publication_evidence.py": "8cbb0678be96dc2755784f0e26b839e26f9fe8756c57a6cf6ca863b799518111",
+    "backend/apps/core/repository_static_publications.py": "8c7468035f501b89c8df7ac0d5cfbdc29ebcaa71681d2e597214303d8418c1cb",
+    "backend/apps/core/tests/fixtures/historical_signatures.json": "8f9d81463e4a23387b9127a08d831a9741f5a0512bdc1be724fec4e9c4472daa",
+    "backend/apps/core/tests/test_historical_signatures.py": "5daee16b3632427ee4bffa28c8447b0479703d25be78d437b343035717931784",
+    ".github/workflows/build.yml": "8f295b3902959b484fb1262c11e0e537baa547292b7cc97bde7b3262d8bec68b",
+    ".github/workflows/extended-validation.yml": "28cc1d499518c0d91a67ffc5c1d845c416491d8d793bd82910dd8ec764394d85",
+    "backend/requirements.lock": "9d362e158a80ce76a068a7259e85b4ee4969a38079daee496401bb50cff768ff",
+    "backend/requirements-dev.lock": "1fa4bd40237c8379bd19b547997cbd3af03644cae59eb252a0a127361cfb4c30",
+    "mailpit/Dockerfile": "7d97afc340aab56cc3d65452a1ccb06940c0f460bcf6abdbe1b45099bdd04861"
+  },
+  "notes": [
+    "Initial published source 4d4a1422 is tree-identical to reviewed commit 1100e29b; only the required DCO sign-off changed its commit identity. The corrected source preserves all recorded signature implementations, fixtures, workflows and Python locks; it updates Mailpit build dependencies and records that remediation.",
+    "No new signing issuance, key rotation, schema migration, backup conversion or production deployment."
+  ]
+}

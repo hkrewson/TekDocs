@@ -35,7 +35,8 @@ first post-1.0 priority. The next priority is
 Slice 1 is complete: the CMS adapter passes local and hosted production/AMD64
 checks; application issuance and existing backup formats remain unchanged.
 [Slice 2](planning/post-quantum-slice-2.md) centralizes historical verification and
-adds frozen compatibility fixtures; local validation passes; hosted acceptance is pending.
+adds frozen compatibility fixtures. Local validation and all 49 executed jobs in
+[hosted acceptance](https://github.com/hkrewson/TekDocs/actions/runs/49996551415) pass; slice 2 is complete.
 
 ## 0.9.19 release candidate
 

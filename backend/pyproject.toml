@@ -20,7 +20,7 @@ dependencies = [
   "markdown-it-py>=3,<4",
   "mdit-py-plugins>=0.6,<0.7",
   "nh3>=0.3,<0.4",
-  "psycopg[binary]>=3.2,<3.3",
+  "psycopg[binary]>=3.2,<3.4",
   "PyYAML>=6,<7",
   "PyJWT[crypto]>=2.14,<3",
   "pyHanko==0.38.2",

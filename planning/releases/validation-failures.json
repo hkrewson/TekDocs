@@ -1889,6 +1889,56 @@
       "next_action": "The lockfile correction to Pillow 13.1.0 and sqlparse 0.6.1 passed the local locked audit, dependency check, Django check, PDF image rendering and SQL parsing. Confirm full hosted assurance on the correction.",
       "fix_commit": null,
       "retest_run": null
+    },
+    {
+      "run_id": "53297533120",
+      "job": "Dependency, license, code, and secret policy",
+      "owner": "TekDocs maintainer",
+      "reproduction": "Reproduced with npm audit --omit=dev on the frontend and renderer lockfiles.",
+      "cause": "Frontend npm audit reported GHSA-mc5p-3gj7-h877 in es-toolkit 1.50.0. The renderer audit reproduced that advisory and separately flagged ws 8.23.1.",
+      "next_action": "The updated locks passed both production npm audits and both license checks locally. Confirm full hosted assurance.",
+      "fix_commit": null,
+      "retest_run": null
+    },
+    {
+      "run_id": "53297533120",
+      "job": "Validation passed",
+      "owner": "TekDocs maintainer",
+      "reproduction": "The final gate failed after the dependency policy job failed.",
+      "cause": "Frontend npm audit reported GHSA-mc5p-3gj7-h877 in es-toolkit 1.50.0. The renderer audit reproduced that advisory and separately flagged ws 8.23.1.",
+      "next_action": "The updated locks passed both production npm audits and both license checks locally. Confirm full hosted assurance.",
+      "fix_commit": null,
+      "retest_run": null
+    },
+    {
+      "run_id": "53297544555",
+      "job": "Dependency, license, code, and secret policy",
+      "owner": "TekDocs maintainer",
+      "reproduction": "Reproduced with npm audit --omit=dev on the frontend and renderer lockfiles.",
+      "cause": "Frontend npm audit reported GHSA-mc5p-3gj7-h877 in es-toolkit 1.50.0. The renderer audit reproduced that advisory and separately flagged ws 8.23.1.",
+      "next_action": "The updated locks passed both production npm audits and both license checks locally. Confirm full hosted assurance.",
+      "fix_commit": null,
+      "retest_run": null
+    },
+    {
+      "run_id": "53297544555",
+      "job": "PostgreSQL shard (diagram-migration)",
+      "owner": "TekDocs maintainer",
+      "reproduction": "Hosted missing-MFA denial case failed during fixture setup when publication preflight could not render a diagram. The local renderer is restarting with ENOSPC, blocking a comparable reproduction.",
+      "cause": "unknown",
+      "next_action": "Run the full hosted workflow against the dependency correction and review this shard independently.",
+      "fix_commit": null,
+      "retest_run": null
+    },
+    {
+      "run_id": "53297544555",
+      "job": "Validation passed",
+      "owner": "TekDocs maintainer",
+      "reproduction": "The final gate failed after the dependency policy and diagram migration jobs failed.",
+      "cause": "Dependency audit failure and a diagram fixture rendering failure.",
+      "next_action": "Confirm both jobs and the final gate in the corrective full hosted run.",
+      "fix_commit": null,
+      "retest_run": null
     }
   ]
 }

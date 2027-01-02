@@ -1869,6 +1869,26 @@
       "fix_commit": "feed229bc08ed416398362ee3bb8edaa071acc52",
       "retest_run": "49213292690",
       "final_acceptance_run": "49213292690"
+    },
+    {
+      "run_id": "52350232087",
+      "job": "Dependency, license, code, and secret policy",
+      "owner": "TekDocs maintainer",
+      "reproduction": "The locked runtime audit reproduced both advisories in the retained TekDocs backend.",
+      "cause": "Python dependency audit reported CVE-2026-137940 in Pillow 13.0.0 and CVE-2026-112307 in sqlparse 0.6.0.",
+      "next_action": "The lockfile correction to Pillow 13.1.0 and sqlparse 0.6.1 passed the local locked audit, dependency check, Django check, PDF image rendering and SQL parsing. Confirm full hosted assurance on the correction.",
+      "fix_commit": null,
+      "retest_run": null
+    },
+    {
+      "run_id": "52350232087",
+      "job": "Validation passed",
+      "owner": "TekDocs maintainer",
+      "reproduction": "The final validation job failed after the Python dependency audit failed. CodeQL and all executed extended validation jobs passed.",
+      "cause": "Python dependency audit reported CVE-2026-137940 in Pillow 13.0.0 and CVE-2026-112307 in sqlparse 0.6.0.",
+      "next_action": "The lockfile correction to Pillow 13.1.0 and sqlparse 0.6.1 passed the local locked audit, dependency check, Django check, PDF image rendering and SQL parsing. Confirm full hosted assurance on the correction.",
+      "fix_commit": null,
+      "retest_run": null
     }
   ]
 }
